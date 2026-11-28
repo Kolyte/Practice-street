@@ -24,6 +24,8 @@ export default function CornerMarket({ go }) {
           key={offer.id}
           item={offer}
           labels={['Real deal', 'Fake offer']}
+          askId="talkAskOffer"
+          hintId={`${offer.id}Hint`}
           feedback={{ right: `${offer.id}Right`, wrong: `${offer.id}Wrong` }}
           onNext={(correct) => {
             setAnswers((a) => ({ ...a, [offer.id]: correct }))

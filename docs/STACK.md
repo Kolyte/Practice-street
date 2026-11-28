@@ -17,7 +17,9 @@ a hackathon.
 | **Pre-generated ElevenLabs audio** | A script in `scripts/` sends our *lesson text* (never learner data) to ElevenLabs once and saves MP3 files into `app/public/audio/`. | The app just plays normal MP3 files, so it works offline, costs nothing per learner, and the ElevenLabs key never ships in the app. |
 | **Node + Express server** (`server/`) | A small program that answers requests from the app. | Only needed for tutor mode. A tutor makes a room code, learners join it, and the server keeps anonymous counts like "3 of 8 finished sign-in". Everything else in the app works without it. |
 | **PostgreSQL** (optional) | A database: a program that stores tables of data safely on disk. | Keeps tutor rooms even if the server restarts. Three tables: `rooms`, `learners` (just a random ID) and `completions` (which lessons). No names, ever. If there's no database, the server keeps rooms in memory instead. |
-| **Self-hosted fonts** (`@fontsource`) | Font files bundled into the app. | The phone's own system font by default (so it looks like the real apps learners use), with Atkinson Hyperlegible (made for low-vision readers) and OpenDyslexic as options, and Fraunces for the Penny Bank sign and the certificate. Bundled so they work offline. |
+| **Hand-written WebGL 3D** (`src/three-d/`) | A small 3D engine (shapes, soft light, shadows, camera) written for this app. | Makes the street feel alive without three.js (about 150 KB). Pauses off screen, still with "Fewer animations", hidden in High contrast, skipped on phones without 3D. |
+| **Browser speech recognition** (Talk to Penny) | The browser's built-in `SpeechRecognition`. | Lets learners answer out loud. The browser sends the audio to Google or Apple to understand it, so learners are asked first, and the app never keeps what they said. Matching answers like "that's dodgy" or "not a scam" happens on the phone (`listen.js`). |
+| **Self-hosted fonts** (`@fontsource`) | Font files bundled into the app. | Atkinson Hyperlegible (made for low-vision readers) everywhere, so every phone looks the same; OpenDyslexic as an option; Fraunces only on the printed certificate. Bundled so they work offline. |
 
 ## How the parts talk to each other
 
@@ -48,7 +50,8 @@ then re-running the audio script. This also makes extra languages easier later
 ## What we are deliberately not using
 
 - **No login system and no learner database.** The brief says no accounts and no personal data. The only database is for tutor rooms, and it holds anonymous counts.
-- **No live ElevenLabs calls from the app.** That would need internet, cost money per learner, and risk sending learner speech. ("Ask Penny" is a future feature.)
+- **No live ElevenLabs calls from the app.** That would need internet, cost money per learner, and risk sending learner speech.
+- **No AI chatbot.** Talk to Penny only listens for answers to the question on screen and works them out on the phone. Nothing is sent to an AI service.
 - **No real SMS or email.** Codes and scam texts appear on the on-screen practice phone.
 
 ## Hosting (for the demo)

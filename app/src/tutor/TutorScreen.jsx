@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Step from '../components/Step.jsx'
 import Icon from '../components/Icon.jsx'
 import { LESSONS } from '../progress/lessons.js'
 import { closeRoom, openRoom, roomSummary } from './api.js'
@@ -57,13 +58,7 @@ export default function TutorScreen({ go }) {
 
   if (!room) {
     return (
-      <section className="step">
-        <p className="eyebrow">For tutors and volunteers</p>
-        <h2>Run a workshop</h2>
-        <p>
-          Start a workshop to get a room code. Learners type it in on their own phones, and you'll see
-          how the group is getting on, like <em>"3 of 8 have finished signing up"</em>.
-        </p>
+      <Step id="tutorIntro" title="Run a workshop">
         <div className="note-card">
           <h3>What you will and won't see</h3>
           <ul className="plain-list">
@@ -78,14 +73,13 @@ export default function TutorScreen({ go }) {
           {busy ? 'Starting...' : 'Start a workshop'}
         </button>
         <button className="btn btn-secondary" onClick={() => go('welcome')}>Back</button>
-      </section>
+      </Step>
     )
   }
 
   const joined = summary?.learners ?? 0
   return (
-    <section className="step tutor">
-      <p className="eyebrow">Workshop running</p>
+    <Step id="tutorRunning" title="Workshop running" mood="cheer">
       <div className="room-code-card">
         <p>Ask learners to tap <strong>Join a workshop</strong> and type:</p>
         <p className="room-code">{room.code}</p>
@@ -113,6 +107,6 @@ export default function TutorScreen({ go }) {
       </ul>
       <p className="small">Updates every few seconds. Learners' progress also stays on their own phones.</p>
       <button className="btn btn-danger" onClick={end}>End workshop and delete room</button>
-    </section>
+    </Step>
   )
 }

@@ -65,6 +65,23 @@ export const narration = {
   callShare:
     "That's exactly what the scammer wanted. Don't worry, it's only practice. Remember: your bank will never ask for your code. Let's try again.",
 
+  // Talking to Penny: questions, clues, and "say that again"
+  talkAsk: "Does this look suspicious to you? Tell me: is it real, or is it a scam?",
+  talkAskOffer: "What do you think? Is this a real deal, or a fake offer?",
+  talkAskCall: "What would you do now? You could hang up, call the number on your bank card, or read out the code.",
+  talkNotCaught: "Sorry, I didn't quite catch that. Try saying: it's a scam. Or: it looks real.",
+  talkNotCaughtCall: "Sorry, I didn't quite catch that. Try saying: hang up. Or: call the number on my card.",
+  parcelHint:
+    "Here's a clue. Look at the web address. Is it the delivery company's own website? And is it rushing you to pay?",
+  bankAlertHint:
+    "Here's a clue. Does this message ask you to do anything risky, like tap a link or share a code? Or does it tell you to use the number on your card?",
+  scamCallHint:
+    "Here's a clue. Would your real bank ever ask you to read out a code? What could you do to be sure it's really them?",
+  marketPhoneHint: "Here's a clue. Think about the price, and the way it wants you to pay.",
+  marketTeaHint: "Here's a clue. Is the discount a normal size? Does it ask you for anything unusual?",
+  marketVoucherHint: "Here's a clue. Did you enter a competition? And would a real shop ever ask for your PIN?",
+  marketDeliveryHint: "Here's a clue. How does it ask you to pay, and where?",
+
   // Corner Market
   marketIntro:
     "Welcome to Corner Market. Online shops have great deals, but some offers are fake. For each one, decide: real deal, or fake offer?",
@@ -87,6 +104,12 @@ export const narration = {
     "This one was real. Paying by card at the shop's own checkout gives you more protection if something goes wrong.",
   marketDone:
     "Brilliant shopping. Remember: if it's too good to be true, it probably is. Pay by card, and never by bank transfer to a stranger.",
+
+  // Tutor screens
+  tutorIntro:
+    "Start a workshop to get a room code. Learners type it into their own phones, and you'll see how the group is getting on. You'll only ever see totals, never names.",
+  tutorRunning:
+    "Your workshop is running. Show everyone this room code. The totals below update every few seconds.",
 
   // Progress and certificate
   progress:

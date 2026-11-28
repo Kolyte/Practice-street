@@ -45,8 +45,10 @@
   --tap: 56px;
   --radius: 16px;
   --panel: 22px;
-  --body-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --head-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* One font everywhere, bundled with the app so every phone shows the same
+     thing. Atkinson Hyperlegible was designed to be easy to read. */
+  --body-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --head-font: var(--body-font);
 
   font-size: var(--size);
   color-scheme: light;
@@ -61,7 +63,6 @@
 :root[data-spacing='roomy'] { --leading: 1.85; --tracking: 0.02em; }
 
 /* Lettering */
-:root[data-font='legible'] { --body-font: 'Atkinson Hyperlegible', sans-serif; --head-font: 'Atkinson Hyperlegible', sans-serif; }
 :root[data-font='classic'] { --body-font: Georgia, 'Times New Roman', serif; --head-font: Georgia, 'Times New Roman', serif; }
 :root[data-font='dyslexic'] { --body-font: 'OpenDyslexic', sans-serif; --head-font: 'OpenDyslexic', sans-serif; }
 
@@ -115,9 +116,6 @@
   --focus: #000000;
   --c-bank: #002f9e; --c-call: #8a2a00; --c-market: #00552f; --c-surgery: #4b1f99;
 }
-:root[data-theme='contrast'] .street, :root[data-theme='contrast'] .bank-card,
-:root[data-theme='contrast'] .note-card, :root[data-theme='contrast'] .star-list,
-:root[data-theme='contrast'] .code-card, :root[data-theme='contrast'] .tally { border: 2px solid #000; }
 
 /* ---------- Base ---------- */
 
@@ -212,7 +210,6 @@ strong { font-weight: 700; }
 .btn-real { background: var(--good); color: #fff; }
 .btn-scam { background: var(--bad); color: #fff; }
 :root[data-theme='dark'] .btn-real, :root[data-theme='dark'] .btn-scam { color: #000; }
-:root[data-theme='contrast'] .btn-secondary, :root[data-theme='contrast'] .btn-small, :root[data-theme='contrast'] .btn-back { border-color: #000; }
 
 @media (hover: hover) {
   .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
@@ -268,7 +265,6 @@ strong { font-weight: 700; }
 .bubble { flex: 1; min-width: 0; }
 .bubble p:last-of-type { margin-bottom: 0.1rem; }
 .coach-thinking { background: var(--gold-soft); }
-:root[data-theme='contrast'] .coach { border: 2px solid #000; }
 
 @keyframes bob { 50% { transform: translateY(-3px); } }
 @keyframes hop { 40% { transform: translateY(-6px); } }
@@ -305,8 +301,7 @@ strong { font-weight: 700; }
 .bank-brand {
   display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
   margin: 0 -1.15rem 0.9rem; padding: 0.8rem 1.15rem;
-  background: #12644e; color: #ffffff;
-  font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.2rem;
+  background: #12644e; color: #ffffff; font-weight: 700; font-size: 1.2rem;
 }
 .bank-logo {
   display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
@@ -314,7 +309,7 @@ strong { font-weight: 700; }
 }
 .bank-tagline { font-style: italic; color: var(--muted); }
 .practice-chip {
-  background: #ffcc33; color: #111114; font-family: system-ui, sans-serif;
+  background: #ffcc33; color: #111114; font-family: var(--body-font);
   font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.6;
   padding: 0.05rem 0.5rem; border-radius: 99px;
 }
@@ -471,22 +466,23 @@ strong { font-weight: 700; }
 
 /* Progress card, like a bank balance */
 .stamp-card {
-  display: flex; flex-direction: column; width: 100%; text-align: left; cursor: pointer; gap: 0.15rem;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 0.5rem;
+  width: 100%; text-align: left; cursor: pointer; row-gap: 0.15rem;
   background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; border: none;
   border-radius: var(--panel); padding: 1.1rem 1.2rem; margin-bottom: 1.4rem; font: inherit;
 }
-.stamp-label { font-size: 0.92rem; opacity: 0.9; }
-.stamp-count { font-size: 1rem; opacity: 0.95; }
+.stamp-label { grid-column: 1; font-size: 0.92rem; opacity: 0.9; }
+.stamp-count { grid-column: 1; font-size: 1rem; opacity: 0.95; }
 .stamp-count strong { font-family: var(--head-font); font-size: 1.9rem; letter-spacing: -0.02em; margin-right: 0.2rem; }
-.stamp-bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.3); margin: 0.55rem 0 0.8rem; overflow: hidden; }
+.stamp-bar { grid-column: 1; height: 10px; border-radius: 99px; background: rgba(255,255,255,.3); margin: 0.55rem 0 0.8rem; overflow: hidden; }
 .stamp-bar span { display: block; height: 100%; border-radius: 99px; background: #fff; }
-.stamps { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.stamps { grid-column: 1 / -1; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .stamp {
   display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
   background: rgba(255,255,255,.18); color: var(--hero-a);
 }
 .stamp.got { background: #fff; }
-.stamp-foot { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.8rem; font-weight: 600; }
+.stamp-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.3rem; margin-top: 0.8rem; font-weight: 600; }
 
 /* The shops: one grouped list, like a settings or accounts screen */
 .street { list-style: none; padding: 0; margin: 0 0 1.5rem; background: var(--surface); border-radius: var(--panel); overflow: hidden; }
@@ -518,6 +514,7 @@ strong { font-weight: 700; }
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   padding: 0.4rem 1rem; border-radius: var(--radius); background: var(--surface);
 }
+.panel { background: var(--surface); border-radius: var(--panel); padding: 1rem 1.15rem 0.2rem; margin-bottom: 1rem; }
 .join-form { margin-top: 0.5rem; }
 
 @media (max-width: 360px) { .choice-row { grid-template-columns: 1fr; } }
@@ -576,7 +573,8 @@ strong { font-weight: 700; }
 .joined { display: flex; align-items: center; gap: 0.45rem; font-size: 1.1rem; }
 .tally { list-style: none; padding: 1rem 1.1rem 0.3rem; margin: 0 0 1rem; background: var(--surface); border-radius: var(--panel); }
 .tally li { margin-bottom: 0.9rem; }
-.tally-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.95rem; }
+.tally-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.95rem; }
+.tally-top strong { white-space: nowrap; }
 .tally-bar { height: 10px; margin-top: 0.3rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .tally-bar span { display: block; height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.4s; }
 
@@ -619,11 +617,9 @@ strong { font-weight: 700; }
 }
 .segment input:checked + span { background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.15); color: var(--primary); }
 .segment input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
-:root[data-theme='contrast'] .segment input:checked + span { background: #000; color: #fff; }
 .seg-textSize-s span { font-size: 0.85rem; }
 .seg-textSize-l span { font-size: 1.1rem; }
 .seg-textSize-xl span { font-size: 1.25rem; }
-.seg-font-legible span { font-family: 'Atkinson Hyperlegible', sans-serif; }
 .seg-font-classic span { font-family: Georgia, serif; }
 .seg-font-dyslexic span { font-family: 'OpenDyslexic', sans-serif; font-size: 0.85rem; }
 .toggle {
@@ -632,7 +628,6 @@ strong { font-weight: 700; }
   background: var(--surface); color: var(--ink); border: none; border-radius: var(--radius);
   font: inherit; font-weight: 600; cursor: pointer; text-align: left;
 }
-:root[data-theme='contrast'] .toggle { border: 2px solid #000; }
 .toggle-pill { width: 54px; height: 32px; border-radius: 999px; background: var(--field); position: relative; flex: none; transition: background 0.15s; }
 .toggle-pill span { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left 0.15s; }
 .toggle[aria-checked='true'] .toggle-pill { background: var(--good); }
@@ -642,6 +637,102 @@ strong { font-weight: 700; }
   position: sticky; bottom: -1.25rem; padding: 0.8rem 0 1.25rem; background: var(--bg);
 }
 .sheet-actions .btn { margin: 0; }
+
+/* ---------- Talk to Penny ---------- */
+
+.talk { grid-column: 1 / -1; margin-top: 0.15rem; }
+.talk-btn { background: var(--surface); color: var(--primary); border-color: var(--primary-soft); margin-bottom: 0.5rem; }
+.talk-mic { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--primary); color: var(--primary-ink); flex: none; }
+.talk-btn.is-on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.talk-btn.is-on .talk-mic { background: var(--primary-ink); color: var(--primary); animation: listen-pulse 1.3s ease-out infinite; }
+@keyframes listen-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.65); } 100% { box-shadow: 0 0 0 16px rgba(255,255,255,0); } }
+.talk-example { text-align: center; margin: 0 0 0.6rem; }
+.talk-heard, .talk-reply { border-radius: var(--radius); padding: 0.7rem 0.95rem; margin: 0 0 0.6rem; }
+.talk-heard { background: var(--surface); }
+.talk-heard span { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.talk-reply { background: var(--gold-soft); }
+.talk-consent { background: var(--surface); border: 2px solid var(--primary); border-radius: var(--panel); padding: 1rem 1.1rem 0.15rem; margin-top: 0.4rem; }
+.talk-consent h3 { display: flex; align-items: center; gap: 0.5rem; }
+.choice-col .talk-btn { justify-content: center; text-align: center; }
+:root[data-theme='contrast'] .talk-btn { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .talk-btn.is-on { background: #000; color: #fff; }
+:root[data-theme='contrast'] .talk-mic { background: #000; color: #fff; }
+:root[data-theme='contrast'] .talk-btn.is-on .talk-mic { background: #fff; color: #000; }
+:root[data-theme='contrast'] :is(.talk-heard, .talk-reply, .talk-consent) { background: #fff; border: 2px solid #000; }
+
+/* ---------- 3D scenes (see src/three-d) ---------- */
+
+.scene-3d { display: block; width: 100%; pointer-events: none; }
+.scene-street { height: 200px; margin: -0.6rem 0 0.4rem; }
+.scene-hero { height: 150px; width: calc(100% + 1.6rem); margin: -0.6rem -0.8rem 0.4rem; }
+.scene-stack { grid-column: 2; grid-row: 1 / span 3; width: 96px; height: 112px; margin: -0.4rem -0.4rem -0.4rem 0.4rem; }
+.scene-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 50; }
+@media (min-width: 700px) { .scene-street { height: 250px; } }
+
+/* ---------- High contrast ----------
+   Black on white, every box outlined, no gradients or soft tints, links
+   always underlined, and a thick black-and-yellow focus ring. */
+
+:root[data-theme='contrast'] :focus-visible { outline: 4px solid #000; outline-offset: 2px; box-shadow: 0 0 0 8px #ffd200; }
+:root[data-theme='contrast'] .masthead { border-bottom: 3px solid #000; }
+:root[data-theme='contrast'] :is(.coach, .bank-card, .note-card, .tip-card, .rule-card, .code-card, .street,
+  .star-list, .tally, .room-code-card, .panel, .workshop-chip, .toggle, .sample-msg, .hero, .stamp-card) {
+  background: #fff; color: #000; border: 2px solid #000; box-shadow: none;
+}
+:root[data-theme='contrast'] :is(.hero, .stamp-card, .rule-card, .room-code-card) { border-width: 3px; }
+:root[data-theme='contrast'] :is(.hero-sub, .stamp-label, .stamp-count) { opacity: 1; }
+:root[data-theme='contrast'] .coach-thinking { border-style: dashed; }
+:root[data-theme='contrast'] .alert { background: #fff; border: 2px solid #9a0000; border-left-width: 8px; }
+
+/* Bars: an outlined track with a solid fill */
+:root[data-theme='contrast'] :is(.progress-track, .meter, .tally-bar, .stamp-bar) {
+  background: #fff; border: 2px solid #000; height: 14px;
+}
+:root[data-theme='contrast'] :is(.progress-track, .tally-bar, .stamp-bar) span { background: #000; border-radius: 0; }
+
+/* Stamps and ticks */
+:root[data-theme='contrast'] :is(.stamp, .star-mark) { background: #fff; border: 2px dashed #000; color: #fff; }
+:root[data-theme='contrast'] :is(.stamp.got, .star-list li.got .star-mark) { background: #000; border-style: solid; color: #fff; }
+:root[data-theme='contrast'] .tick { border-radius: 4px; }
+:root[data-theme='contrast'] .checks li.ok .tick { background: #000; border-color: #000; color: #fff; }
+
+/* Buttons: all outlined in black */
+:root[data-theme='contrast'] .btn { border: 2px solid #000; box-shadow: none; }
+:root[data-theme='contrast'] .btn-primary { background: #002f9e; color: #fff; }
+:root[data-theme='contrast'] .btn-huge { background: #000; color: #fff; }
+:root[data-theme='contrast'] :is(.btn-secondary, .btn-small, .btn-back, .masthead .btn-settings) { background: #fff; color: #000; }
+:root[data-theme='contrast'] .btn-danger { background: #fff; color: #9a0000; border: 3px solid #9a0000; }
+:root[data-theme='contrast'] .btn-read { background: #fff; color: #000; margin-left: 0; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme='contrast'] :is(.btn-real, .btn-scam) { border-color: #000; }
+:root[data-theme='contrast'] .btn:disabled { opacity: 1; background: #fff; color: #595959; border-style: dashed; }
+:root[data-theme='contrast'] .link-btn { color: #000; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root[data-theme='contrast'] .stamp-foot { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Inputs */
+:root[data-theme='contrast'] .input { border: 3px solid #000; }
+:root[data-theme='contrast'] .input:focus { box-shadow: 0 0 0 4px #ffd200; border-color: #000; }
+
+/* Shops */
+:root[data-theme='contrast'] .street li + li .shop { border-top: 2px solid #000; }
+:root[data-theme='contrast'] .shop-icon { border: 2px solid #000; }
+:root[data-theme='contrast'] :is(.shop-go, .shop-what, .shop-status) { color: #000; }
+:root[data-theme='contrast'] .shop-status { text-decoration: underline; }
+:root[data-theme='contrast'] .shop:hover .shop-name { text-decoration: underline; }
+:root[data-theme='contrast'] .practice-chip { border: 1.5px solid #000; }
+:root[data-theme='contrast'] .practice-mode { background: #fff; color: #000; }
+:root[data-theme='contrast'] .penny { border: 2px solid #000; }
+:root[data-theme='contrast'] .room-code, :root[data-theme='contrast'] .code-words { color: #000; }
+
+/* Make it easier sheet */
+:root[data-theme='contrast'] .sheet { border-top: 4px solid #000; }
+:root[data-theme='contrast'] .segments { background: #fff; border: 2px solid #000; }
+:root[data-theme='contrast'] .segment input:checked + span { background: #000; color: #fff; box-shadow: none; }
+:root[data-theme='contrast'] .toggle-pill { background: #fff; border: 2px solid #000; }
+:root[data-theme='contrast'] .toggle-pill span { background: #000; box-shadow: none; top: 1px; left: 1px; }
+:root[data-theme='contrast'] .toggle[aria-checked='true'] .toggle-pill { background: #000; }
+:root[data-theme='contrast'] .toggle[aria-checked='true'] .toggle-pill span { background: #fff; left: 23px; }
+:root[data-theme='contrast'] .sheet-actions { border-top: 2px solid #000; }
+:root[data-theme='contrast'] .phone-tab { background: #000; color: #fff; border: 3px solid #ffd200; }
 
 /* ---------- Printing the certificate ---------- */
 

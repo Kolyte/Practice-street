@@ -5,19 +5,24 @@ import { narration } from '../content/narration.js'
 import { speak } from './speak.js'
 import { useApp } from '../AppState.jsx'
 import Icon from './Icon.jsx'
+import TalkToPenny from './TalkToPenny.jsx'
+import { REAL_OR_SCAM } from './listen.js'
 
 // Shows a message or offer and asks: real or scam? Then explains why.
 // item: { from, text, isScam }   feedback: { right, wrong } = narration ids
-export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNext, nextText = 'Next' }) {
+// The learner can tap an answer, or say it to Penny (askId and hintId are what
+// Penny says: the question, and a clue for "I'm not sure").
+export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNext, nextText = 'Next', askId = 'talkAsk', hintId }) {
   const { settings } = useApp()
   const [answer, setAnswer] = useState(null) // 'real' | 'scam'
   const correct = answer && (answer === 'scam') === item.isScam
   const feedbackId = correct ? feedback.right : feedback.wrong
 
-  const choose = (choice) => {
+  // spoken: the learner said their answer out loud, so Penny always replies out loud
+  const choose = (choice, spoken = false) => {
     setAnswer(choice)
     const right = (choice === 'scam') === item.isScam
-    if (settings.autoRead) speak(right ? feedback.right : feedback.wrong)
+    if (settings.autoRead || spoken) speak(right ? feedback.right : feedback.wrong)
   }
 
   return (
@@ -35,6 +40,14 @@ export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNe
           <button type="button" className="btn btn-scam" onClick={() => choose('scam')}>
             <Icon name="flag" /> {labels[1]}
           </button>
+          <TalkToPenny
+            intents={REAL_OR_SCAM}
+            answers={['real', 'scam']}
+            askId={askId}
+            hintId={hintId}
+            onAnswer={(meant) => choose(meant, true)}
+            example={`Try saying "${labels[1].toLowerCase().includes('offer') ? "it's a fake offer" : "that looks like a scam"}" or "I'm not sure".`}
+          />
         </div>
       ) : (
         <>

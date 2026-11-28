@@ -3,6 +3,8 @@ import Icon from './Icon.jsx'
 import StampCard from './StampCard.jsx'
 import JoinWorkshop from '../tutor/JoinWorkshop.jsx'
 import { useApp } from '../AppState.jsx'
+import Scene3D from '../three-d/Scene3D.jsx'
+import { streetScene } from '../three-d/scenes.js'
 
 // The high street: tap a shop front to practise.
 const SHOPS = [
@@ -17,6 +19,7 @@ export default function Street({ go }) {
 
   return (
     <Step id="street" title="The high street">
+      <Scene3D scene={streetScene} className="scene-street" />
       <StampCard onClick={() => go('progress')} />
       <h3 className="list-label" id="shops-label">Shops</h3>
       <ul className="street" aria-labelledby="shops-label">

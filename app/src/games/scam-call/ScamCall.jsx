@@ -9,6 +9,8 @@ import { useApp } from '../../AppState.jsx'
 import PhoneFrame from '../../components/PhoneFrame.jsx'
 import Icon from '../../components/Icon.jsx'
 import { useLessonState, useStep } from '../../router.jsx'
+import TalkToPenny from '../../components/TalkToPenny.jsx'
+import { CALL_CHOICES } from '../../components/listen.js'
 
 // "Spot the scam call": Lily, a pretend caller, asks for your code. What do you do?
 // The game has three screens, each with its own address so Back works:
@@ -162,6 +164,15 @@ export default function ScamCall({ go }) {
                 <button className="btn btn-secondary" onClick={() => choose('callShare')}>
                   <Icon name="speech" /> Read the code out to Lily
                 </button>
+                <TalkToPenny
+                  intents={CALL_CHOICES}
+                  answers={['callHangUp', 'callOfficial', 'callShare']}
+                  askId="talkAskCall"
+                  hintId="scamCallHint"
+                  retryId="talkNotCaughtCall"
+                  onAnswer={(meant) => choose(meant)}
+                  example={'Try saying "I\'d hang up" or "I\'m not sure".'}
+                />
               </div>
             </>
           )}

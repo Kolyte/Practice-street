@@ -1,17 +1,20 @@
 import { DEFAULT_SETTINGS, useApp } from '../AppState.jsx'
+import { canListen } from './listen.js'
 
 // "Make it easier": text size, colours, font and spacing.
 // Choices are remembered on this phone.
 const GROUPS = [
   { key: 'textSize', label: 'Text size', options: [['s', 'Small'], ['m', 'Standard'], ['l', 'Large'], ['xl', 'Extra large']] },
   { key: 'theme', label: 'Colours', options: [['paper', 'Light'], ['dark', 'Dark'], ['contrast', 'High contrast']] },
-  { key: 'font', label: 'Lettering', options: [['clear', 'Standard'], ['legible', 'Extra clear'], ['classic', 'Classic'], ['dyslexic', 'Dyslexia friendly']] },
+  { key: 'font', label: 'Lettering', options: [['clear', 'Standard'], ['classic', 'Classic'], ['dyslexic', 'Dyslexia friendly']] },
   { key: 'spacing', label: 'Line spacing', options: [['normal', 'Normal'], ['roomy', 'Roomy']] },
   { key: 'voiceSpeed', label: 'Voice speed', options: [['slow', 'Slow'], ['relaxed', 'Relaxed'], ['normal', 'Normal']] },
 ]
 const SWITCHES = [
   ['autoRead', 'Read each step out loud'],
   ['calm', 'Fewer animations'],
+  // Only on phones and browsers that can listen. Uses Google or Apple to understand speech.
+  ...(canListen() ? [['voice', 'Answer Penny by talking (your phone uses Google or Apple to understand you)']] : []),
 ]
 
 export default function Settings({ onClose }) {
@@ -39,7 +42,7 @@ export default function Settings({ onClose }) {
         ))}
 
         {SWITCHES.map(([key, label]) => (
-          <button key={key} type="button" className="toggle" role="switch" aria-checked={settings[key]} onClick={() => set(key, !settings[key])}>
+          <button key={key} type="button" className="toggle" role="switch" aria-checked={settings[key] === true} onClick={() => set(key, settings[key] !== true)}>
             <span>{label}</span>
             <span className="toggle-pill" aria-hidden="true"><span /></span>
           </button>

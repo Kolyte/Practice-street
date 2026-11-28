@@ -3,6 +3,8 @@ import Step from './Step.jsx'
 import { Coach } from './Penny.jsx'
 import { readCode } from '../progress/wordCode.js'
 import { useApp } from '../AppState.jsx'
+import Scene3D from '../three-d/Scene3D.jsx'
+import { heroScene } from '../three-d/scenes.js'
 
 export default function Welcome({ go }) {
   const { setDone } = useApp()
@@ -21,6 +23,7 @@ export default function Welcome({ go }) {
   return (
     <Step id="welcome" title="Welcome to Practice Street" mood="cheer">
       <div className="hero">
+        <Scene3D scene={heroScene} className="scene-hero" />
         <p className="slogan">Make your mistakes on Practice Street, not on your real bank.</p>
         <p className="hero-sub">Every shop here is pretend. Nothing is real, and you can't lose any money.</p>
       </div>

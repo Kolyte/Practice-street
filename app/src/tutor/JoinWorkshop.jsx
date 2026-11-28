@@ -43,7 +43,7 @@ export default function JoinWorkshop() {
   }
 
   return (
-    <form className="form join-form" onSubmit={join}>
+    <form className="form join-form panel" onSubmit={join}>
       <label htmlFor="room">Room code from your tutor</label>
       <input id="room" className="input input-room" value={code} autoComplete="off" autoCapitalize="characters"
         onChange={(e) => setCode(e.target.value)} placeholder="e.g. PEAR-27" />

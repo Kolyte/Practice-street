@@ -112,14 +112,14 @@ export default function PennyBank({ go }) {
     case 5:
       return (
         <Step id="scamIntro" title="Real or scam?" progress={progress}>
-          <Decide item={texts.parcel} feedback={{ right: 'scamParcelRight', wrong: 'scamParcelWrong' }} onNext={next} />
+          <Decide item={texts.parcel} feedback={{ right: 'scamParcelRight', wrong: 'scamParcelWrong' }} hintId="parcelHint" onNext={next} />
         </Step>
       )
 
     case 6:
       return (
         <Step id="scamIntro2" title="Here's another one" progress={progress}>
-          <Decide key="bankAlert" item={texts.bankAlert} feedback={{ right: 'scamRealRight', wrong: 'scamRealWrong' }}
+          <Decide key="bankAlert" item={texts.bankAlert} feedback={{ right: 'scamRealRight', wrong: 'scamRealWrong' }} hintId="bankAlertHint"
             onNext={() => { markDone('scamText'); next() }} />
         </Step>
       )

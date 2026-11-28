@@ -66,6 +66,20 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 8. Corner Market: real deal or fake offer?
 9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
 10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
+11. Talk to Penny: answer "real or scam?" questions (and the scam call) out loud, with clues if you're not sure
+12. A little 3D high street, floating coins and padlocks on the welcome screen, a coin stack for your progress, and coins that rain down when you get one right
+
+**Talk to Penny and privacy.** To turn speech into words, the phone's web browser
+sends the recording to Google (Chrome, Android) or Apple (Safari, iPhone). So the first
+time a learner taps "Answer by talking to Penny", the app explains this and only listens
+if they say yes. They can change their mind in "Make it easier". Practice Street itself
+never sends or keeps the recording or the words. Phones that can't listen don't show
+the button.
+
+**3D.** The 3D pictures are drawn by `src/three-d/gl.js`, a small engine written for
+this app, so there's nothing extra to download. They only move while on screen, stand
+still with "Fewer animations" (or the phone's reduce-motion setting), are hidden in High
+contrast, and are skipped on phones that can't draw 3D.
 
 Every place has its own web address (`/street`, `/penny-bank`, `/phone-box`,
 `/corner-market`, `/progress`, `/tutor`), and lesson steps do too (`/penny-bank/step-3`),
@@ -82,8 +96,17 @@ and the phone's built-in voice until then. Make the MP3s with:
 node --env-file=.env scripts/generate-audio.mjs
 ```
 
-Changed some words? Delete those MP3s (or add `--force` to remake them all) and run it
-again. For example, the scam caller is now called Lily, so remake `callLine1.mp3`.
+Changed some words in `narration.js`? Just run it again: it remembers what each MP3
+says (in `app/public/audio/en/made.json`) and remakes only the ones that changed. To
+remake particular files, name them:
+
+```bash
+node --env-file=.env scripts/generate-audio.mjs --only callLine1
+```
+
+**Made your MP3s before November 2026?** The scam caller is now called Lily, but an
+older `callLine1.mp3` still says "Dave". Run the command above once to fix it. Set
+`ELEVENLABS_CALLER_VOICE_ID` in `.env` to a woman's voice to match.
 
 ## Folder map
 
@@ -91,7 +114,9 @@ again. For example, the scam caller is now called Lily, so remake `callLine1.mp3
 app/                      The website learners use (React + Vite)
   public/audio/en/        Pre-made read-aloud MP3s (English)
   public/icons/           App icons for "Add to home screen"
-  src/components/         Shared pieces: PRACTICE banner, practice phone, step screen, read-aloud button
+  src/components/         Shared pieces: PRACTICE banner, practice phone, step screen, read-aloud button,
+                          Talk to Penny (TalkToPenny.jsx, and listen.js which works out what was said)
+  src/three-d/            A tiny 3D engine written straight on WebGL (no three.js), and the 3D scenes
   src/content/            All the words: every step, hint and scam text, in plain English
   src/services/           The three pretend services
     penny-bank/           Sign up, password, code, sign in, recovery
