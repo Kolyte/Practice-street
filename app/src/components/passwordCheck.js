@@ -120,6 +120,31 @@ function findMatches(password, username) {
   }
   for (const m of matches) m.guesses *= caseFactor(m)
 
+  // Names only count as whole words: "Ball" in "Ballon" or "TeapotRiverBallon" isn't a name.
+  // A word is split by spaces, symbols, digits and Capitals. In a run of
+  // all-lowercase letters ("alexsmith") a name can start or end the run.
+  const isBoundary = (i) => {
+    if (i <= 0 || i >= n) return true
+    const a = password[i - 1], b = password[i]
+    const letter = (c) => /[a-z]/i.test(c)
+    if (letter(a) !== letter(b)) return true
+    return letter(a) && /[a-z]/.test(a) && /[A-Z]/.test(b)
+  }
+  const runOf = (i) => {
+    let start = i, end = i
+    while (start > 0 && /[a-z]/i.test(password[start - 1])) start--
+    while (end < n && /[a-z]/i.test(password[end])) end++
+    return { start, end, lower: password.slice(start, end) === password.slice(start, end).toLowerCase() }
+  }
+  for (let k = matches.length - 1; k >= 0; k--) {
+    const m = matches[k]
+    if (m.kind !== 'name') continue
+    const whole = isBoundary(m.start) && isBoundary(m.end)
+    const run = runOf(m.start)
+    const lowerEdge = run.lower && (m.start === run.start || m.end === run.end)
+    if (!whole && !lowerEdge) matches.splice(k, 1)
+  }
+
   // Full names. Attackers have lists of hundreds of thousands of surnames, so a
   // word next to a first name ("Alex Kowalski", "alexkowalski") counts as a
   // surname, and a word next to a surname counts as a first name. Only whole
@@ -177,13 +202,25 @@ function findMatches(password, username) {
     }
   }
 
-  // Years (1950, 2024) and dates (25121958, 25/12/58, 1958-12-25)
-  const yearRe = /(19[0-9]{2}|20[0-4][0-9])/g
-  for (const m of password.matchAll(yearRe)) matches.push({ start: m.index, end: m.index + 4, kind: 'date', guesses: 150 })
-  const dateRe = /([0-3]?[0-9])[\s/.-]?([01]?[0-9])[\s/.-]?((19|20)?[0-9]{2})/g
-  for (const m of password.matchAll(dateRe)) {
-    const [d, mo] = [Number(m[1]), Number(m[2])]
-    if (m[0].length >= 4 && d >= 1 && d <= 31 && mo >= 1 && mo <= 12) matches.push({ start: m.index, end: m.index + m[0].length, kind: 'date', guesses: 40000 })
+  // Years (1950, 2024) and dates (251258, 25121958, 25/12/58, 1958-12-25).
+  // Only whole groups of digits count, so a long string of random digits
+  // ("31415926535") isn't mistaken for a date.
+  for (const g of password.matchAll(/[0-9]+/g)) {
+    const digits = g[0], at = g.index
+    // a year on its own, or at the start or end of a group of digits ("1958", "19581", "alex1958")
+    for (const [y, offset] of [[digits.slice(0, 4), 0], [digits.slice(-4), digits.length - 4]]) {
+      if (digits.length >= 4 && digits.length <= 6 && /^(19[0-9]{2}|20[0-4][0-9])$/.test(y)) {
+        matches.push({ start: at + offset, end: at + offset + 4, kind: 'date', guesses: 150 })
+      }
+    }
+    if (digits.length === 6 || digits.length === 8) {
+      const d = Number(digits.slice(0, 2)), mo = Number(digits.slice(2, 4))
+      const looksLikeDate = (d >= 1 && d <= 31 && mo >= 1 && mo <= 12) || (digits.length === 8 && /^(19|20)/.test(digits))
+      if (looksLikeDate) matches.push({ start: at, end: at + digits.length, kind: 'date', guesses: 40000 })
+    }
+  }
+  for (const m of password.matchAll(/\b([0-3]?[0-9])[/.-]([01]?[0-9])[/.-]((19|20)?[0-9]{2})\b|\b((19|20)[0-9]{2})[/.-]([01]?[0-9])[/.-]([0-3]?[0-9])\b/g)) {
+    matches.push({ start: m.index, end: m.index + m[0].length, kind: 'date', guesses: 40000 })
   }
   return matches
 }

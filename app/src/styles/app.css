@@ -672,12 +672,33 @@ strong { font-weight: 700; }
 
 /* ---------- 3D scenes (see src/three-d) ---------- */
 
-.scene-3d { display: block; width: 100%; pointer-events: none; }
-.scene-street { height: 200px; margin: -0.6rem 0 0.4rem; }
+.scene-3d { display: block; width: 100%; height: 100%; pointer-events: none; }
+.scene-panel {
+  border-radius: var(--panel); margin-bottom: 1.3rem; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 15%, #ffffff 0%, #e4e8f0 70%, #d6dce6 100%);
+}
+:root[data-theme='dark'] .scene-panel { background: radial-gradient(120% 90% at 50% 15%, #2c3340 0%, #1a1f27 70%, #12161c 100%); }
+.scene-street { height: 210px; }
+.scene-wrap { position: relative; }
+.scene-tag {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.35rem; margin-top: -6px;
+  font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: #111114;
+  background: rgba(255, 255, 255, 0.94); padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.scene-tag::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--dot); flex: none; }
+/* a thin line down to the building, for tags lifted out of the way */
+.scene-tag::after {
+  content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; margin-left: -0.75px;
+  height: calc(var(--lift, 0px) + 6px); background: currentColor; opacity: 0.45;
+}
+:root[data-theme='dark'] .scene-tag { background: rgba(28, 28, 30, 0.94); color: #f5f5f7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+@media (max-width: 520px) { .scene-tag { font-size: 0.68rem; padding: 0.15rem 0.45rem 0.15rem 0.35rem; } }
 .scene-hero { height: 150px; width: calc(100% + 1.6rem); margin: -0.6rem -0.8rem 0.4rem; }
 .scene-stack { grid-column: 2; grid-row: 1 / span 3; width: 96px; height: 112px; margin: -0.4rem -0.4rem -0.4rem 0.4rem; }
 .scene-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 50; }
-@media (min-width: 700px) { .scene-street { height: 250px; } }
+@media (min-width: 700px) { .scene-street { height: 260px; } .scene-hero { height: 210px; } }
 
 /* ---------- High contrast ----------
    Black on white, every box outlined, no gradients or soft tints, links
