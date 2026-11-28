@@ -101,4 +101,30 @@ export const SCENARIOS = {
     why: narration.callOfficial,
     clue: narration.scamCallHint,
   },
+  scamCallTech: {
+    setting: 'A pretend phone call game, call 2 of 3. The caller says he is "Sam from Broadband Support". The learner did not ask for any help.',
+    shows: `Sam said: "${narration.callLineTech1}" Then: "${narration.callLineTech2}"`,
+    question: narration.talkAskCallTech,
+    choices: {
+      callHangUp: 'They would hang up, ignore him, or end the call.',
+      callOfficial: 'They would hang up and call their broadband company themselves, using the number on their bill.',
+      callShare: 'They would download the app, or read Sam the access number, or let him in.',
+    },
+    answer: 'callOfficial (best) or callHangUp (also good)',
+    why: narration.callTechOfficial,
+    clue: narration.callTechHint,
+  },
+  scamCallSafe: {
+    setting: 'A pretend phone call game, call 3 of 3, the hardest. The phone screen shows "Penny Bank" as the caller (scammers can fake this). The caller, "Claire", knows a recent payment.',
+    shows: `Claire said: "${narration.callLineSafe1}" Then: "${narration.callLineSafe2}"`,
+    question: narration.talkAskCallSafe,
+    choices: {
+      callHangUp: 'They would hang up, ignore her, or end the call.',
+      callOfficial: 'They would hang up, wait a few minutes or use another phone, then call the number on their bank card.',
+      callShare: 'They would move their money to the safe account, or do what Claire says.',
+    },
+    answer: 'callOfficial (best) or callHangUp (also good)',
+    why: narration.callSafeOfficial,
+    clue: narration.callSafeHint,
+  },
 }

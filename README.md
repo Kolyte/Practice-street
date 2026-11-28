@@ -70,7 +70,10 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 4. A code arrives on the on-screen practice phone, and you type it in
 5. Two texts: one scam, one real. You decide which is which
 6. Forgotten password: find the link, get a reset code, choose a new password
-7. Spot the scam call: "Lily" asks for your code. Hang up, call the real number, or share it
+7. Spot the scam call: three calls, each trickier than the last. "Lily" asks for your
+   code, "Sam from Broadband Support" wants into your computer, and "Claire" (with a
+   faked "Penny Bank" caller name) wants your savings moved to a "safe account". Only
+   finished when all three end safely
 8. Corner Market: real deal or fake offer?
 9. Practise more (`/practise`): rounds of 5 extra examples from 17 texts, emails, social media
    posts, voicemails and offers, some scams and some real (`src/content/examples.js`). Unseen ones

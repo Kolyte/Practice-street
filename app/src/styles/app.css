@@ -749,6 +749,20 @@ strong { font-weight: 700; }
 :root[data-theme='contrast'] .bk .btn-primary { background: #00452f; }
 :root[data-theme='contrast'] .bk-amount.in { color: #00591d; }
 
+/* ---------- Scam call: three calls, getting harder ---------- */
+
+.btn-choice { justify-content: flex-start; text-align: left; background: var(--surface); }
+.call-levels { list-style: none; counter-reset: call; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0; margin: 0 0 1.2rem; }
+.call-levels li {
+  counter-increment: call; background: var(--surface); border-radius: var(--radius); padding: 0.7rem 0.5rem; text-align: center;
+  font-weight: 700; font-size: 0.92rem;
+}
+.call-levels li::before { content: 'Call ' counter(call); display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.call-levels li:nth-child(1) { box-shadow: inset 0 -4px 0 #3ccf8e; }
+.call-levels li:nth-child(2) { box-shadow: inset 0 -4px 0 #f5a524; }
+.call-levels li:nth-child(3) { box-shadow: inset 0 -4px 0 #e5484d; }
+:root[data-theme='contrast'] .call-levels li { border: 2px solid #000; }
+
 /* ---------- Lessons that need every answer right ---------- */
 
 .lesson-rule { display: flex; align-items: center; gap: 0.55rem; background: var(--gold-soft); border-radius: var(--radius); padding: 0.7rem 0.95rem; font-weight: 600; }

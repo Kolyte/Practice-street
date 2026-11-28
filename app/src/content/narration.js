@@ -69,7 +69,7 @@ export const narration = {
 
   // Scam call game
   callIntro:
-    "Let's play spot the scam call. Your practice phone is about to ring. Listen carefully, then decide what to do.",
+    "Let's play spot the scam call. Your practice phone will ring three times, and each call is a little trickier than the last. Listen carefully, then decide what to do.",
   callLine1:
     "Hello, this is Lily from the Penny Bank fraud team. We've spotted a strange payment on your account, and we need to stop it right now.",
   callLine2:
@@ -81,16 +81,47 @@ export const narration = {
   callShare:
     "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. No worries, it's only practice, so let's have another go.",
 
+  // Call 2 (medium): "Sam from Broadband Support" wants to take control of your computer
+  callLineTech1:
+    "Hi there, it's Sam from Broadband Support. Our system shows your computer has been hacked, and someone is using your internet to steal bank details.",
+  callLineTech2:
+    "Don't worry, I can fix it for you right now. Just download an app called QuickHelp, then read me the access number it shows, so I can get in and clear the virus.",
+  callTechHangUp:
+    "Good call! You hung up. Real companies don't ring out of the blue to fix your computer, and you should never let a stranger take control of it.",
+  callTechOfficial:
+    "Brilliant! You hung up and called your broadband company on the number on your bill. That's the safest way to check if there's really a problem.",
+  callTechShare:
+    "That app would have let Sam take control of your computer, and see everything you do, including your banking. Real companies never call out of the blue to fix your computer. No worries, it's only practice.",
+
+  // Call 3 (hard): the screen says "Penny Bank", the caller knows your details, and asks you to move your savings
+  callLineSafe1:
+    "Hello, this is Claire from Penny Bank's security team. I can see you paid twelve pounds forty at Corner Market today, so I know this is your account. I'm afraid your savings are at risk.",
+  callLineSafe2:
+    "To protect your money, we need to move it to a new safe account we've set up for you. Please don't tell anyone at your branch, as they may be involved. You can see from your screen that it's really us.",
+  callSafeHangUp:
+    "Well done! That was a tricky one. The name on your screen can be faked, and scammers often know a few details about you. Your bank will never ask you to move money to a safe account.",
+  callSafeOfficial:
+    "Excellent, that's exactly right. Waiting a few minutes, or using another phone, makes sure the scammer isn't still on the line when you call your bank.",
+  callSafeShare:
+    "That's what the scammer wanted. The name on your screen can be faked, and scammers can find out details about you. Your bank will never ask you to move money to a safe account, or to keep it a secret. No worries, it's only practice.",
+
+  callAllDone: "You beat all three scammers! Remember: if a call worries you, hang up, and call back on a number you trust.",
+
   // Talking to Penny: questions, clues, and "say that again"
   talkAsk: "Does this look suspicious to you? Tell me: is it real, or is it a scam?",
   talkAskOffer: "What do you think? Is this a real deal, or a fake offer?",
   talkAskCall: "What would you do now? You could hang up, call the number on your bank card, or read out the code.",
   talkNotCaught: "Sorry, I didn't quite catch that. Try saying: it's a scam. Or: it looks real.",
   talkNotCaughtCall: "Sorry, I didn't quite catch that. Try saying: hang up. Or: call the number on my card.",
+  talkAskCallTech: "What would you do now? You could hang up, call your broadband company on the number on your bill, or download the app.",
+  talkAskCallSafe: "What would you do now? You could hang up, call the number on your card after waiting a few minutes, or move your money.",
   parcelHint:
     "Here's a clue. Look at the web address. Is it the delivery company's own website? And is it rushing you to pay?",
   bankAlertHint:
     "Here's a clue. Does this message ask you to do anything risky, like tap a link or share a code? Or does it tell you to use the number on your card?",
+  callTechHint: "Here's a clue. Did you ask anyone to fix your computer? Would you let a stranger take control of it?",
+  callSafeHint:
+    "Here's a clue. Can you trust the name on your screen? Would a real bank ask you to move your money, and keep it a secret?",
   scamCallHint:
     "Here's a clue. Would your real bank ever ask you to read out a code? What could you do to be sure it's really them?",
   marketPhoneHint: "Here's a clue. Think about the price, and the way it wants you to pay.",

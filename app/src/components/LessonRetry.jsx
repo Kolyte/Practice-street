@@ -23,7 +23,7 @@ export default function LessonRetry({ id = 'lessonNotDone', title = 'Almost ther
             <span className="practise-mark" aria-hidden="true"><Icon name="warning" size="1em" /></span>
             <span>
               <strong>{item.isScam ? 'This was a scam' : 'This was real'}:</strong>{' '}
-              {item.from ? `${item.from}: ` : ''}{item.text.length > 80 ? `${item.text.slice(0, 80)}…` : item.text}
+              {item.from ? `${item.from}: ` : ''}{item.text.length > 130 ? `${item.text.slice(0, 130).replace(/\s+\S*$/, '')}…` : item.text}
             </span>
           </li>
         ))}
