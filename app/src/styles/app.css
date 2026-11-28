@@ -737,6 +737,51 @@ strong { font-weight: 700; }
 :root[data-theme='contrast'] .bk .btn-primary { background: #00452f; }
 :root[data-theme='contrast'] .bk-amount.in { color: #00591d; }
 
+/* ---------- Practise more ---------- */
+
+.shop-practise { --sign: var(--primary); }
+.practise-kind { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.4rem 0.2rem; }
+.good-try { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+
+/* Each kind of message drawn the way it would really arrive */
+.sample-email { padding: 0; overflow: hidden; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1c1c1e; }
+.sample-email p { margin: 0; }
+.email-from { padding: 0.75rem 1rem 0.2rem; font-size: 0.88rem; color: #3c3c43; word-break: break-word; }
+.email-from span { font-weight: 600; color: #8a8a8e; margin-right: 0.3rem; }
+.email-subject { padding: 0 1rem 0.7rem; font-weight: 700; font-size: 1.05rem; border-bottom: 1px solid #e5e5ea; }
+.email-line { padding: 0.8rem 1rem 0; line-height: 1.45; }
+.email-button { margin: 0.8rem 1rem 1rem !important; display: inline-block; background: #0a5cff; color: #fff; font-weight: 600; padding: 0.55rem 1.1rem; border-radius: 8px; }
+.sample-post { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1c1c1e; padding: 0.9rem 1rem 0.6rem; }
+.sample-post p { margin: 0; }
+.post-head { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
+.post-avatar { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #1877f2; color: #fff; font-weight: 700; }
+.post-who { display: flex; flex-direction: column; line-height: 1.25; }
+.post-meta { color: #8a8a8e; font-size: 0.82rem; }
+.post-text { padding: 0.7rem 0; font-size: 1.02rem; line-height: 1.45; }
+.post-actions { display: flex; justify-content: space-around; border-top: 1px solid #e5e5ea; padding-top: 0.5rem !important; font-size: 0.85rem; color: #65676b; }
+.sample-voicemail { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1c1c1e; }
+.voicemail-wave { display: flex; align-items: center; gap: 0.6rem; margin: 0.2rem 0.6rem 0.6rem; color: #0a5cff; font-size: 1.1rem; }
+.voicemail-wave span { flex: 1; height: 22px; background: repeating-linear-gradient(90deg, #0a5cff 0 3px, transparent 3px 7px); mask: linear-gradient(90deg, #000 0 35%, rgba(0,0,0,.3) 35%); opacity: 0.8; border-radius: 3px; }
+.voicemail-text { margin: 0 0.6rem; padding: 0.7rem 0.85rem; background: #f2f2f7; border-radius: 12px; font-style: italic; line-height: 1.45; }
+.sample-offer { background: linear-gradient(135deg, #fff, #fff8e6); border: 2px dashed #e0b84a; color: #1c1c1e; }
+.offer-from { margin: 0 0 0.35rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8a6d1f; }
+.offer-text { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+
+.practise-score { text-align: center; background: var(--surface); border-radius: var(--panel); padding: 1.1rem; margin-bottom: 1rem; }
+.practise-score p { margin: 0; }
+.practise-score-number { font-family: var(--head-font); font-size: 3rem; font-weight: 700; line-height: 1.1; color: var(--primary); }
+.practise-score-number span { font-size: 1.3rem; color: var(--muted); }
+.practise-review { list-style: none; padding: 0 1rem; margin: 0 0 1.2rem; background: var(--surface); border-radius: var(--panel); }
+.practise-review li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.practise-review li:last-child { border-bottom: none; }
+.practise-mark { display: grid; place-items: center; flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--gold-soft); color: #b45309; margin-top: 0.05rem; }
+.practise-review li.got .practise-mark { background: var(--good); color: #fff; }
+:root[data-theme='dark'] .practise-review li.got .practise-mark { color: #000; }
+:root[data-theme='contrast'] :is(.practise-score, .practise-review) { border: 2px solid #000; }
+:root[data-theme='contrast'] .practise-mark { background: #fff; border: 2px solid #000; color: #000; }
+:root[data-theme='contrast'] .practise-review li.got .practise-mark { background: #000; color: #fff; }
+:root[data-theme='contrast'] .sample-offer { background: #fff; border-color: #000; }
+
 /* ---------- Talk to Penny ---------- */
 
 .talk { grid-column: 1 / -1; margin-top: 0.15rem; }

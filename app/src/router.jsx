@@ -19,6 +19,7 @@ export const PATHS = {
   market: 'corner-market',
   surgery: 'oakfield-surgery',
   progress: 'progress',
+  practise: 'practise',
   tutor: 'tutor',
 }
 
@@ -30,6 +31,7 @@ const TITLES = {
   market: 'Corner Market · Practice Street',
   surgery: 'Oakfield Surgery · Practice Street',
   progress: 'Your progress · Practice Street',
+  practise: 'Practise more · Practice Street',
   tutor: 'Tutor · Practice Street',
 }
 

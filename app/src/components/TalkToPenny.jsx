@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { canListen, listenOnce, stopListening, understand } from './listen.js'
-import { speak, stopSpeaking } from './speak.js'
+import { nowSpeaking, speak, stopSpeaking } from './speak.js'
 import { getPercyReady, pennyStatus, startPercy } from './penny-ai.js'
 import { narration } from '../content/narration.js'
 import { useApp } from '../AppState.jsx'
@@ -65,8 +65,11 @@ export default function TalkToPercy({ intents, answers, askId, hintId, retryId =
       live.current = false
       chat.current?.endSession()
       stopListening()
-      stopSpeaking()
+      // Only stop Percy's own lines. When an answer is given, this panel closes
+      // just as the lesson starts reading the explanation, which must carry on.
+      if ([askId, hintId, retryId].includes(nowSpeaking())) stopSpeaking()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scenario])
 
   if ((!canListen() && !agent) || settings.voice === false) return null

@@ -3,6 +3,7 @@ import Icon from './Icon.jsx'
 import StampCard from './StampCard.jsx'
 import JoinWorkshop from '../tutor/JoinWorkshop.jsx'
 import { useApp } from '../AppState.jsx'
+import { EXAMPLES } from '../content/examples.js'
 import Scene3D from '../three-d/Scene3D.jsx'
 import { streetScene } from '../three-d/scenes.js'
 
@@ -52,6 +53,19 @@ export default function Street({ go }) {
             </li>
           )
         })}
+      </ul>
+      <h3 className="list-label" id="practise-label">More practice</h3>
+      <ul className="street" aria-labelledby="practise-label">
+        <li>
+          <button className="shop shop-practise" onClick={() => go('practise')}>
+            <span className="shop-icon" aria-hidden="true"><Icon name="dice" size="1.4em" /></span>
+            <span className="shop-text">
+              <span className="shop-name">Practise more</span>
+              <span className="shop-what">{EXAMPLES.length} extra texts, emails, posts and offers. Real or scam?</span>
+            </span>
+            <span className="shop-go" aria-hidden="true"><Icon name="chevron" /></span>
+          </button>
+        </li>
       </ul>
       <JoinWorkshop />
     </Step>

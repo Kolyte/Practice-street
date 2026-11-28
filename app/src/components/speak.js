@@ -6,6 +6,10 @@
 import { narration } from '../content/narration.js'
 
 let current = null
+let currentId = null // which line is being read out right now
+
+// Which narration line is being read out right now (or null)
+export const nowSpeaking = () => currentId
 
 // How fast the voice talks: 1 is normal speed. Set from "Make it easier".
 let speed = 0.85
@@ -14,6 +18,7 @@ export function setVoiceSpeed(value) {
 }
 
 export function stopSpeaking() {
+  currentId = null
   if (current) {
     current.pause()
     current = null
@@ -44,6 +49,11 @@ function speakWithDevice(text, onEnd) {
 
 export function speak(id, onEnd) {
   stopSpeaking()
+  currentId = id
+  const done = () => {
+    if (currentId === id) currentId = null
+    onEnd?.()
+  }
   const text = narration[id] ?? id
   const audio = new Audio(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`)
   current = audio
@@ -53,9 +63,9 @@ export function speak(id, onEnd) {
     if (fellBack || current !== audio) return
     fellBack = true
     current = null
-    speakWithDevice(text, onEnd)
+    speakWithDevice(text, done)
   }
-  audio.onended = () => onEnd?.()
+  audio.onended = done
   audio.onerror = fallBack
   audio.play().catch(fallBack)
 }

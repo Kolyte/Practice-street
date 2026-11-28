@@ -72,13 +72,16 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 6. Forgotten password: find the link, get a reset code, choose a new password
 7. Spot the scam call: "Lily" asks for your code. Hang up, call the real number, or share it
 8. Corner Market: real deal or fake offer?
-9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
-10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
-11. Talk to Percy: answer "real or scam?" questions (and the scam call) out loud. With
+9. Practise more (`/practise`): rounds of 5 extra examples from 17 texts, emails, social media
+   posts, voicemails and offers, some scams and some real (`src/content/examples.js`). Unseen ones
+   come first. A wrong answer is explained first, then gets a "good try".
+10. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
+11. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
+12. Talk to Percy: answer "real or scam?" questions (and the scam call) out loud. With
     Percy's ElevenLabs agent set up, it's a real conversation: he works out what you meant,
     answers questions like "what's a bank transfer?", and asks again if he isn't sure.
     Without it, Percy uses simple word matching instead
-12. 3D, in the style of a banking app: the high street as a white architect's model, a premium
+13. 3D, in the style of a banking app: the high street as a white architect's model, a premium
     card, security shield and gold coins on the welcome screen, a coin stack for your progress,
     and gold coins that rain down when you get one right
 

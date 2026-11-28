@@ -6,6 +6,8 @@
 //
 // Keep it plain: short sentences, everyday words, one idea per line.
 
+import { EXAMPLE_LINES } from './examples.js'
+
 export const narration = {
   // Welcome and the high street
   welcome:
@@ -49,11 +51,11 @@ export const narration = {
   scamParcelRight:
     "Well spotted, that's a scam. It came out of the blue, it's in a rush, and it asks you to pay through a strange link. Real companies don't do that.",
   scamParcelWrong:
-    "That one was actually a scam. Good thing this is practice. Look out for messages that rush you and ask you to pay through a link.",
+    "That one was actually a scam. It rushes you, and asks you to pay a small fee through a link. Real delivery companies don't do that, and the web address isn't theirs.",
   scamRealRight:
     "Yes, that one is real. It has no link, asks for nothing, and tells you to use the number on your card. That's how a real bank talks.",
   scamRealWrong:
-    "Being careful is good. This one was actually real. It has no link and asks for nothing. If you're ever unsure, call the number on the back of your card.",
+    "This one was actually real. It has no link, and it asks for nothing. It tells you to use the number on the back of your card, which is exactly what a real bank does.",
 
   // Forgotten password
   recoverIntro:
@@ -77,7 +79,7 @@ export const narration = {
   callOfficial:
     "Brilliant. That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
   callShare:
-    "That's exactly what the scammer wanted. Don't worry, it's only practice. Remember: your bank will never ask for your code. Let's try again.",
+    "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. Good try, though. It's only practice, so let's have another go.",
 
   // Talking to Penny: questions, clues, and "say that again"
   talkAsk: "Does this look suspicious to you? Tell me: is it real, or is it a scam?",
@@ -96,6 +98,15 @@ export const narration = {
   marketVoucherHint: "Here's a clue. Did you enter a competition? And would a real shop ever ask for your PIN?",
   marketDeliveryHint: "Here's a clue. How does it ask you to pay, and where?",
 
+  // After a wrong answer: first the explanation, then one of these
+  goodTryScam: "Good try. Scams like this are made to fool people, and now you know what to look for.",
+  goodTryReal: "Good try. Being careful is never a bad thing, and now you know what a real one looks like.",
+
+  // Practise more
+  practiseIntro:
+    "Here are some more messages to practise on. Some are scams and some are real. Take your time, and look for the clues.",
+  practiseDone: "Well done for practising. The more you see, the easier scams are to spot.",
+
   // Corner Market
   marketIntro:
     "Welcome to Corner Market. Online shops have great deals, but some offers are fake. For each one, decide: real deal, or fake offer?",
@@ -108,7 +119,7 @@ export const narration = {
   marketPhoneWrong:
     "That one was fake. A brand new phone for under ten pounds is too good to be true. And never pay a stranger by bank transfer.",
   marketTeaRight: "That's right, it's a real deal. A normal discount, and you pay in the usual way.",
-  marketTeaWrong: "Being careful is wise, but this one is real. It's a small, normal discount and asks for nothing unusual.",
+  marketTeaWrong: "This one is real. It's a small, normal discount, and you pay in the usual way. It asks for nothing unusual.",
   marketVoucherRight:
     "Spot on, it's fake. You can't win a prize you never entered, and no real shop will ever ask for your PIN.",
   marketVoucherWrong:
@@ -130,6 +141,9 @@ export const narration = {
     "Here is your progress code. Write it down, or print your certificate. Next time, type the code in and you'll carry on where you left off. We don't keep your name or any personal details.",
   surgeryIntro:
     "Oakfield Surgery is opening soon. Here you'll practise booking a doctor's appointment.",
+
+  // The extra examples for Practise more (see examples.js)
+  ...EXAMPLE_LINES,
 }
 
 // Scam text messages shown on the practice phone (not read aloud by default)

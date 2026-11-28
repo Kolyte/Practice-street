@@ -7,6 +7,7 @@
 // name (like 'parcel'), so nobody can change what Percy is told.
 
 import { narration, texts, offers } from './narration.js'
+import { EXAMPLES } from './examples.js'
 
 const REAL_OR_SCAM = {
   real: 'They think it is real, genuine or safe.',
@@ -30,7 +31,19 @@ const offerScenario = (id) => ({
   clue: narration[`${id}Hint`],
 })
 
+// The extra examples in "Practise more"
+const exampleScenario = (e) => ({
+  setting: 'Practise more: extra examples to judge, real or scam.',
+  shows: `${{ text: 'A text message', email: 'An email', post: 'A social media post', voicemail: 'A voicemail', offer: 'An offer online' }[e.kind]} from "${e.from}"${e.subject ? `, subject "${e.subject}"` : ''}: "${e.text}"`,
+  question: e.kind === 'offer' ? narration.talkAskOffer : narration.talkAsk,
+  choices: e.kind === 'offer' ? REAL_OR_FAKE_OFFER : REAL_OR_SCAM,
+  answer: e.isScam ? 'scam' : 'real',
+  why: e.right,
+  clue: e.hint,
+})
+
 export const SCENARIOS = {
+  ...Object.fromEntries(EXAMPLES.map((e) => [e.id, exampleScenario(e)])),
   parcel: {
     setting: 'Penny Bank lesson, on the practice phone.',
     shows: `A text message from "${texts.parcel.from}": "${texts.parcel.text}"`,

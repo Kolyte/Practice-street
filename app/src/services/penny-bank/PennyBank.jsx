@@ -164,6 +164,7 @@ export default function PennyBank({ go }) {
           <button className="btn btn-primary" onClick={() => go('call')}>
             Play: spot the scam call <Icon name="arrow" />
           </button>
+          <button className="btn btn-secondary" onClick={() => go('practise')}>Practise with more examples</button>
           <button className="btn btn-secondary" onClick={() => go('street')}>Back to the street</button>
         </Step>
       )

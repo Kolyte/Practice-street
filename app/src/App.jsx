@@ -10,6 +10,7 @@ import CornerMarket from './services/corner-market/CornerMarket.jsx'
 import OakfieldSurgery from './services/oakfield-surgery/OakfieldSurgery.jsx'
 import ScamCall from './games/scam-call/ScamCall.jsx'
 import Progress from './progress/Progress.jsx'
+import PractiseMore from './practise/PractiseMore.jsx'
 import TutorScreen from './tutor/TutorScreen.jsx'
 import { stopSpeaking } from './components/speak.js'
 import { useApp } from './AppState.jsx'
@@ -24,6 +25,7 @@ const PLACES = {
   market: CornerMarket,
   surgery: OakfieldSurgery,
   progress: Progress,
+  practise: PractiseMore,
   tutor: TutorScreen,
 }
 

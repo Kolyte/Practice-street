@@ -44,6 +44,7 @@ export default function CornerMarket({ go }) {
       <button className="btn btn-primary" onClick={() => go('progress')}>
         Get my progress code <Icon name="arrow" />
       </button>
+      <button className="btn btn-secondary" onClick={() => go('practise')}>Practise with more examples</button>
       <button className="btn btn-secondary" onClick={() => go('street')}>Back to the street</button>
     </Step>
   )
