@@ -4,8 +4,8 @@ import { DEFAULT_SETTINGS, useApp } from '../AppState.jsx'
 // Choices are remembered on this phone.
 const GROUPS = [
   { key: 'textSize', label: 'Text size', options: [['s', 'Small'], ['m', 'Standard'], ['l', 'Large'], ['xl', 'Extra large']] },
-  { key: 'theme', label: 'Colours', options: [['paper', 'Paper'], ['dark', 'Dark'], ['contrast', 'High contrast']] },
-  { key: 'font', label: 'Lettering', options: [['clear', 'Clear'], ['classic', 'Classic'], ['dyslexic', 'Dyslexia friendly']] },
+  { key: 'theme', label: 'Colours', options: [['paper', 'Light'], ['dark', 'Dark'], ['contrast', 'High contrast']] },
+  { key: 'font', label: 'Lettering', options: [['clear', 'Standard'], ['legible', 'Extra clear'], ['classic', 'Classic'], ['dyslexic', 'Dyslexia friendly']] },
   { key: 'spacing', label: 'Line spacing', options: [['normal', 'Normal'], ['roomy', 'Roomy']] },
 ]
 const SWITCHES = [

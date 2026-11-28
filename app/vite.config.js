@@ -18,8 +18,8 @@ export default defineConfig({
         name: 'Practice Street',
         short_name: 'Practice St',
         description: 'Make your mistakes on Practice Street, not on your real bank.',
-        theme_color: '#1f4e5f',
-        background_color: '#fff8ee',
+        theme_color: '#f2f2f7',
+        background_color: '#f2f2f7',
         display: 'standalone',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },

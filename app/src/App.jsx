@@ -52,15 +52,17 @@ export default function App() {
 
   return (
     <div className={`app ${learnerPlace ? 'with-phone' : ''}`}>
-      <header className="top-bar no-print">
-        <button className="brand" aria-label="Practice Street (practice only): go to the high street" onClick={() => go(place === 'tutor' ? 'welcome' : 'street')}>
-          <span className="brand-mark" aria-hidden="true">PS</span>
-          <span className="brand-name">Practice Street</span>
-          <span className="practice-chip" title="Everything here is pretend. You can't lose money.">PRACTICE</span>
-        </button>
-        <button className="btn btn-small" onClick={() => setShowSettings(true)}>
-          <Icon name="sliders" /> Make it easier
-        </button>
+      <header className="masthead no-print">
+        <div className="top-bar">
+          <button className="brand" aria-label="Practice Street (practice only): go to the high street" onClick={() => go(place === 'tutor' ? 'welcome' : 'street')}>
+            <span className="brand-mark" aria-hidden="true"><Icon name="shop" size="1.2em" /></span>
+            <span className="brand-name">Practice Street</span>
+            <span className="practice-chip practice-mode" title="Everything here is pretend. You can't lose money.">Practice mode</span>
+          </button>
+          <button className="btn btn-small btn-settings" onClick={() => setShowSettings(true)}>
+            <Icon name="sliders" /> Make it easier
+          </button>
+        </div>
       </header>
 
       <main className="main">
@@ -69,7 +71,7 @@ export default function App() {
 
       {!['welcome', 'street', 'tutor'].includes(place) && (
         <nav className="bottom-nav no-print">
-          <button className="link-btn" onClick={() => go('street')}>
+          <button className="btn btn-back" onClick={() => go('street')}>
             <Icon name="back" /> Back to the high street
           </button>
         </nav>
