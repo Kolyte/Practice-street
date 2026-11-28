@@ -105,25 +105,12 @@ strong { font-weight: 700; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 .icon { flex: none; vertical-align: -0.2em; }
+@media (max-width: 480px) { .brand-name { display: none; } }
 
 /* ---------- Layout ---------- */
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .main { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 0.75rem 16px 2rem; }
-
-.practice-banner {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap;
-  padding: 0.35rem 0.5rem;
-  background: repeating-linear-gradient(-45deg, #e1ac35 0 14px, #1d211f 14px 28px);
-  border-bottom: 2px solid #1d211f;
-  font-family: 'Atkinson Hyperlegible', sans-serif; letter-spacing: 0;
-}
-.tape-label {
-  background: #1d211f; color: #e1ac35; font-weight: 700; letter-spacing: 0.14em;
-  padding: 0.1rem 0.6rem; font-size: 0.8rem; border: 2px solid #e1ac35;
-}
-.tape-text { background: #e1ac35; color: #1d211f; font-weight: 700; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
 
 .top-bar {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
@@ -163,8 +150,8 @@ strong { font-weight: 700; }
   background: var(--surface); color: var(--ink);
 }
 .btn-read {
-  width: auto; min-height: 42px; margin: 0.35rem 0 0; padding: 0.25rem 0.8rem; font-size: 0.85rem;
-  background: var(--gold); color: #1d211f; box-shadow: 0 2px 0 var(--line);
+  width: auto; min-height: 40px; margin: 0.2rem 0 0; padding: 0.2rem 0.7rem; font-size: 0.8rem;
+  background: transparent; color: var(--ink); border-width: 1.5px; border-color: var(--soft); box-shadow: none;
 }
 .btn-real { background: var(--good); color: var(--primary-ink); }
 .btn-scam { background: var(--bad); color: var(--primary-ink); }
@@ -204,18 +191,19 @@ strong { font-weight: 700; }
 .coach .penny { flex: none; animation: bob 3.2s ease-in-out infinite; }
 .bubble {
   position: relative; flex: 1; min-width: 0;
-  background: var(--surface); border: 2px solid var(--line); border-radius: 12px;
-  padding: 0.75rem 0.9rem;
-  box-shadow: 3px 3px 0 var(--soft);
+  background: var(--surface); border: 1.5px solid var(--soft); border-radius: 12px;
+  padding: 0.65rem 0.85rem;
 }
 .bubble::before, .bubble::after {
   content: ''; position: absolute; top: 18px; border: 9px solid transparent; border-left: 0;
 }
-.bubble::before { left: -11px; border-right-color: var(--line); }
+.bubble::before { left: -10px; border-right-color: var(--soft); }
 .bubble::after { left: -7px; border-right-color: var(--surface); }
 .bubble p:last-of-type { margin-bottom: 0.2rem; }
-.coach-cheer .bubble { box-shadow: 3px 3px 0 var(--good); }
-.coach-thinking .bubble { box-shadow: 3px 3px 0 var(--gold); }
+.coach-cheer .bubble { border-color: var(--good); }
+.coach-cheer .bubble::before { border-right-color: var(--good); }
+.coach-thinking .bubble { border-color: var(--gold); }
+.coach-thinking .bubble::before { border-right-color: var(--gold); }
 .penny-cheer { animation: hop 0.55s ease-out 2 !important; }
 
 @keyframes bob { 50% { transform: translateY(-3px); } }
@@ -372,7 +360,7 @@ strong { font-weight: 700; }
 
 /* iPhone-style notification that drops in when a text arrives */
 .notification {
-  position: fixed; left: 10px; right: 10px; top: 3.4rem; z-index: 25; margin: 0 auto; max-width: 420px;
+  position: fixed; left: 10px; right: 10px; top: 0.75rem; z-index: 25; margin: 0 auto; max-width: 420px;
   display: grid; gap: 1px; text-align: left; cursor: pointer;
   background: rgba(246, 246, 246, 0.97); color: #000; border: 1px solid #d0d0d4; border-radius: 20px;
   padding: 0.65rem 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,.25);
@@ -402,7 +390,7 @@ strong { font-weight: 700; }
 @media (min-width: 1100px) {
   .with-phone .main, .with-phone .top-bar, .with-phone .bottom-nav { margin-left: max(16px, calc(50vw - 520px)); }
   .phone-holder, .phone-holder.open {
-    display: block; position: fixed; left: auto; bottom: auto; right: max(32px, calc(50vw - 540px)); top: 6rem;
+    display: block; position: fixed; left: auto; bottom: auto; right: max(32px, calc(50vw - 540px)); top: 4rem;
     --phone-h: min(600px, calc(100vh - 8rem)); --phone-w: 295px; animation: none;
   }
 }
@@ -477,7 +465,6 @@ strong { font-weight: 700; }
 
 @media (max-width: 360px) {
   .street, .choice-row { grid-template-columns: 1fr; }
-  .brand > span:last-child { display: none; }
 }
 
 /* ---------- Scam call ---------- */
@@ -601,7 +588,7 @@ strong { font-weight: 700; }
 /* ---------- Printing the certificate ---------- */
 
 @media print {
-  .no-print, .practice-banner, .phone-holder, .phone-tab, .notification, .celebrate { display: none !important; }
+  .no-print, .phone-holder, .phone-tab, .notification, .celebrate { display: none !important; }
   body { background: #fff; }
   .main { max-width: none; padding: 0; margin: 0; }
   .print-only { display: block; }

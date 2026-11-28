@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import PracticeBanner from './components/PracticeBanner.jsx'
 import PracticePhone from './components/PracticePhone.jsx'
 import Settings from './components/Settings.jsx'
 import Welcome from './components/Welcome.jsx'
@@ -53,11 +52,11 @@ export default function App() {
 
   return (
     <div className={`app ${learnerPlace ? 'with-phone' : ''}`}>
-      <PracticeBanner />
       <header className="top-bar no-print">
-        <button className="brand" onClick={() => go(place === 'tutor' ? 'welcome' : 'street')}>
+        <button className="brand" aria-label="Practice Street (practice only): go to the high street" onClick={() => go(place === 'tutor' ? 'welcome' : 'street')}>
           <span className="brand-mark" aria-hidden="true">PS</span>
-          <span>Practice Street</span>
+          <span className="brand-name">Practice Street</span>
+          <span className="practice-chip" title="Everything here is pretend. You can't lose money.">PRACTICE</span>
         </button>
         <button className="btn btn-small" onClick={() => setShowSettings(true)}>
           <Icon name="sliders" /> Make it easier

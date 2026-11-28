@@ -11,7 +11,7 @@ export const narration = {
   welcome:
     "Hello, and welcome to Practice Street. Everything here is pretend, so you can't break anything or lose any money. Take your time. Mistakes are how we learn.",
   street:
-    "This is the high street. Each shop is a pretend online service. Tap a shop to start practising. Penny Bank is a good place to begin.",
+    "Tap a shop to start practising. Penny Bank is a good place to begin.",
 
   // Penny Bank: signing up
   bankIntro:
