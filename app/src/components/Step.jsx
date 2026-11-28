@@ -19,8 +19,8 @@ export default function Step({ id, title, mood, children, progress }) {
       {progress && (
         <div className="step-count">
           <span>Step {progress[0]} of {progress[1]}</span>
-          <span className="dots" aria-hidden="true">
-            {Array.from({ length: progress[1] }, (_, i) => <span key={i} className={i < progress[0] ? 'on' : ''} />)}
+          <span className="progress-track" aria-hidden="true">
+            <span style={{ width: `${(progress[0] / progress[1]) * 100}%` }} />
           </span>
         </div>
       )}

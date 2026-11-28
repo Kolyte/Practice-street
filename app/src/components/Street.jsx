@@ -18,26 +18,28 @@ export default function Street({ go }) {
   return (
     <Step id="street" title="The high street">
       <StampCard onClick={() => go('progress')} />
-      <div className="street">
+      <h3 className="list-label" id="shops-label">Shops</h3>
+      <ul className="street" aria-labelledby="shops-label">
         {SHOPS.map((shop) => {
           const got = shop.lessons.filter((l) => done.includes(l)).length
           const complete = shop.lessons.length > 0 && got === shop.lessons.length
           return (
-            <button key={shop.id} className={`shop shop-${shop.id}`} onClick={() => go(shop.id)}>
-              <span className="fascia">{shop.name}</span>
-              <span className="frontage" aria-hidden="true">
-                <span className="shop-window"><Icon name={shop.icon} size="2em" /></span>
-                <span className="shop-door" />
-              </span>
-              <span className="shop-what">{shop.what}</span>
-              {shop.soon && <span className="shop-status">Opening soon</span>}
-              {complete && <span className="shop-status done"><Icon name="check" size="1em" /> Finished</span>}
-              {!complete && got > 0 && <span className="shop-status">{got} of {shop.lessons.length} done</span>}
-            </button>
+            <li key={shop.id}>
+              <button className={`shop shop-${shop.id}`} onClick={() => go(shop.id)}>
+                <span className="shop-icon" aria-hidden="true"><Icon name={shop.icon} size="1.4em" /></span>
+                <span className="shop-text">
+                  <span className="shop-name">{shop.name}</span>
+                  <span className="shop-what">{shop.what}</span>
+                  {shop.soon && <span className="shop-status">Opening soon</span>}
+                  {complete && <span className="shop-status done"><Icon name="check" size="1em" /> Finished</span>}
+                  {!complete && got > 0 && <span className="shop-status">{got} of {shop.lessons.length} done</span>}
+                </span>
+                <span className="shop-go" aria-hidden="true"><Icon name="chevron" /></span>
+              </button>
+            </li>
           )
         })}
-      </div>
-      <div className="pavement" aria-hidden="true" />
+      </ul>
       <JoinWorkshop />
     </Step>
   )

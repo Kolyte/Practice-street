@@ -24,6 +24,8 @@ const PATHS = {
   speech: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></>,
   medal: <><circle cx="12" cy="15" r="5.5" /><path d="M8.5 10.5L6 3h4l2 5 2-5h4l-2.5 7.5" /></>,
   dice: <><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="9" cy="9" r=".8" fill="currentColor" /><circle cx="15" cy="15" r=".8" fill="currentColor" /><circle cx="15" cy="9" r=".8" fill="currentColor" /><circle cx="9" cy="15" r=".8" fill="currentColor" /></>,
+  shop: <><path d="M3.5 9.5L5 4h14l1.5 5.5" /><path d="M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.8 0 2.8 2.8 0 0 0 5.6 0" /><path d="M5 12v8h14v-8M10 20v-5h4v5" /></>,
+  chevron: <path d="M9 5l7 7-7 7" />,
   help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v1M12 17v.2" /></>,
 }
 

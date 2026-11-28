@@ -18,7 +18,7 @@ const SAVE_KEY = 'practice-street'
 export const DEFAULT_SETTINGS = {
   textSize: 'm', // s | m | l | xl
   theme: 'paper', // paper | dark | contrast
-  font: 'clear', // clear | classic | dyslexic
+  font: 'clear', // clear (the phone's own font) | legible | classic | dyslexic
   spacing: 'normal', // normal | roomy
   autoRead: true,
   voiceSpeed: 'relaxed', // slow | relaxed | normal

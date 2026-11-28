@@ -20,7 +20,10 @@ export default function Welcome({ go }) {
 
   return (
     <Step id="welcome" title="Welcome to Practice Street" mood="cheer">
-      <p className="slogan">Make your mistakes on Practice Street, not on your real bank.</p>
+      <div className="hero">
+        <p className="slogan">Make your mistakes on Practice Street, not on your real bank.</p>
+        <p className="hero-sub">Every shop here is pretend. Nothing is real, and you can't lose any money.</p>
+      </div>
       <button className="btn btn-primary btn-huge" onClick={() => go('street')}>Let's start</button>
 
       {!haveCode ? (
