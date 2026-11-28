@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { canListen, listenOnce, stopListening, understand } from './listen.js'
 import { nowSpeaking, speak, stopSpeaking } from './speak.js'
-import { getPercyReady, pennyStatus, startPercy } from './penny-ai.js'
+import { getPercyReady, pennyStatus, percyProblem, startPercy } from './penny-ai.js'
 import { narration } from '../content/narration.js'
 import { useApp } from '../AppState.jsx'
 import Icon from './Icon.jsx'
@@ -45,6 +45,8 @@ export default function TalkToPercy({ intents, answers, askId, hintId, retryId =
   const [reply, setReply] = useState('')
   const [problem, setProblem] = useState(null)
   const [agent, setAgent] = useState(false)
+  // Why Percy's full chat isn't being used, shown as a small note so it's easy to fix
+  const [backupWhy, setBackupWhy] = useState(null)
   const replies = useRef(0) // clues or "say again"s since the learner last tapped the button
   const live = useRef(true)
   const chat = useRef(null) // the conversation with Percy's agent, while it's on
@@ -56,8 +58,12 @@ export default function TalkToPercy({ intents, answers, askId, hintId, retryId =
     live.current = true
     if (scenario && canUseMic()) {
       pennyStatus().then((s) => {
-        if (!live.current || !s.agent) return
+        if (!live.current) return
+        if (!s.agent) return setBackupWhy(s.why === 'no-server'
+          ? "the server isn't running"
+          : 'the server has no ELEVENLABS_AGENT_ID (run the setup script, then restart the server)')
         setAgent(true)
+        setBackupWhy(null)
         getPercyReady(scenario) // so the chat starts quickly when they tap
       })
     }
@@ -112,6 +118,7 @@ export default function TalkToPercy({ intents, answers, askId, hintId, retryId =
       clearTimeout(timer)
       // Couldn't reach Percy's agent: use the backup instead, if the browser can listen
       if (!still()) return
+      setBackupWhy(percyProblem ?? 'something went wrong')
       if (canListen()) return askAndListen()
       setProblem('offline')
       return setState('error')
@@ -245,6 +252,9 @@ export default function TalkToPercy({ intents, answers, askId, hintId, retryId =
         {reply && !['idle', 'asking', 'error'].includes(state) && <p className="talk-reply">{reply}</p>}
         {state === 'tired' && <p className="small talk-example">You can tap your answer above, or talk to Percy again.</p>}
         {state === 'error' && <p className="talk-reply">{messages[problem] ?? messages.other}</p>}
+        {backupWhy && scenario && (
+          <p className="small talk-example">Using simple listening, because {backupWhy}.</p>
+        )}
       </div>
     </div>
   )

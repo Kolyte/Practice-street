@@ -14,8 +14,9 @@ let status = null // a promise of { agent }, asked once per visit
 
 export function pennyStatus() {
   status ??= fetch('/api/penny/status', { signal: withTimeout(4000) })
-    .then((res) => (res.ok ? res.json() : { agent: false }))
-    .catch(() => ({ agent: false }))
+    .then((res) => (res.ok ? res.json() : { agent: false, why: 'no-server' }))
+    .catch(() => ({ agent: false, why: 'no-server' }))
+    .then((s) => (s.agent || s.why ? s : { ...s, why: 'not-set-up' }))
     .then((s) => {
       // If it failed (for example the phone was offline), ask again next time
       if (!s.agent) setTimeout(() => { status = null }, 30_000)
@@ -30,10 +31,18 @@ export function pennyStatus() {
 let ready = null // { scenario, at, session: promise }
 const FRESH_MS = 4 * 60_000
 
+// Why the last chat couldn't start, for the note on screen and the console
+export let percyProblem = null
+
 const fetchSession = (scenario) =>
   fetch(`/api/penny/session?scenario=${encodeURIComponent(scenario)}`, { signal: withTimeout(10000) })
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null)
+    .then(async (res) => {
+      if (res.ok) return res.json()
+      const body = await res.json().catch(() => ({}))
+      percyProblem = `the server said: ${body.error ?? res.status}`
+      return null
+    })
+    .catch(() => { percyProblem = "couldn't reach the server"; return null })
 
 export function getPercyReady(scenario) {
   import('@elevenlabs/client').catch(() => {})
@@ -56,6 +65,7 @@ function takeSession(scenario) {
 //   onMode(mode)      'speaking' or 'listening'
 //   onEnd()           the chat finished
 export async function startPercy({ scenario, onAnswer, onHeard, onSaid, onMode, onEnd }) {
+  percyProblem = null
   try {
     const session = await takeSession(scenario)
     if (!session) return null
@@ -81,10 +91,14 @@ export async function startPercy({ scenario, onAnswer, onHeard, onSaid, onMode, 
       onMessage: ({ message, role, source }) => ((role ?? source) === 'user' ? onHeard(message) : onSaid(message)),
       onModeChange: ({ mode }) => onMode(mode),
       onDisconnect: () => onEnd(),
-      onError: () => {},
+      onError: (message) => console.warn('Percy:', message),
     })
     return conversation
-  } catch {
+  } catch (err) {
+    percyProblem = err?.name === 'NotAllowedError' ? 'the microphone was blocked' : `ElevenLabs: ${err?.message ?? err}`
+    console.warn('Percy could not start:', err)
     return null
+  } finally {
+    if (percyProblem) console.warn('Percy could not start:', percyProblem)
   }
 }

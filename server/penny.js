@@ -62,7 +62,8 @@ export function addPercyRoutes(app) {
         { headers: { 'xi-api-key': key }, signal: AbortSignal.timeout(10_000) },
       )
       if (!r.ok) {
-        console.warn(`Percy: ElevenLabs error ${r.status}`)
+        // ElevenLabs' reason (about the key or agent, never about the learner)
+        console.warn(`Percy: ElevenLabs error ${r.status}: ${(await r.text()).slice(0, 300)}`)
         return res.status(502).json({ error: 'Percy is unavailable' })
       }
       const { signed_url: signedUrl } = await r.json()
