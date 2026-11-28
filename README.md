@@ -57,8 +57,13 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 
 1. Welcome from Penny, the friendly coin, with read-aloud and "Make it easier" settings
    (text size, colours, dyslexia-friendly lettering, line spacing, fewer animations)
-2. The high street: Penny Bank, the Phone Box game, Corner Market (Oakfield Surgery is "opening soon")
-3. Penny Bank: pick a username, make a strong password with live coaching. The checker
+2. The high street: a 3D street you can tap to walk into each shop (the camera glides up to the
+   door). Shops light up once you've started them and get a gold plaque when finished. The same
+   shops are listed underneath for screen readers and anyone who prefers a list
+3. Penny Bank, which looks and works like a real UK banking app (`services/penny-bank/BankApp.jsx`):
+   open an account, see your balance and recent payments, and "Pay someone". Paying a new payee
+   from a text shows the real "name doesn't match" check and the "has anyone asked you to pay?"
+   questions banks use. Pick a username, make a strong password with live coaching. The checker
    (`src/components/passwordCheck.js`) works like real ones: it spots names (yours or anyone's),
    everyday words, well-known passwords (even as "P@ssw0rd"), keyboard patterns, repeats, years
    and dates, and says how long a computer would take to guess it

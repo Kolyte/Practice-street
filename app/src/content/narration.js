@@ -24,7 +24,21 @@ export const narration = {
   bankCodeSent:
     "Penny Bank has sent a code to your practice phone. This is called two-step checking. It proves it's really you. Look at the phone, then type the code here.",
   bankCodeWrong: "That doesn't quite match. No harm done. Have another look at the practice phone.",
-  bankCodeRight: "Perfect. That's the right code. Your practice account is ready.",
+  bankCodeRight:
+    "Perfect. That's the right code. Your practice account is ready. Have a look around, and try paying someone. It's all pretend money.",
+
+  // Penny Bank: paying someone
+  payScenario:
+    "A text says it's from your grandson Daniel. He says he's got a new bank account, and asks you to send fifty pounds for his train fare today. Let's see what happens when you add him as a new payee.",
+  payNoMatch:
+    "Look at this warning. The bank checked the name on that account, and it doesn't match. That's a big warning sign. Scammers often pretend to be family with a new number or a new account.",
+  payStopped:
+    "Well done. Stopping to check is exactly right. Ring Daniel on the number you already have for him, not a number from the message. A real family member won't mind.",
+  payCheckStop:
+    "Good, you told the bank the truth. When someone else tells you to make a payment, or what to say, it's very often a scam. The bank has stopped this payment to keep your money safe.",
+  payScammed:
+    "In real life, that money would now be with a scammer, and it's very hard to get back. Don't worry, it's only practice. Remember: if the name doesn't match, or someone is telling you to pay, stop and check first.",
+  paySent: "Done. Your payment has gone. You can see it at the top of your recent payments.",
   bankTipPasskey:
     "Here's a handy tip. Some apps let you sign in with a passkey. That means using your fingerprint, face, or phone PIN instead of a password. Passkeys can't be guessed or stolen by a fake website.",
 

@@ -93,8 +93,16 @@ function sceneKit(r) {
 
 /* ---------- The high street: an architect's model ---------- */
 
-export function streetScene(r, css) {
+// options.progress: { bank: 'done' | 'started' | 'none', ... } changes how each shop looks:
+// windows light up once you've started there, and a gold plaque appears when you've finished.
+export function streetScene(r, css, { progress = {} } = {}) {
   const { meshes, geometry, add, block, shadow } = sceneKit(r)
+  const LIT = { color: rgb('#ffb84a'), metal: 0, rough: 0.4, glow: 0.42 } // warm lights on inside
+  const windows = (id) => (progress[id] === 'started' || progress[id] === 'done' ? LIT : GLASS)
+  const plaque = (id, x, y, z) => {
+    if (progress[id] !== 'done') return
+    add(turnX(coinShape(0.13, 0.04), Math.PI / 2), GOLD, at(x, y, z))
+  }
   const at = (x, y, z, rot = [0, 0, 0], s = 1) => mat4.compose([x, y, z], rot, s)
   const accent = (name, rough = 0.32) => ({ ...paint(css(name), rough), color: rgb(css(name)).map((c) => c * 0.82) })
   const white = paint('#ffffff', 0.4)
@@ -122,8 +130,9 @@ export function streetScene(r, css) {
     block(x, 1.4, -0.27, 1.78, 0.18, 1.18, STONE)
     block(x, 1.4, 0.33, 1.1, 0.07, 0.02, blue)
     add(prism(1.86, 0.36, 1.26), STONE, at(x, 1.49, -0.27))
-    block(x, 0.6, 0.03, 0.32, 0.62, 0.02, GLASS)
+    block(x, 0.6, 0.03, 0.32, 0.62, 0.02, windows('bank'))
     block(x, 0.93, 0.035, 0.38, 0.04, 0.02, blue)
+    plaque('bank', x + 0.48, 0.62, 0.04)
   }
 
   // The phone box: the classic British red kiosk
@@ -135,8 +144,9 @@ export function streetScene(r, css) {
     block(x, 1.55, -0.05, 0.68, 0.08, 0.68, red)
     add(turnZ(cylinder(0.3, 0.64, 28), Math.PI / 2), red, at(x, 1.59, -0.05))
     block(x, 1.38, 0.255, 0.44, 0.08, 0.02, white)
+    plaque('call', x, 0.2, 0.27)
     for (let row = 0; row < 3; row++) {
-      for (let col = 0; col < 2; col++) block(x - 0.12 + col * 0.24, 0.52 + row * 0.27, 0.255, 0.2, 0.22, 0.02, paint('#dde7ef', 0.12))
+      for (let col = 0; col < 2; col++) block(x - 0.12 + col * 0.24, 0.52 + row * 0.27, 0.255, 0.2, 0.22, 0.02, progress.call === 'started' || progress.call === 'done' ? LIT : paint('#dde7ef', 0.12))
     }
   }
 
@@ -145,8 +155,10 @@ export function streetScene(r, css) {
     const x = 0.55, green = accent('--c-market')
     shadow(x, -0.25, 1.05, 0.8)
     block(x, 0.7, -0.35, 1.6, 1.4, 1.1, STONE)
-    block(x, 0.52, 0.215, 1.38, 0.82, 0.02, GLASS)
-    block(x + 0.38, 0.52, 0.23, 0.02, 0.82, 0.02, STONE)
+    block(x, 0.52, 0.215, 1.38, 0.82, 0.02, windows('market'))
+    plaque('market', x + 0.62, 1.18, 0.26)
+    for (const mx of [-0.34, 0.38]) block(x + mx, 0.52, 0.23, 0.03, 0.82, 0.02, STONE)
+    block(x - 0.2, 0.34, 0.23, 1.0, 0.03, 0.02, STONE)
     block(x, 1.18, 0.22, 1.5, 0.16, 0.04, green)
     block(x, 1.0, 0.43, 1.56, 0.04, 0.42, green, [0.28, 0, 0])
     for (const dx of [-0.62, 0.62]) {
@@ -165,7 +177,7 @@ export function streetScene(r, css) {
     for (let row = 0; row < 2; row++) {
       for (let col = 0; col < 3; col++) {
         if (row === 0 && col === 1) continue
-        block(x - 0.58 + col * 0.58, 0.55 + row * 0.72, 0.215, 0.36, 0.42, 0.02, GLASS)
+        block(x - 0.58 + col * 0.58, 0.55 + row * 0.72, 0.215, 0.36, 0.42, 0.02, windows('surgery'))
       }
     }
     block(x, 0.38, 0.215, 0.36, 0.72, 0.02, GLASS)
@@ -188,24 +200,51 @@ export function streetScene(r, css) {
   }
 
   const camera = { eye: [0, 5, 11], target: [0, 0.95, 0], fov: 0.5 }
+  const doors = { bank: -2.9, call: -1.22, market: 0.55, surgery: 2.8 }
+  let flight = null
+  const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2)
+  const mix = (a, b, p) => a.map((v, i) => v + (b[i] - v) * p)
   return {
     meshes,
     camera,
     // Name tags shown above each building (drawn as text on top of the picture)
     labels: [
-      { text: 'Penny Bank', short: 'Bank', at: [-2.9, 1.98, -0.1], colour: css('--c-bank') },
-      { text: 'Phone Box', short: 'Phone Box', at: [-1.22, 2.0, -0.05], colour: '#b5121b' },
-      { text: 'Corner Market', short: 'Market', at: [0.55, 1.55, 0.1], colour: css('--c-market') },
-      { text: 'Oakfield Surgery', short: 'Surgery', at: [2.8, 2.14, -0.2], colour: css('--c-surgery') },
+      { id: 'bank', text: 'Penny Bank', short: 'Bank', at: [-2.9, 1.98, -0.1], colour: css('--c-bank') },
+      { id: 'call', text: 'Phone Box', short: 'Phone Box', at: [-1.22, 2.0, -0.05], colour: '#b5121b' },
+      { id: 'market', text: 'Corner Market', short: 'Market', at: [0.55, 1.55, 0.1], colour: css('--c-market') },
+      { id: 'surgery', text: 'Oakfield Surgery', short: 'Surgery', at: [2.8, 2.14, -0.2], colour: css('--c-surgery') },
+    ].map((l) => ({ ...l, done: progress[l.id] === 'done', soon: progress[l.id] === 'soon' })),
+    // Boxes around each building, for working out which one was tapped
+    hotspots: [
+      { id: 'bank', box: [-3.85, 0, -0.95, -1.95, 1.9, 0.5] },
+      { id: 'call', box: [-1.57, 0, -0.4, -0.87, 1.9, 0.3] },
+      { id: 'market', box: [-0.25, 0, -0.9, 1.35, 1.45, 0.7] },
+      { id: 'surgery', box: [1.85, 0, -0.95, 3.75, 2.0, 0.5] },
     ],
+    // Glide up to a building's door, as if walking in
+    flyTo(id) { flight = { id, start: null } },
     light: [-0.75, 0.9, 0.55], // from the upper left, so the right-hand sides fall into shade
     studio: { top: rgb('#f3f5fa'), horizon: rgb('#b9c0cc'), ground: rgb('#5d6575'), exposure: 0.78, groundShade: 0.5 },
     update(t, pointer, aspect) {
-      const swing = Math.sin(t * 0.22) * 0.16 + pointer.x * 0.2
+      // No drifting on its own: buildings and name tags stay put, so they're easy to tap.
+      // It only tilts a little as a mouse moves over the page.
+      const swing = pointer.x * 0.12
       // stand just far enough back for the whole street (8.8 wide) to fit
       const fit = (8.8 / (2 * Math.tan(camera.fov / 2) * aspect)) * 1.08
       const dist = Math.min(13.5, Math.max(9.6, fit))
-      camera.eye = [Math.sin(swing) * dist, 4.4 - pointer.y * 0.7, Math.cos(swing) * dist]
+      const eye = [Math.sin(swing) * dist, 4.4 - pointer.y * 0.4, Math.cos(swing) * dist]
+      const look = [0, 0.95, 0]
+      if (flight) {
+        if (flight.start === null) flight.start = t
+        const p = ease(Math.min(1, (t - flight.start) / 1.1))
+        const x = doors[flight.id] ?? 0
+        // end on a close-up of the whole shopfront, as if standing at the door
+        camera.eye = mix(eye, [x, 1.05, 2.9], p)
+        camera.target = mix(look, [x, 0.85, -0.2], p)
+      } else {
+        camera.eye = eye
+        camera.target = look
+      }
       return true
     },
   }

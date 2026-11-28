@@ -482,7 +482,7 @@ strong { font-weight: 700; }
   border-radius: var(--panel); padding: 1.1rem 1.2rem; margin-bottom: 1.4rem; font: inherit;
 }
 .stamp-label { grid-column: 1; font-size: 0.92rem; opacity: 0.9; }
-.stamp-count { grid-column: 1; font-size: 1rem; opacity: 0.95; }
+.stamp-count { grid-column: 1; font-size: 1rem; opacity: 0.95; white-space: nowrap; }
 .stamp-count strong { font-family: var(--head-font); font-size: 1.9rem; letter-spacing: -0.02em; margin-right: 0.2rem; }
 .stamp-bar { grid-column: 1; height: 10px; border-radius: 99px; background: rgba(255,255,255,.3); margin: 0.55rem 0 0.8rem; overflow: hidden; }
 .stamp-bar span { display: block; height: 100%; border-radius: 99px; background: #fff; }
@@ -648,6 +648,95 @@ strong { font-weight: 700; }
 }
 .sheet-actions .btn { margin: 0; }
 
+/* ---------- Penny Bank: a realistic banking app ----------
+   Its own green brand, like a real bank's app, so it feels like a different
+   company from Practice Street. */
+
+.bk {
+  --bk: #0f6b52; --bk-dark: #0b4d3b; --bk-soft: #e3f1ec;
+  background: var(--surface); border-radius: 26px; overflow: hidden; margin-bottom: 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 30px rgba(15, 60, 45, .1);
+}
+:root[data-theme='dark'] .bk { --bk-soft: #17322a; box-shadow: none; border: 1px solid var(--line); }
+.bk-bar { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.05rem; background: var(--bk); color: #fff; font-weight: 700; }
+.bk-logo { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: #ffcc33; color: var(--bk-dark); font-weight: 800; flex: none; }
+.bk-logo-big { width: 4rem; height: 4rem; border-radius: 20px; font-size: 2rem; margin: 0 auto 0.8rem; }
+.bk-name { font-size: 1.05rem; white-space: nowrap; }
+@media (max-width: 420px) { .bk-secure-word { display: none; } }
+.bk-secure { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; font-weight: 600; opacity: 0.9; }
+.bk-body { padding: 1.1rem 1.1rem 0.3rem; }
+.bk .btn-primary { background: var(--bk); color: #fff; }
+@media (hover: hover) { .bk .btn-primary:hover:not(:disabled) { background: var(--bk-dark); } }
+:root[data-theme='dark'] .bk .btn-primary { background: #3fbf94; color: #04140e; }
+.bk-step { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0 0 0.3rem; }
+.bk-title { font-size: 1.3rem; margin-bottom: 0.8rem; }
+.bk-muted { color: var(--muted); font-size: 0.92rem; }
+.bk-center { text-align: center; }
+.bk-hero { text-align: center; padding: 1rem 0 1.3rem; }
+.bk-hero-title { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.2rem; }
+
+.bk-hello { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.7rem; }
+.bk-account { background: linear-gradient(135deg, #0f6b52, #0a4a39); color: #fff; border-radius: 20px; padding: 1rem 1.15rem; margin-bottom: 1rem; }
+.bk-account p { margin: 0; }
+.bk-account-name { font-weight: 700; }
+.bk-account-no { font-size: 0.85rem; opacity: 0.85; }
+.bk-balance { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.4rem !important; }
+
+.bk-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-bottom: 0.6rem; }
+.bk-action {
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-height: 5.2rem; padding: 0.4rem 0.2rem;
+  background: none; border: none; border-radius: 16px; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+}
+.bk-action > span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--bk-soft); color: var(--bk); }
+.bk-action-main > span { background: var(--bk); color: #fff; }
+:root[data-theme='dark'] .bk-action > span { color: #6fe0b8; }
+:root[data-theme='dark'] .bk-action-main > span { background: #3fbf94; color: #04140e; }
+@media (hover: hover) { .bk-action:hover { background: var(--surface-2); } }
+.bk-note { background: var(--surface-2); border-radius: 12px; padding: 0.55rem 0.8rem; font-size: 0.9rem; }
+
+.bk-subtitle { font-size: 0.95rem; margin: 0.8rem 0 0.2rem; }
+.bk-list, .bk-payees { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.bk-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+.bk-list li:last-child { border-bottom: none; }
+.bk-list-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--surface-2); flex: none; }
+.bk-list-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+.bk-list-text span { font-size: 0.85rem; color: var(--muted); }
+.bk-amount { font-weight: 700; white-space: nowrap; }
+.bk-amount.in { color: var(--good); }
+
+.bk-payee {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 4.2rem; padding: 0.6rem 0.4rem;
+  background: none; border: none; border-bottom: 1px solid var(--line); color: var(--ink); font: inherit; cursor: pointer;
+}
+@media (hover: hover) { .bk-payee:hover { background: var(--surface-2); } }
+.bk-avatar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--bk-soft); color: var(--bk); font-weight: 700; flex: none; }
+:root[data-theme='dark'] .bk-avatar { color: #6fe0b8; }
+.bk-avatar-new { background: var(--bk); color: #fff; }
+
+.bk-money-input { display: flex; align-items: center; gap: 0.4rem; font-size: 1.6rem; font-weight: 700; }
+.bk-money-input .input { font-size: 1.6rem; font-weight: 700; }
+.bk-warn { display: flex; gap: 0.8rem; background: #fff4d6; color: #3d2c00; border-left: 6px solid #f5a524; border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1rem; }
+.bk-warn .icon { color: #b45309; margin-top: 0.1rem; }
+.bk-warn p { margin: 0.3rem 0 0; }
+.bk-shield { display: flex; align-items: center; gap: 0.6rem; background: var(--bk-soft); border-radius: 14px; padding: 0.7rem 0.9rem; margin-bottom: 0.9rem; font-size: 0.92rem; }
+.bk-shield .icon { color: var(--bk); }
+:root[data-theme='dark'] .bk-shield .icon { color: #6fe0b8; }
+.bk-question { font-size: 1.05rem; }
+.bk-result { text-align: center; padding: 0.8rem 0 1rem; }
+.bk-result-icon { display: inline-grid; place-items: center; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--bk-soft); color: var(--bk); margin-bottom: 0.6rem; }
+.bk-result-scammed .bk-result-icon { background: var(--bad-soft); color: var(--bad); }
+.bk-result-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 0.2rem; }
+
+:root[data-theme='contrast'] .bk { border: 2px solid #000; box-shadow: none; }
+:root[data-theme='contrast'] .bk-bar { background: #00452f; border-bottom: 2px solid #000; }
+:root[data-theme='contrast'] .bk-account { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .bk-action > span, :root[data-theme='contrast'] .bk-avatar, :root[data-theme='contrast'] .bk-list-icon,
+:root[data-theme='contrast'] .bk-result-icon { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .bk-action-main > span, :root[data-theme='contrast'] .bk-avatar-new { background: #000; color: #fff; }
+:root[data-theme='contrast'] :is(.bk-warn, .bk-shield, .bk-note) { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .bk .btn-primary { background: #00452f; }
+:root[data-theme='contrast'] .bk-amount.in { color: #00591d; }
+
 /* ---------- Talk to Penny ---------- */
 
 .talk { grid-column: 1 / -1; margin-top: 0.15rem; }
@@ -680,6 +769,31 @@ strong { font-weight: 700; }
 :root[data-theme='dark'] .scene-panel { background: radial-gradient(120% 90% at 50% 15%, #2c3340 0%, #1a1f27 70%, #12161c 100%); }
 .scene-street { height: 210px; }
 .scene-wrap { position: relative; }
+.scene-panel { position: relative; }
+/* No 3D picture (High contrast, or a phone without 3D): hide the panel; the list below still works */
+.scene-panel:not(:has(canvas)) { display: none; }
+.scene-hint {
+  position: absolute; left: 50%; bottom: 0.7rem; transform: translateX(-50%); margin: 0; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;
+  font-size: 0.8rem; font-weight: 600; color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 0.2rem 0.7rem; border-radius: 999px;
+}
+/* Tapping the street */
+.scene-wrap.is-pickable .scene-3d { pointer-events: auto; cursor: default; }
+.scene-wrap.is-hovering .scene-3d { cursor: pointer; }
+.scene-wrap.is-pickable .scene-tag { pointer-events: auto; cursor: pointer; transition: box-shadow 0.15s, background-color 0.15s; }
+.scene-tag.is-hover { box-shadow: 0 0 0 3px var(--dot), 0 4px 12px rgba(0, 0, 0, 0.22); }
+.scene-tag.is-done { background: #fff6d6; }
+:root[data-theme='dark'] .scene-tag.is-done { background: #3a3014; }
+/* Walking in: the picture glides to the door, then gently fades */
+.scene-wrap::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: var(--bg); transition: opacity 0.45s ease-in 0.7s;
+}
+.scene-wrap.is-entering::after { opacity: 1; }
+.scene-wrap.is-entering .scene-tag { opacity: 0; transition: opacity 0.25s; }
+.scene-panel:has(.is-entering) .scene-hint { opacity: 0; transition: opacity 0.25s; }
+
 .scene-tag {
   position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 0.35rem; margin-top: -6px;
@@ -696,7 +810,7 @@ strong { font-weight: 700; }
 :root[data-theme='dark'] .scene-tag { background: rgba(28, 28, 30, 0.94); color: #f5f5f7; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
 @media (max-width: 520px) { .scene-tag { font-size: 0.68rem; padding: 0.15rem 0.45rem 0.15rem 0.35rem; } }
 .scene-hero { height: 150px; width: calc(100% + 1.6rem); margin: -0.6rem -0.8rem 0.4rem; }
-.scene-stack { grid-column: 2; grid-row: 1 / span 3; width: 96px; height: 112px; margin: -0.4rem -0.4rem -0.4rem 0.4rem; }
+.scene-stack { grid-column: 2; grid-row: 1 / span 3; width: 84px; height: 104px; margin: -0.4rem -0.5rem -0.4rem 0; }
 .scene-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 50; }
 @media (min-width: 700px) { .scene-street { height: 260px; } .scene-hero { height: 210px; } }
 

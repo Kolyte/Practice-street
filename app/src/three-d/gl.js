@@ -365,6 +365,7 @@ uniform float uMetal;
 uniform float uRough;
 uniform float uExposure;
 uniform float uGroundShade;
+uniform float uGlow;
 varying vec3 vNormal;
 varying vec3 vWorld;
 varying vec3 vLocal;
@@ -419,7 +420,7 @@ void main() {
   vec3 r = reflect(-v, n);
   vec3 Fr = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
   vec3 reflection = mix(studio(r), irradiance, rough * rough) * Fr;
-  vec3 col = direct + kd * base * irradiance + reflection;
+  vec3 col = direct + kd * base * irradiance + reflection + base * uGlow; // glow: lit windows
 
   // Tone mapping (ACES), like a camera, then back to screen colours
   col *= uExposure;
@@ -459,6 +460,7 @@ export function createRenderer(canvas) {
     rough: gl.getUniformLocation(prog, 'uRough'),
     exposure: gl.getUniformLocation(prog, 'uExposure'),
     groundShade: gl.getUniformLocation(prog, 'uGroundShade'),
+    glow: gl.getUniformLocation(prog, 'uGlow'),
     skyTop: gl.getUniformLocation(prog, 'uSkyTop'),
     skyHorizon: gl.getUniformLocation(prog, 'uSkyHorizon'),
     ground: gl.getUniformLocation(prog, 'uGround'),
@@ -494,6 +496,7 @@ export function createRenderer(canvas) {
     gl.uniform1f(loc.shadow, mesh.shadow ? 1 : 0)
     gl.uniform1f(loc.metal, mesh.metal ?? 0)
     gl.uniform1f(loc.rough, mesh.rough ?? 0.6)
+    gl.uniform1f(loc.glow, mesh.glow ?? 0)
     gl.drawArrays(gl.TRIANGLES, 0, g.count)
   }
 

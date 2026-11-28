@@ -9,21 +9,11 @@ import { narration, texts } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
 import { useLessonState, useStep } from '../../router.jsx'
 import Icon from '../../components/Icon.jsx'
+import { BankHome, BankScreen, BankWelcome } from './BankApp.jsx'
 
 // Penny Bank: Margaret's journey, one small step per screen.
 // sign up -> password -> code -> scam texts -> forgot password -> new password
 const TOTAL = 10
-
-function BankCard({ children }) {
-  return (
-    <div className="bank-card">
-      <div className="bank-brand">
-        <span className="bank-logo" aria-hidden="true">P</span> Penny Bank <span className="practice-chip">PRACTICE</span>
-      </div>
-      {children}
-    </div>
-  )
-}
 
 export default function PennyBank({ go }) {
   const { sendText, markDone, openPhone } = useApp()
@@ -57,16 +47,14 @@ export default function PennyBank({ go }) {
     case 0:
       return (
         <Step id="bankIntro" title="Welcome to Penny Bank" progress={progress}>
-          <BankCard>
-            <p className="bank-tagline">Looking after your pretend pennies since today.</p>
-          </BankCard>
-          <button className="btn btn-primary" onClick={next}>Make a practice account</button>
+          <BankWelcome onOpen={next} />
         </Step>
       )
 
     case 1:
       return (
         <Step id="bankUsername" title="Choose a username" progress={progress}>
+          <BankScreen step="Open an account · Step 1 of 3">
           <form className="form" onSubmit={(e) => { e.preventDefault(); if (username.trim()) next() }}>
             <label htmlFor="user">Practice username</label>
             <input id="user" className="input" autoComplete="off" value={username}
@@ -76,20 +64,25 @@ export default function PennyBank({ go }) {
             </button>
             <button className="btn btn-primary" disabled={!username.trim()}>Next</button>
           </form>
+          </BankScreen>
         </Step>
       )
 
     case 2:
       return (
         <Step id="bankPassword" title="Make a strong password" progress={progress}>
-          <PasswordCoach username={username} onStrong={(pw) => { setOldPassword(pw); next() }} />
+          <BankScreen step="Open an account · Step 2 of 3">
+            <PasswordCoach username={username} onStrong={(pw) => { setOldPassword(pw); next() }} />
+          </BankScreen>
         </Step>
       )
 
     case 3:
       return (
         <Step id="bankCodeSent" title="Enter your code" progress={progress}>
-          <CodeEntry expected={code.current} onRight={() => { markDone('signup'); markDone('code'); openPhone(false); next() }} />
+          <BankScreen step="Open an account · Step 3 of 3" title="Check it's really you">
+            <CodeEntry expected={code.current} onRight={() => { markDone('signup'); markDone('code'); openPhone(false); next() }} />
+          </BankScreen>
         </Step>
       )
 
@@ -97,15 +90,12 @@ export default function PennyBank({ go }) {
       return (
         <Step id="bankCodeRight" title="You're in!" mood="cheer" progress={progress}>
           <Celebrate />
-          <BankCard>
-            <p className="big">Hello, {username}</p>
-            <p>Practice balance: <strong>£1,000.00</strong></p>
-          </BankCard>
+          <BankHome username={username} />
           <div className="tip-card">
             <h3>Handy tip: passkeys</h3>
             <p>{narration.bankTipPasskey}</p>
           </div>
-          <button className="btn btn-primary" onClick={next}>Next</button>
+          <button className="btn btn-primary" onClick={next}>Next: real or scam texts</button>
         </Step>
       )
 
@@ -127,7 +117,7 @@ export default function PennyBank({ go }) {
     case 7:
       return (
         <Step id="recoverIntro" title="Oops, forgotten password" progress={progress}>
-          <BankCard>
+          <BankScreen title="Sign in">
             <form className="form" onSubmit={(e) => { e.preventDefault(); setHint(true) }}>
               <label htmlFor="signin-user">Username</label>
               <input id="signin-user" className="input" value={username} readOnly />
@@ -136,7 +126,7 @@ export default function PennyBank({ go }) {
               <button className="btn btn-primary">Sign in</button>
               <button type="button" className="link-btn" onClick={next}>Forgot password?</button>
             </form>
-          </BankCard>
+          </BankScreen>
           {hint ? (
             <Coach mood="thinking"><p>{narration.recoverHint}</p></Coach>
           ) : (
@@ -150,15 +140,19 @@ export default function PennyBank({ go }) {
     case 8:
       return (
         <Step id="recoverCode" title="Check it's you" progress={progress}>
-          <CodeEntry expected={code.current} onRight={() => { openPhone(false); next() }} />
+          <BankScreen step="Reset your password · Step 1 of 2" title="Check it's really you">
+            <CodeEntry expected={code.current} onRight={() => { openPhone(false); next() }} />
+          </BankScreen>
         </Step>
       )
 
     case 9:
       return (
         <Step id="recoverNew" title="Choose a new password" progress={progress}>
-          <PasswordCoach username={username} mustDifferFrom={oldPassword} buttonText="Save new password"
-            onStrong={() => { markDone('recover'); next() }} />
+          <BankScreen step="Reset your password · Step 2 of 2">
+            <PasswordCoach username={username} mustDifferFrom={oldPassword} buttonText="Save new password"
+              onStrong={() => { markDone('recover'); next() }} />
+          </BankScreen>
         </Step>
       )
 

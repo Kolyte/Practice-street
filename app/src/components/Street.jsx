@@ -16,10 +16,20 @@ const SHOPS = [
 
 export default function Street({ go }) {
   const { done } = useApp()
+  // How far along each shop is, so the 3D street can show it (lights on, gold plaque)
+  const progress = Object.fromEntries(SHOPS.map((shop) => {
+    const got = shop.lessons.filter((l) => done.includes(l)).length
+    return [shop.id, shop.soon ? 'soon' : got === 0 ? 'none' : got === shop.lessons.length ? 'done' : 'started']
+  }))
 
   return (
     <Step id="street" title="The high street">
-      <div className="scene-panel" aria-hidden="true"><Scene3D scene={streetScene} className="scene-street" /></div>
+      {/* The 3D street: tap a building to walk in. The list below does the same job for
+          screen readers and anyone who prefers it. */}
+      <div className="scene-panel" aria-hidden="true">
+        <Scene3D scene={streetScene} options={{ progress }} className="scene-street" onPick={go} />
+        <p className="scene-hint"><Icon name="arrow" size="1em" /> Tap a building to go in</p>
+      </div>
       <StampCard onClick={() => go('progress')} />
       <h3 className="list-label" id="shops-label">Shops</h3>
       <ul className="street" aria-labelledby="shops-label">
