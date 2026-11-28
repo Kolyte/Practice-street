@@ -46,7 +46,8 @@ export default function ScamCall({ go }) {
         sent.current = true
         setCodeText(`Penny Bank PRACTICE: Your code is ${spaced(makeSixDigits())}. Never share this code with anyone, not even Penny Bank staff.`)
       }
-      speak('callLine2', () => still() && setPhase('choose'))
+      // a natural breath between Lily's two lines
+      setTimeout(() => still() && speak('callLine2', () => still() && setPhase('choose')), 500)
     })
     return () => { run.current++; stopSpeaking() }
   }, [phase])
