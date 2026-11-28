@@ -3,7 +3,7 @@
 // 2. If that file isn't there yet, it falls back to the phone's built-in voice.
 // Nothing the learner types is ever sent anywhere.
 
-import { narration } from '../content/narration.js'
+import { narration, spoken } from '../content/narration.js'
 
 let current = null
 let currentId = null // which line is being read out right now
@@ -60,7 +60,7 @@ export function speak(id, onEnd, { recordingOnly = false } = {}) {
     if (currentId === id) currentId = null
     onEnd?.({ recorded })
   }
-  const text = narration[id] ?? id
+  const text = spoken(narration[id] ?? id)
   const audio = new Audio(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`)
   current = audio
   audio.playbackRate = speed // slows down the recording without making it sound deeper

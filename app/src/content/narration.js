@@ -5,6 +5,8 @@
 // re-run the script, and the screen and the voice stay the same.
 //
 // Keep it plain: short sentences, everyday words, one idea per line.
+// A blank line (\n\n) starts a new paragraph on screen, and lines starting
+// with "- " show as a bulleted list (the voice reads each one as a sentence).
 
 import { EXAMPLE_LINES } from './examples.js'
 
@@ -17,23 +19,23 @@ export const narration = {
 
   // Penny Bank: signing up
   bankIntro:
-    "Welcome to Penny Bank. This is a practice bank. We'll make a pretend account together, one small step at a time.",
+    "Welcome to Penny Bank. This is a pretend bank, just for practice.\n\nMost banks let you check your money and pay people online, on a computer, tablet or phone. This is called online banking. To use it, you first set up an online account.\n\nWe'll do that together, one small step at a time. You'll choose a username, make a password, and then prove it's really you.",
   bankUsername:
-    "First, choose a username. It's the name the bank knows you by. Please don't use your real name. Try a made-up one, like Sunny Gardener.",
+    "First, choose a username. A username is the name you type in to sign in. It tells the bank which account is yours, a bit like the name on a letterbox.\n\nIt doesn't need to be your real name. In fact, it's safer if it isn't, so a stranger can't guess it. Try a made-up one, like Sunny Gardener.",
   bankPassword:
-    "Now make a password. A good trick is three random words joined together, like teapot, river, balloon. Long and unusual is strong. Don't use a password you use anywhere else.",
+    "Now make a password. A password is a secret that only you know. It's like the key to your front door, so it needs to be hard for anyone else to guess.\n\nNames, birthdays, and things like password one two three are very easy to guess. A good trick is three random words joined together, like teapot, river, balloon. Long and unusual is strong.\n\nUse a different password for each account. Then, if one is ever found out, your other accounts stay safe.",
   bankPasswordStrong: "That's a strong password. Well done.",
   bankCodeSent:
-    "Penny Bank has sent a code to your practice phone. This is called two-step checking. It proves it's really you. Look at the phone, then type the code here.",
+    "Penny Bank has just sent a code to your practice phone. This extra check is called two-step verification. You might also hear it called two-factor authentication, or MFA for short.\n\nHere's how it works. Your password is step one. Step two is something only you have, like your phone. So even if a scammer found out your password, they still couldn't get into your account without your phone.\n\nStep two comes in a few different forms:\n- A code sent to you by text message\n- A code shown in an app on your phone\n- An automatic phone call that reads out a code\n- A fingerprint or face check on your phone\n\nHere, Penny Bank sends a six-digit code by text message, straight from the bank. Look at the practice phone, then type the code in below. Codes only work for a few minutes, and only once.\n\nOne very important rule: never tell this code to anyone. Not even someone who says they're from the bank.",
   bankCodeWrong: "That doesn't quite match. No harm done. Have another look at the practice phone.",
   bankCodeRight:
     "Perfect! That's the right code. Your practice account is ready. Have a look around, and try paying someone. It's all pretend money.",
 
   // Penny Bank: paying someone
   payScenario:
-    "A text says it's from your grandson Daniel. He says he's got a new bank account, and asks you to send fifty pounds for his train fare today. Let's see what happens when you add him as a new payee.",
+    "Paying someone online is quick and handy. But once the money has gone, it can be very hard to get back. So it's worth slowing down.\n\nHere's the situation. A text says it's from your grandson Daniel. He says he's got a new bank account, and asks you to send fifty pounds for his train fare today.\n\nThe person you send money to is called a payee. Let's see what happens when you add Daniel as a new payee.",
   payNoMatch:
-    "Look at this warning. The bank checked the name on that account, and it doesn't match. That's a big warning sign. Scammers often pretend to be family with a new number or a new account.",
+    "Look at this warning. When you add a new payee, the bank checks that the name you typed matches the name on that bank account. This check is called Confirmation of Payee.\n\nHere, the names don't match. That's a big warning sign. Scammers often pretend to be family, with a new phone number or a new bank account, so the money goes to them instead.",
   payStopped:
     "Well done. Stopping to check is exactly right. Ring Daniel on the number you already have for him, not a number from the message. A real family member won't mind.",
   payCheckStop:
@@ -46,7 +48,7 @@ export const narration = {
 
   // Scam texts
   scamIntro:
-    "Your practice phone has just buzzed. Not every message is what it seems. Read the text, then decide: is it real, or is it a scam?",
+    "Your practice phone has just buzzed with a text message.\n\nScammers send fake texts that pretend to be from delivery companies, banks, or even your family. They want you to tap a link, pay some money, or give away your details. But real companies send texts too, so not every message is a scam.\n\nRead the text carefully, then decide: is it real, or is it a scam?",
   scamIntro2: "Another text has arrived. Read it carefully. Is this one real, or a scam?",
   scamParcelRight:
     "Well spotted! That's a scam. It came out of the blue, it's in a rush, and it asks you to pay through a strange link. Real companies don't do that.",
@@ -59,17 +61,17 @@ export const narration = {
 
   // Forgotten password
   recoverIntro:
-    "Oh dear, let's pretend you've forgotten your password. That happens to everyone. On the sign in page, look for a link that helps you.",
+    "Let's pretend you've forgotten your password. Don't worry, that happens to everyone.\n\nWebsites and apps have a safe way to choose a new one. It's called a password reset. First, the bank checks it's really you, usually by sending a code to your phone or email. Then you choose a new password.\n\nTo start, look on the sign in page for a link that helps you.",
   recoverHint: "Look under the sign in button for the words, forgot password.",
   recoverCode:
-    "Good. Penny Bank has sent a reset code to your practice phone. Type it in here. Only reset a password from the app or website you opened yourself, never from a link in a text.",
+    "Good. To check it's really you, Penny Bank has sent a reset code to your practice phone. It's the same idea as the code you had when you signed up: only the person with the phone can get in. Type it in here.\n\nOnly reset a password from the app or website you opened yourself. Never use a link in a text or email you weren't expecting, because scammers send fake reset messages to steal passwords.",
   recoverNew:
-    "Now choose a brand new password. Make it different from your old one. Three random words work well.",
+    "Now choose a brand new password. Make it different from your old one, and from any password you use somewhere else. Three random words work well, like kettle, purple, garden.",
   recoverDone: "All done. You've safely got back into your account. That's a really useful skill.",
 
   // Scam call game
   callIntro:
-    "Let's play spot the scam call. Your practice phone will ring three times, and each call is a little trickier than the last. Listen carefully, then decide what to do.",
+    "Let's practise spotting scam phone calls.\n\nScammers often ring up pretending to be your bank, the police, or a company you use. They sound friendly and professional. They try to worry you, so you act quickly without stopping to think.\n\nYour practice phone will ring three times, and each call is a little trickier than the last. Listen to what the caller says, then choose what you would do.",
   callLine1:
     "Hello, this is Lily from the Penny Bank fraud team. We've spotted a strange payment on your account, and we need to stop it right now.",
   callLine2:
@@ -150,12 +152,12 @@ export const narration = {
 
   // Practise more
   practiseIntro:
-    "Here are some more messages to practise on. Some are scams and some are real. Take your time, and look for the clues.",
+    "Here are some more messages to practise on: texts, emails, social media posts, voicemails and offers. Some are scams and some are real.\n\nTake your time, and look for the clues. Is it rushing you? Is it asking for money, a code, or your details? Does it want you to tap a link?",
   practiseDone: "Well done for practising. The more you see, the easier scams are to spot.",
 
   // Corner Market
   marketIntro:
-    "Welcome to Corner Market. Online shops have great deals, but some offers are fake. For each one, decide: real deal, or fake offer?",
+    "Welcome to Corner Market, a pretend online shop.\n\nShopping online can save you time and money. But scammers make fake offers to take your money or your card details.\n\nWatch out for prices that are too good to be true, pressure to buy right now, and strange ways to pay, like a bank transfer to a stranger. For each offer, decide: real deal, or fake offer?",
 
   marketTeaAsk: "Here's the next offer. Real deal, or fake offer?",
   marketVoucherAsk: "What about this one? Real deal, or fake offer?",
@@ -178,7 +180,7 @@ export const narration = {
 
   // Ivy Lane Lettings: renting a home and spotting rental scams
   housingIntro:
-    "Welcome to Ivy Lane Lettings. Renting a home online is handy, but some adverts are fake. Scammers ask for money for homes that aren't theirs. For each one, decide: real, or rental scam?",
+    "Welcome to Ivy Lane Lettings, a pretend letting agent. A letting agent helps people find a home to rent.\n\nLots of people now look for homes online, but some adverts are fake. In a rental scam, someone asks you to pay a deposit or rent for a home that isn't theirs, or doesn't even exist. Then they disappear with the money.\n\nFor each one, decide: real, or rental scam?",
   rentAgentAsk: "Here's the next one. Is it real, or a rental scam?",
   rentRushAsk: "A message has arrived about a room. Real, or rental scam?",
   rentViewingAsk: "Last one. Real, or rental scam?",
@@ -297,3 +299,6 @@ export const homes = [
     isScam: false,
   },
 ]
+
+// The words the voice says: list lines become their own sentences
+export const spoken = (text) => text.replace(/\n- ([^\n]+)/g, (_, item) => ` ${item}.`).replace(/\n+/g, ' ')

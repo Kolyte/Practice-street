@@ -265,6 +265,11 @@ strong { font-weight: 700; }
 :root[data-theme='dark'] .penny-cheer { color: #000; }
 .bubble { flex: 1; min-width: 0; }
 .bubble p:last-of-type { margin-bottom: 0.1rem; }
+.said + .said { margin-top: 0.75rem; }
+.said p { margin: 0; }
+.said-list { margin: 0.4rem 0 0; padding-left: 1.3rem; }
+.said-list li { margin: 0.2rem 0; padding-left: 0.2rem; }
+.said-list li::marker { color: var(--primary); }
 .coach-thinking { background: var(--gold-soft); }
 
 @keyframes bob { 50% { transform: translateY(-3px); } }

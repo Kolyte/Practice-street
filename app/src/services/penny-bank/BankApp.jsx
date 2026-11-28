@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Icon from '../../components/Icon.jsx'
 import { Coach } from '../../components/Penny.jsx'
 import ReadAloud from '../../components/ReadAloud.jsx'
-import { narration } from '../../content/narration.js'
+import Said from '../../components/Said.jsx'
 import { useLessonState } from '../../router.jsx'
 
 // Penny Bank, made to look and work like a real UK banking app, so what
@@ -86,7 +86,7 @@ export function BankHome({ username }) {
   // Penny's comments during the payment, inside the app
   const penny = (id, mood) => (
     <Coach mood={mood}>
-      <p>{narration[id]}</p>
+      <Said id={id} />
       <ReadAloud id={id} />
     </Coach>
   )

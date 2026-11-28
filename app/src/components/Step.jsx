@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { narration } from '../content/narration.js'
 import { Coach } from './Penny.jsx'
 import ReadAloud from './ReadAloud.jsx'
+import Said from './Said.jsx'
 
 // One step = one screen with one job. Penny says the instructions (from
 // narration.js), and the step's own buttons or boxes go underneath.
@@ -26,7 +26,7 @@ export default function Step({ id, title, mood, children, progress }) {
       )}
       <h2 id={`h-${id}`} tabIndex={-1} ref={heading}>{title}</h2>
       <Coach mood={mood}>
-        <p>{narration[id]}</p>
+        <Said id={id} />
         <ReadAloud id={id} />
       </Coach>
       <div className="step-body">{children}</div>

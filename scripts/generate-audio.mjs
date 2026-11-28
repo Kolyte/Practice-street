@@ -17,7 +17,7 @@
 
 import { mkdir, writeFile, readFile, access } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { narration } from '../app/src/content/narration.js'
+import { narration, spoken } from '../app/src/content/narration.js'
 
 const key = process.env.ELEVENLABS_API_KEY
 const voice = process.env.ELEVENLABS_VOICE_ID
@@ -48,7 +48,7 @@ const notes = await readFile(notesFile, 'utf8').then(JSON.parse, () => ({}))
 const exists = (file) => access(file).then(() => true, () => false)
 // No extra pause tags: lots of <break> tags make the voice add "aah" sounds and
 // odd stops. A slightly slower speed gives learners time without breaking it up.
-const spokenText = (text) => text
+const spokenText = (text) => spoken(text)
 
 // "Well done" lines (a right answer) sound brighter and more excited
 const isWellDone = (id) => /Right$/.test(id) || id === 'callHangUp' || id === 'callOfficial'
