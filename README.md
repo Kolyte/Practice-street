@@ -94,6 +94,7 @@ server/                   Tutor server: Express + PostgreSQL (or memory), anonym
 docker-compose.yml        A local PostgreSQL database for the tutor server
 scripts/                  One-off team tools, e.g. generating audio with ElevenLabs
 docs/                     Notes like this one
+.env                      The end files contain all the data about the api keys etc.
 ```
 
 ## Secrets
