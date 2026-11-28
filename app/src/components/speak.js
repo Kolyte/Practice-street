@@ -66,6 +66,21 @@ export function speak(id, onEnd) {
     speakWithDevice(text, done)
   }
   audio.onended = done
-  audio.onerror = fallBack
-  audio.play().catch(fallBack)
+  audio.onerror = fallBack // no recording for this line yet: use the device's voice
+  audio.play().catch((err) => {
+    // Browsers don't let a page play sound until you've tapped or clicked on it.
+    // Don't switch to the robotic voice for that: play the real recording as
+    // soon as they first tap or press a key (unless they've moved on by then).
+    if (err?.name === 'NotAllowedError') return playAfterFirstTap(audio, fallBack)
+    fallBack()
+  })
+}
+
+function playAfterFirstTap(audio, fallBack) {
+  const events = ['pointerdown', 'keydown', 'touchstart']
+  const go = () => {
+    events.forEach((e) => window.removeEventListener(e, go, true))
+    if (current === audio) audio.play().catch(fallBack)
+  }
+  events.forEach((e) => window.addEventListener(e, go, { capture: true, once: true }))
 }
