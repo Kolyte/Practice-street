@@ -1,0 +1,134 @@
+// Every sentence Practice Street says out loud lives here.
+//
+// The screens show this text, and scripts/generate-audio.mjs turns each entry
+// into an MP3 file at public/audio/en/<id>.mp3. Change a sentence here, then
+// re-run the script, and the screen and the voice stay the same.
+//
+// Keep it plain: short sentences, everyday words, one idea per line.
+
+export const narration = {
+  // Welcome and the high street
+  welcome:
+    "Hello, and welcome to Practice Street. Everything here is pretend, so you can't break anything or lose any money. Take your time. Mistakes are how we learn.",
+  street:
+    "This is the high street. Each shop is a pretend online service. Tap a shop to start practising. Penny Bank is a good place to begin.",
+
+  // Penny Bank: signing up
+  bankIntro:
+    "Welcome to Penny Bank. This is a practice bank. We'll make a pretend account together, one small step at a time.",
+  bankUsername:
+    "First, choose a username. It's the name the bank knows you by. Please don't use your real name. Try a made-up one, like Sunny Gardener.",
+  bankPassword:
+    "Now make a password. A good trick is three random words joined together, like teapot, river, balloon. Long and unusual is strong. Don't use a password you use anywhere else.",
+  bankPasswordStrong: "That's a strong password. Well done.",
+  bankCodeSent:
+    "Penny Bank has sent a code to your practice phone. This is called two-step checking. It proves it's really you. Look at the phone, then type the code here.",
+  bankCodeWrong: "That doesn't quite match. No harm done. Have another look at the practice phone.",
+  bankCodeRight: "Perfect. That's the right code. Your practice account is ready.",
+  bankTipPasskey:
+    "Here's a handy tip. Some apps let you sign in with a passkey. That means using your fingerprint, face, or phone PIN instead of a password. Passkeys can't be guessed or stolen by a fake website.",
+
+  // Scam texts
+  scamIntro:
+    "Your practice phone has just buzzed. Not every message is what it seems. Read the text, then decide: is it real, or is it a scam?",
+  scamIntro2: "Another text has arrived. Read it carefully. Is this one real, or a scam?",
+  scamParcelRight:
+    "Well spotted, that's a scam. It came out of the blue, it's in a rush, and it asks you to pay through a strange link. Real companies don't do that.",
+  scamParcelWrong:
+    "That one was actually a scam. Good thing this is practice. Look out for messages that rush you and ask you to pay through a link.",
+  scamRealRight:
+    "Yes, that one is real. It has no link, asks for nothing, and tells you to use the number on your card. That's how a real bank talks.",
+  scamRealWrong:
+    "Being careful is good. This one was actually real. It has no link and asks for nothing. If you're ever unsure, call the number on the back of your card.",
+
+  // Forgotten password
+  recoverIntro:
+    "Oh dear, let's pretend you've forgotten your password. That happens to everyone. On the sign in page, look for a link that helps you.",
+  recoverHint: "Look under the sign in button for the words, forgot password.",
+  recoverCode:
+    "Good. Penny Bank has sent a reset code to your practice phone. Type it in here. Only reset a password from the app or website you opened yourself, never from a link in a text.",
+  recoverNew:
+    "Now choose a brand new password. Make it different from your old one. Three random words work well.",
+  recoverDone: "All done. You've safely got back into your account. That's a really useful skill.",
+
+  // Scam call game
+  callIntro:
+    "Let's play spot the scam call. Your practice phone is about to ring. Listen carefully, then decide what to do.",
+  callLine1:
+    "Hello, this is Dave from the Penny Bank fraud team. We've spotted a strange payment on your account, and we need to stop it right now.",
+  callLine2:
+    "I've just sent a security code to your phone. Please read it out to me so I can cancel the payment. Quickly, please.",
+  callHangUp:
+    "Great choice. You hung up. Your bank will never ask you to read out a code. If you're worried, call the number on the back of your card.",
+  callOfficial:
+    "Brilliant. That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
+  callShare:
+    "That's exactly what the scammer wanted. Don't worry, it's only practice. Remember: your bank will never ask for your code. Let's try again.",
+
+  // Corner Market
+  marketIntro:
+    "Welcome to Corner Market. Online shops have great deals, but some offers are fake. For each one, decide: real deal, or fake offer?",
+
+  marketTeaAsk: "Here's the next offer. Real deal, or fake offer?",
+  marketVoucherAsk: "What about this one? Real deal, or fake offer?",
+  marketDeliveryAsk: "Last one. Real deal, or fake offer?",
+  marketPhoneRight:
+    "Yes, that's fake. The price is far too good to be true, it rushes you, and it wants a bank transfer. Bank transfers are very hard to get back.",
+  marketPhoneWrong:
+    "That one was fake. A brand new phone for under ten pounds is too good to be true. And never pay a stranger by bank transfer.",
+  marketTeaRight: "That's right, it's a real deal. A normal discount, and you pay in the usual way.",
+  marketTeaWrong: "Being careful is wise, but this one is real. It's a small, normal discount and asks for nothing unusual.",
+  marketVoucherRight:
+    "Spot on, it's fake. You can't win a prize you never entered, and no real shop will ever ask for your PIN.",
+  marketVoucherWrong:
+    "That one was fake. Nobody needs your PIN to give you a prize. Never type your PIN into a website.",
+  marketDeliveryRight: "Correct, that's real. Paying by card at the shop's own checkout is the safe way to shop.",
+  marketDeliveryWrong:
+    "This one was real. Paying by card at the shop's own checkout gives you more protection if something goes wrong.",
+  marketDone:
+    "Brilliant shopping. Remember: if it's too good to be true, it probably is. Pay by card, and never by bank transfer to a stranger.",
+
+  // Progress and certificate
+  progress:
+    "Here is your progress code. Write it down, or print your certificate. Next time, type the code in and you'll carry on where you left off. We don't keep your name or any personal details.",
+  surgeryIntro:
+    "Oakfield Surgery is opening soon. Here you'll practise booking a doctor's appointment.",
+}
+
+// Scam text messages shown on the practice phone (not read aloud by default)
+export const texts = {
+  parcel: {
+    from: 'ParcelPal',
+    text: 'ParcelPal: Your parcel is held at our depot. Pay £1.99 within 24 hours or it will be returned: parcelpal-redelivery.info/pay',
+    isScam: true,
+  },
+  bankAlert: {
+    from: 'Penny Bank',
+    text: 'Penny Bank: You signed in to online banking just now. If this was not you, call the number on the back of your card. We will never ask for your password or codes.',
+    isScam: false,
+  },
+}
+
+// Corner Market offers: real deal or fake offer?
+export const offers = [
+  {
+    id: 'marketPhone',
+    text: '📱 Brand new SuperPhone for £9.99! Only 3 left! Pay by bank transfer only, today only.',
+    isScam: true,
+  },
+  {
+    id: 'marketTea',
+    text: '🫖 Corner Market: 20% off Hearty tea bags this week. Add them to your basket as normal.',
+    isScam: false,
+  },
+  {
+    id: 'marketVoucher',
+    text: "🎁 Congratulations! You've won a £500 Corner Market voucher. Enter your card details and PIN to claim.",
+    isScam: true,
+  },
+  {
+    id: 'marketDelivery',
+    text: '🚚 Free delivery on orders over £30. Pay by card at our checkout. Look for the padlock in the address bar.',
+    isScam: false,
+  },
+]

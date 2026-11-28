@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f4e5f"/>
+  <path d="M96 210 L256 110 L416 210 Z" fill="#f2b134"/>
+  <rect x="120" y="210" width="272" height="190" fill="#fff8ee"/>
+  <rect x="140" y="210" width="40" height="30" fill="#e2574c"/><rect x="220" y="210" width="40" height="30" fill="#e2574c"/><rect x="300" y="210" width="40" height="30" fill="#e2574c"/>
+  <rect x="226" y="290" width="60" height="110" rx="8" fill="#1f4e5f"/>
+  <text x="256" y="470" font-family="Arial, sans-serif" font-weight="700" font-size="56" fill="#fff8ee" text-anchor="middle">PRACTICE</text>
+</svg>

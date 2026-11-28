@@ -1,0 +1,31 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
+
+// VitePWA adds a "service worker": a helper that saves the app's files on the
+// phone, so Practice Street still opens with no internet.
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/*', 'audio/**/*.mp3'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,mp3}'],
+      },
+      manifest: {
+        name: 'Practice Street',
+        short_name: 'Practice St',
+        description: 'Make your mistakes on Practice Street, not on your real bank.',
+        theme_color: '#1f4e5f',
+        background_color: '#fff8ee',
+        display: 'standalone',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+    }),
+  ],
+})

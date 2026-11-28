@@ -8,6 +8,38 @@ here is **PRACTICE**: no real bank, no real NHS, no accounts, no personal data.
 
 See [docs/STACK.md](docs/STACK.md) for how the project is built and why.
 
+## Run it on your laptop
+
+You need [Node.js](https://nodejs.org) (version 20 or newer).
+
+```bash
+cd app
+npm install      # first time only: downloads React, Vite and friends
+npm run dev      # starts the site, then open the link it prints
+```
+
+To try it on your phone, run `npm run dev -- --host` and open the "Network" link
+on a phone on the same Wi-Fi.
+
+## What works so far (Margaret's demo journey)
+
+1. Welcome from Penny, the friendly coin, with read-aloud
+2. The high street: Penny Bank, the Phone Box game, Corner Market (Oakfield Surgery is "opening soon")
+3. Penny Bank: pick a username, make a strong password with live coaching
+4. A code arrives on the on-screen practice phone, and you type it in
+5. Two texts: one scam, one real. You decide which is which
+6. Forgotten password: find the link, get a reset code, choose a new password
+7. Spot the scam call: "Dave" asks for your code. Hang up, call the real number, or share it
+8. Corner Market: real deal or fake offer?
+9. Progress word code (like `blue-otter-42`) and a printable certificate
+
+Read-aloud uses the ElevenLabs MP3s in `app/public/audio/en/` when they exist,
+and the phone's built-in voice until then. Make the MP3s with:
+
+```bash
+node --env-file=.env scripts/generate-audio.mjs
+```
+
 ## Folder map
 
 ```
