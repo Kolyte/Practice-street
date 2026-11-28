@@ -79,7 +79,7 @@ export const narration = {
   callOfficial:
     "Brilliant. That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
   callShare:
-    "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. Good try, though. It's only practice, so let's have another go.",
+    "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. Next time you'll spot it. It's only practice, so let's have another go.",
 
   // Talking to Penny: questions, clues, and "say that again"
   talkAsk: "Does this look suspicious to you? Tell me: is it real, or is it a scam?",
@@ -99,8 +99,8 @@ export const narration = {
   marketDeliveryHint: "Here's a clue. How does it ask you to pay, and where?",
 
   // After a wrong answer: first the explanation, then one of these
-  goodTryScam: "Good try. Scams like this are made to fool people, and now you know what to look for.",
-  goodTryReal: "Good try. Being careful is never a bad thing, and now you know what a real one looks like.",
+  goodTryScam: "Next time you'll spot it. Scams like this are made to fool people, and now you know what to look for.",
+  goodTryReal: "Next time you'll spot it. Being careful is never a bad thing, and now you know what a real one looks like.",
 
   // Practise more
   practiseIntro:

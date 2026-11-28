@@ -32,8 +32,8 @@ import Icon from './Icon.jsx'
 const MAX_REPLIES = 4
 // A chat with Percy's agent ends after this many things said without an answer,
 // or after this long, so nobody uses up the minutes by accident
-const MAX_AGENT_TURNS = 6
-const MAX_AGENT_SECONDS = 150
+const MAX_AGENT_TURNS = 12
+const MAX_AGENT_SECONDS = 300
 
 const canUseMic = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia)
 

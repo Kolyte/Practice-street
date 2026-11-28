@@ -106,7 +106,7 @@ How it works: the app asks our server for a one-time link to Percy (the ElevenLa
 never leaves the server) and the scenario for the question on screen, from
 `app/src/content/scenarios.js`. The learner's voice then goes straight to ElevenLabs.
 When Percy hears an answer he calls the app's `give_answer` tool and the lesson moves
-on. A chat ends after 6 things said or 150 seconds without an answer. If the agent isn't
+on. A chat ends after 12 things said or 5 minutes without an answer. If the agent isn't
 set up or can't be reached, the app uses the browser's listening and word matching
 instead, so the lesson always works. Server code: `server/penny.js`.
 
