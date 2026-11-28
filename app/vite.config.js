@@ -13,6 +13,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,mp3,woff2}'],
         navigateFallbackDenylist: [/^\/api\//],
+        // Penny's ElevenLabs code only works online, so don't store it on the phone
+        globIgnores: ['**/elevenlabs-*.js'],
       },
       manifest: {
         name: 'Practice Street',
@@ -29,6 +31,14 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep Penny's ElevenLabs code in its own file, loaded only when someone talks to her
+        manualChunks: (id) => (/node_modules\/(@elevenlabs|livekit)/.test(id) ? 'elevenlabs' : undefined),
+      },
+    },
+  },
   // While developing, send /api requests to the tutor server (server/index.js)
   server: {
     proxy: { '/api': 'http://localhost:3001' },

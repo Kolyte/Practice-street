@@ -2,7 +2,6 @@
 // 1. First it tries the pre-made ElevenLabs recording: public/audio/en/<id>.mp3
 // 2. If that file isn't there yet, it falls back to the phone's built-in voice.
 // Nothing the learner types is ever sent anywhere.
-// (Penny's AI replies, see penny-ai.js, come from our own server instead.)
 
 import { narration } from '../content/narration.js'
 
@@ -44,15 +43,9 @@ function speakWithDevice(text, onEnd) {
 }
 
 export function speak(id, onEnd) {
-  speakFrom(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`, narration[id] ?? id, onEnd)
-}
-
-// Plays a recording from any address, or reads the text with the phone's
-// voice if the recording can't be played. Used for Penny's AI replies.
-export function speakFrom(url, text, onEnd) {
   stopSpeaking()
-  if (!url) return speakWithDevice(text, onEnd)
-  const audio = new Audio(url)
+  const text = narration[id] ?? id
+  const audio = new Audio(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`)
   current = audio
   audio.playbackRate = speed // slows down the recording without making it sound deeper
   let fellBack = false
