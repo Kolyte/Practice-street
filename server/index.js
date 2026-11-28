@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto'
 import { LESSONS } from '../app/src/progress/lessons.js'
 import { createPostgresStore } from './store-postgres.js'
 import { createMemoryStore } from './store-memory.js'
+import { addPennyRoutes } from './penny.js'
 
 // Read settings from the .env file in the main project folder, if there is one
 try { process.loadEnvFile(new URL('../.env', import.meta.url)) } catch { /* no .env, that's fine */ }
@@ -81,6 +82,9 @@ app.delete('/api/rooms/:code', tutorOnly, async (req, res) => {
   res.json({ ok: true })
 })
 
+// Talk to Penny: the AI that understands what the learner says
+addPennyRoutes(app)
+
 // If something goes wrong, say so simply and keep running
 app.use((err, req, res, next) => {
   console.error(err.message)
@@ -92,4 +96,5 @@ setInterval(() => store.deleteOldRooms(ROOM_HOURS).catch(() => {}), 3600_000)
 
 app.listen(PORT, () => {
   console.log(`Tutor server running on http://localhost:${PORT} (storing rooms in ${store.name})`)
+  console.log(process.env.ANTHROPIC_API_KEY ? 'Talk to Penny: AI is on' : 'Talk to Penny: no ANTHROPIC_API_KEY, so the app uses simple word matching')
 })

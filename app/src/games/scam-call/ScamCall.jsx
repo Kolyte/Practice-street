@@ -170,6 +170,7 @@ export default function ScamCall({ go }) {
                   askId="talkAskCall"
                   hintId="scamCallHint"
                   retryId="talkNotCaughtCall"
+                  scenario="scamCall"
                   onAnswer={(meant) => choose(meant)}
                   example={'Try saying "I\'d hang up" or "I\'m not sure".'}
                 />
