@@ -465,10 +465,16 @@ strong { font-weight: 700; }
 
 /* Big screens: the phone stands beside the page all the time */
 @media (min-width: 1100px) {
-  /* Every page starts in the same place: the top-left corner, not the middle */
-  .main, .top-bar, .bottom-nav { margin-left: 48px; margin-right: 0; max-width: 720px; }
+  /* The page and the phone sit side by side as one group, centred on the
+     screen: a 720px column, a 56px gap, then the phone (about 300px).
+     Pages without the phone just centre the column. */
+  .main, .top-bar, .bottom-nav { max-width: 720px; }
+  .with-phone .main, .with-phone .top-bar, .with-phone .bottom-nav { margin-left: max(32px, calc(50vw - 540px)); margin-right: 0; }
   .phone-holder, .phone-holder.open {
-    display: block; position: fixed; left: auto; bottom: auto; right: 48px; top: 4rem;
+    display: block; position: fixed; left: auto; bottom: auto;
+    right: max(32px, calc(50vw - 540px));
+    /* in the middle of the screen, from top to bottom */
+    top: max(1rem, calc(50vh - var(--phone-h) / 2));
     --phone-h: min(600px, calc(100vh - 8rem)); --phone-w: 295px; animation: none;
   }
 }
