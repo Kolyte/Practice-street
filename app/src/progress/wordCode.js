@@ -1,7 +1,7 @@
 // Turns progress into a friendly word code like "blue-otter-42", and back.
 //
 // How it works:
-// - Each lesson is one "bit" (a yes/no switch). 6 lessons fit in a number from 0 to 63.
+// - Each lesson is one "bit" (a yes/no switch). Up to 8 lessons fit in a number from 0 to 255.
 // - The number at the end (10 to 99) is picked at random. We use it to "mix up"
 //   the progress number, so two learners with the same progress get different codes.
 // - The colour and animal hold the mixed-up number: 16 colours x 16 animals = 256 slots.

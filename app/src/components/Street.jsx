@@ -12,6 +12,7 @@ const SHOPS = [
   { id: 'bank', name: 'Penny Bank', icon: 'coin', what: 'Accounts, passwords, codes and scam texts', lessons: ['signup', 'code', 'scamText', 'recover'] },
   { id: 'call', name: 'Phone Box', icon: 'handset', what: 'Game: spot the scam call', lessons: ['scamCall'] },
   { id: 'market', name: 'Corner Market', icon: 'basket', what: 'Shop safely and spot fake offers', lessons: ['market'] },
+  { id: 'housing', name: 'Ivy Lane Lettings', icon: 'home', what: 'Rent a home safely and spot rental scams', lessons: ['housing'] },
   { id: 'surgery', name: 'Oakfield Surgery', icon: 'cross', what: 'Book a doctor’s appointment', lessons: [], soon: true },
 ]
 

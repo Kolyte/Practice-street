@@ -130,6 +130,36 @@ export const narration = {
   marketDone:
     "Brilliant shopping. Remember: if it's too good to be true, it probably is. Pay by card, and never by bank transfer to a stranger.",
 
+  // Ivy Lane Lettings: renting a home and spotting rental scams
+  housingIntro:
+    "Welcome to Ivy Lane Lettings. Renting a home online is handy, but some adverts are fake. Scammers ask for money for homes that aren't theirs. For each one, decide: real, or rental scam?",
+  rentAgentAsk: "Here's the next one. Is it real, or a rental scam?",
+  rentRushAsk: "A message has arrived about a room. Real, or rental scam?",
+  rentViewingAsk: "Last one. Real, or rental scam?",
+  talkAskRent: "What do you think? Is this real, or a rental scam?",
+  rentAbroadHint: "Here's a clue. Can you see the flat before you pay? And who would the money go to?",
+  rentAgentHint: "Here's a clue. When do you pay, and what happens to your deposit?",
+  rentRushHint: "Here's a clue. Is it rushing you? And is it asking you to pay before you've seen the room?",
+  rentViewingHint: "Here's a clue. Does it ask for any money? How does it tell you to get in touch?",
+  rentAbroadRight:
+    "Yes! That's a rental scam. The rent is far too cheap, you can't see the flat, and they want a bank transfer first. Never pay for a home you haven't seen.",
+  rentAbroadWrong:
+    "That one was a rental scam. The owner is away, so you can't see the flat, and they want the deposit by bank transfer first. Never pay for a home you haven't seen.",
+  rentAgentRight:
+    "That's right! It's real. You see the flat first, sign a contract, and your deposit goes into a protection scheme. That's how a real letting agent works.",
+  rentAgentWrong:
+    "This one is real. You see the flat first, then sign a contract. Your deposit is kept safe in a government-approved scheme, so you can get it back.",
+  rentRushRight:
+    "Spot on! It's a scam. It rushes you, says no viewing is needed, and wants money in a personal account today. Real landlords let you look first.",
+  rentRushWrong:
+    "That one was a scam. It rushes you, skips the viewing, and wants money in a personal account. Pressure to pay fast is a big warning sign.",
+  rentViewingRight:
+    "Brilliant! That's real. It asks for no money, and tells you to ring the office on the number from their own website. That's the safe way.",
+  rentViewingWrong:
+    "This one was real. It asks for nothing, and tells you not to pay until you've signed your tenancy agreement. That's what a real agent says.",
+  housingDone:
+    "Well done. Remember: always see a home before you pay. Never send a deposit by bank transfer to someone you've never met. And if you feel rushed, stop and check.",
+
   // Tutor screens
   tutorIntro:
     "Start a workshop to get a room code. Learners type it into their own phones, and you'll see how the group is getting on. You'll only ever see totals, never names.",
@@ -182,6 +212,42 @@ export const offers = [
   {
     id: 'marketDelivery',
     text: 'Free delivery on orders over £30. Pay by card at our checkout. Look for the padlock in the address bar.',
+    isScam: false,
+  },
+]
+
+// Ivy Lane Lettings: adverts and messages about renting a home. Real or rental scam?
+export const homes = [
+  {
+    id: 'rentAbroad',
+    kind: 'listing',
+    from: 'Mark, private landlord',
+    title: 'Two bed flat, Riverside',
+    price: '£450 a month',
+    text: "Lovely flat, half the usual price. I'm working abroad so I can't show you round. Send the £900 deposit by bank transfer today and I'll post you the keys.",
+    isScam: true,
+  },
+  {
+    id: 'rentAgent',
+    kind: 'listing',
+    from: 'Ivy Lane Lettings',
+    title: 'One bed flat, Elm Road',
+    price: '£850 a month',
+    text: 'Book a viewing at our office on Ivy Lane. You only pay once you have seen the flat and signed a tenancy agreement. Your deposit is kept in a government-approved deposit scheme.',
+    isScam: false,
+  },
+  {
+    id: 'rentRush',
+    from: 'Room Finder',
+    text: 'Lots of people want this room! Pay a £200 holding fee to my personal account in the next hour or it goes to someone else. No viewing needed.',
+    isScam: true,
+  },
+  {
+    id: 'rentViewing',
+    kind: 'email',
+    from: 'Ivy Lane Lettings',
+    subject: 'Your viewing at 12 Elm Road',
+    text: "Thank you for coming to see 12 Elm Road today.\nIf you would like to rent it, please ring our office. Use the phone number on our website.\nPlease don't pay anything until you have signed your tenancy agreement.",
     isScam: false,
   },
 ]

@@ -7,6 +7,7 @@ import Street from './components/Street.jsx'
 import Icon from './components/Icon.jsx'
 import PennyBank from './services/penny-bank/PennyBank.jsx'
 import CornerMarket from './services/corner-market/CornerMarket.jsx'
+import IvyLaneLettings from './services/ivy-lane-lettings/IvyLaneLettings.jsx'
 import OakfieldSurgery from './services/oakfield-surgery/OakfieldSurgery.jsx'
 import ScamCall from './games/scam-call/ScamCall.jsx'
 import Progress from './progress/Progress.jsx'
@@ -23,6 +24,7 @@ const PLACES = {
   bank: PennyBank,
   call: ScamCall,
   market: CornerMarket,
+  housing: IvyLaneLettings,
   surgery: OakfieldSurgery,
   progress: Progress,
   practise: PractiseMore,

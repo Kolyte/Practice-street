@@ -7,4 +7,5 @@ export const LESSONS = [
   { id: 'recover', title: 'Safely reset a forgotten password', icon: 'key' },
   { id: 'scamCall', title: 'Hung up on a scam call', icon: 'handset' },
   { id: 'market', title: 'Spotted fake shopping offers', icon: 'basket' },
+  { id: 'housing', title: 'Spotted rental scams', icon: 'home' },
 ]

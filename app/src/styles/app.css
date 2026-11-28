@@ -38,6 +38,7 @@
   --c-call: #f05a28;
   --c-market: #0f9d6c;
   --c-surgery: #8b5cf6;
+  --c-housing: #be185d;
 
   --size: 18px;
   --leading: 1.5;
@@ -114,7 +115,7 @@
   --bad: #9a0000;
   --bad-soft: #ffffff;
   --focus: #000000;
-  --c-bank: #002f9e; --c-call: #8a2a00; --c-market: #00552f; --c-surgery: #4b1f99;
+  --c-bank: #002f9e; --c-call: #8a2a00; --c-market: #00552f; --c-surgery: #4b1f99; --c-housing: #831843;
 }
 
 /* ---------- Base ---------- */
@@ -326,6 +327,7 @@ strong { font-weight: 700; }
   padding: 0.45rem 1rem; border-radius: 99px; background: var(--c-market); color: #fff; font-weight: 700; font-size: 1.1rem;
 }
 .sign-surgery { background: var(--c-surgery); }
+.sign-housing { background: var(--c-housing); }
 
 .plain-list { list-style: none; padding: 0; margin: 0; }
 .plain-list li { display: flex; gap: 0.55rem; margin-bottom: 0.4rem; }
@@ -518,6 +520,7 @@ strong { font-weight: 700; }
 .shop-call { --sign: var(--c-call); }
 .shop-market { --sign: var(--c-market); }
 .shop-surgery { --sign: var(--c-surgery); }
+.shop-housing { --sign: var(--c-housing); }
 .shop-icon {
   flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
   background: var(--sign); color: #fff;
@@ -775,6 +778,14 @@ strong { font-weight: 700; }
 .sample-offer { background: linear-gradient(135deg, #fff, #fff8e6); border: 2px dashed #e0b84a; color: #1c1c1e; }
 .offer-from { margin: 0 0 0.35rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8a6d1f; }
 .offer-text { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.sample-listing { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1c1c1e; padding: 0; overflow: hidden; }
+.sample-listing p { margin: 0; }
+.listing-photo { display: grid; place-items: center; height: 5.5rem; background: linear-gradient(160deg, #dbe7f3, #c9d6c3); color: #4a5560; }
+.listing-body { padding: 0.8rem 1rem 0.95rem; }
+.listing-price { font-size: 1.35rem; font-weight: 700; }
+.listing-title { font-weight: 600; margin-top: 0.1rem !important; }
+.listing-from { font-size: 0.85rem; color: #6b6b70; margin-top: 0.15rem !important; }
+.listing-text { margin-top: 0.6rem !important; line-height: 1.45; }
 
 .practise-score { text-align: center; background: var(--surface); border-radius: var(--panel); padding: 1.1rem; margin-bottom: 1rem; }
 .practise-score p { margin: 0; }

@@ -75,7 +75,7 @@ export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNe
 }
 
 // The message to judge, drawn the way it would really arrive:
-// a text, an email, a social media post, a voicemail, or an offer
+// a text, an email, a social media post, a voicemail, an offer, or a home-to-rent advert
 function Sample({ item }) {
   if (item.kind === 'email') {
     return (
@@ -107,6 +107,19 @@ function Sample({ item }) {
         <p className="msg-from">{item.from}</p>
         <p className="voicemail-wave" aria-hidden="true">▶︎ <span /></p>
         <p className="voicemail-text">{item.text}</p>
+      </article>
+    )
+  }
+  if (item.kind === 'listing') {
+    return (
+      <article className="sample-msg sample-listing">
+        <p className="listing-photo" aria-hidden="true"><Icon name="home" size="2.6em" /></p>
+        <div className="listing-body">
+          <p className="listing-price">{item.price}</p>
+          <p className="listing-title">{item.title}</p>
+          <p className="listing-from">Advertised by {item.from}</p>
+          <p className="listing-text">{item.text}</p>
+        </div>
       </article>
     )
   }

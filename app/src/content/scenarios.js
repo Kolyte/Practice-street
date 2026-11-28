@@ -6,7 +6,7 @@
 // unclear? Only the server reads this file. The app just sends the scenario's
 // name (like 'parcel'), so nobody can change what Percy is told.
 
-import { narration, texts, offers } from './narration.js'
+import { narration, texts, offers, homes } from './narration.js'
 import { EXAMPLES } from './examples.js'
 
 const REAL_OR_SCAM = {
@@ -30,6 +30,26 @@ const offerScenario = (id) => ({
   why: narration[`${id}Right`],
   clue: narration[`${id}Hint`],
 })
+
+const home = (id) => homes.find((h) => h.id === id)
+
+const homeScenario = (id) => {
+  const h = home(id)
+  const what = h.kind === 'listing'
+    ? `A flat to rent advert, advertised by "${h.from}": "${h.title}, ${h.price}. ${h.text}"`
+    : h.kind === 'email'
+      ? `An email from "${h.from}", subject "${h.subject}": "${h.text.replace(/\n/g, ' ')}"`
+      : `A text message from "${h.from}": "${h.text}"`
+  return {
+    setting: 'Ivy Lane Lettings, a pretend letting agent. The learner is practising spotting rental scams.',
+    shows: what,
+    question: narration.talkAskRent,
+    choices: REAL_OR_SCAM,
+    answer: h.isScam ? 'scam' : 'real',
+    why: narration[`${id}Right`],
+    clue: narration[`${id}Hint`],
+  }
+}
 
 // The extra examples in "Practise more"
 const exampleScenario = (e) => ({
@@ -66,6 +86,7 @@ export const SCENARIOS = {
   marketTea: offerScenario('marketTea'),
   marketVoucher: offerScenario('marketVoucher'),
   marketDelivery: offerScenario('marketDelivery'),
+  ...Object.fromEntries(homes.map((h) => [h.id, homeScenario(h.id)])),
   scamCall: {
     setting: 'A pretend phone call game. The caller says she is "Lily from the Penny Bank fraud team". There was no caller ID.',
     shows: `Lily said: "${narration.callLine1}" Then: "${narration.callLine2}" A text has just arrived with a Penny Bank code that says never share it with anyone.`,

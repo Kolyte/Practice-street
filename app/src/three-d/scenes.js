@@ -106,12 +106,16 @@ export function streetScene(r, css, { progress = {} } = {}) {
   const at = (x, y, z, rot = [0, 0, 0], s = 1) => mat4.compose([x, y, z], rot, s)
   const accent = (name, rough = 0.32) => ({ ...paint(css(name), rough), color: rgb(css(name)).map((c) => c * 0.82) })
   const white = paint('#ffffff', 0.4)
+  const WIDTH = 10.4 // the stone base, end to end
+  const SHIFT = -0.8 // slides the street so it's centred
 
   // The base: a rounded stone slab, a road with white dashes, a kerb
-  add(turnX(slab(8.8, 3.9, 0.26, 0.3, 0.03), -Math.PI / 2), STONE_DARK, at(0, -0.13, 0.1))
-  block(0, 0.012, 1.32, 8.6, 0.02, 1.05, paint('#7d8592', 0.9))
-  block(0, 0.03, 0.78, 8.6, 0.04, 0.06, STONE)
-  for (let i = -3; i <= 3; i++) block(i * 1.2, 0.025, 1.32, 0.5, 0.012, 0.05, white)
+  // (Built with Penny Bank's side at -4.4; everything slides left by SHIFT at the end
+  // so the whole street is centred.)
+  add(turnX(slab(WIDTH, 3.9, 0.26, 0.3, 0.03), -Math.PI / 2), STONE_DARK, at(-SHIFT, -0.13, 0.1))
+  block(-SHIFT, 0.012, 1.32, WIDTH - 0.2, 0.02, 1.05, paint('#7d8592', 0.9))
+  block(-SHIFT, 0.03, 0.78, WIDTH - 0.2, 0.04, 0.06, STONE)
+  for (let i = -3; i <= 4; i++) block(i * 1.2 + 0.4, 0.025, 1.32, 0.5, 0.012, 0.05, white)
 
   // Penny Bank: a classical bank with steps, columns and a pediment
   {
@@ -187,6 +191,29 @@ export function streetScene(r, css, { progress = {} } = {}) {
     add(slab(0.06, 0.2, 0.02, 0.01), white, at(x + 0.62, 1.2, 0.29))
   }
 
+  // Ivy Lane Lettings: a tall townhouse with a pitched roof, a bay window and a To Let board
+  {
+    const x = 4.95, rose = accent('--c-housing')
+    shadow(x, -0.25, 0.95, 0.8)
+    block(x, 0.82, -0.35, 1.3, 1.64, 1.0, STONE)
+    add(prism(1.42, 0.46, 1.12), rose, at(x, 1.64, -0.35))
+    block(x + 0.38, 2.0, -0.45, 0.16, 0.4, 0.16, STONE_DARK) // chimney
+    block(x, 1.5, 0.155, 1.3, 0.1, 0.02, rose) // name band
+    // the bay window downstairs, and two windows upstairs
+    block(x - 0.25, 0.5, 0.24, 0.6, 0.62, 0.18, STONE)
+    block(x - 0.25, 0.5, 0.335, 0.5, 0.5, 0.02, windows('housing'))
+    block(x - 0.25, 0.84, 0.24, 0.66, 0.05, 0.22, rose)
+    for (const wx of [-0.3, 0.3]) block(x + wx, 1.14, 0.155, 0.3, 0.36, 0.02, windows('housing'))
+    // the front door, and a step
+    block(x + 0.38, 0.4, 0.155, 0.3, 0.6, 0.02, rose)
+    block(x + 0.38, 0.04, 0.24, 0.42, 0.08, 0.18, STONE)
+    plaque('housing', x + 0.38, 0.86, 0.17)
+    // the To Let board on a post
+    add(geometry('signpost', () => cylinder(0.02, 1.0, 10)), white, at(x + 0.72, 0.5, 0.48))
+    block(x + 0.72, 0.92, 0.5, 0.34, 0.22, 0.03, white)
+    block(x + 0.72, 0.92, 0.52, 0.28, 0.06, 0.01, rose)
+  }
+
   // Street furniture: lamps and trees, like a model railway
   for (const lx of [-1.85, 1.7]) {
     add(geometry('lamp', () => cylinder(0.025, 1.4, 12)), IRON, at(lx, 0.7, 0.62))
@@ -199,8 +226,13 @@ export function streetScene(r, css, { progress = {} } = {}) {
     add(geometry('tree', () => sphere(0.26, 22, 14)), LEAF, at(tx, 0.68, tz))
   }
 
+  // Slide everything left so the street is centred
+  const slide = mat4.compose([SHIFT, 0, 0])
+  for (const m of meshes) m.model = mat4.multiply(slide, m.model)
+  const moved = ([x, ...rest]) => [x + SHIFT, ...rest]
+
   const camera = { eye: [0, 5, 11], target: [0, 0.95, 0], fov: 0.5 }
-  const doors = { bank: -2.9, call: -1.22, market: 0.55, surgery: 2.8 }
+  const doors = Object.fromEntries(Object.entries({ bank: -2.9, call: -1.22, market: 0.55, surgery: 2.8, housing: 4.95 }).map(([id, x]) => [id, x + SHIFT]))
   let flight = null
   const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2)
   const mix = (a, b, p) => a.map((v, i) => v + (b[i] - v) * p)
@@ -213,14 +245,16 @@ export function streetScene(r, css, { progress = {} } = {}) {
       { id: 'call', text: 'Phone Box', short: 'Phone Box', at: [-1.22, 2.0, -0.05], colour: '#b5121b' },
       { id: 'market', text: 'Corner Market', short: 'Market', at: [0.55, 1.55, 0.1], colour: css('--c-market') },
       { id: 'surgery', text: 'Oakfield Surgery', short: 'Surgery', at: [2.8, 2.14, -0.2], colour: css('--c-surgery') },
-    ].map((l) => ({ ...l, done: progress[l.id] === 'done', soon: progress[l.id] === 'soon' })),
+      { id: 'housing', text: 'Ivy Lane Lettings', short: 'Lettings', at: [4.95, 2.32, -0.3], colour: css('--c-housing') },
+    ].map((l) => ({ ...l, at: moved(l.at), done: progress[l.id] === 'done', soon: progress[l.id] === 'soon' })),
     // Boxes around each building, for working out which one was tapped
     hotspots: [
       { id: 'bank', box: [-3.85, 0, -0.95, -1.95, 1.9, 0.5] },
       { id: 'call', box: [-1.57, 0, -0.4, -0.87, 1.9, 0.3] },
       { id: 'market', box: [-0.25, 0, -0.9, 1.35, 1.45, 0.7] },
       { id: 'surgery', box: [1.85, 0, -0.95, 3.75, 2.0, 0.5] },
-    ],
+      { id: 'housing', box: [4.25, 0, -0.9, 5.7, 2.2, 0.65] },
+    ].map((h) => ({ ...h, box: [h.box[0] + SHIFT, h.box[1], h.box[2], h.box[3] + SHIFT, h.box[4], h.box[5]] })),
     // Glide up to a building's door, as if walking in
     flyTo(id) { flight = { id, start: null } },
     light: [-0.75, 0.9, 0.55], // from the upper left, so the right-hand sides fall into shade
@@ -229,9 +263,9 @@ export function streetScene(r, css, { progress = {} } = {}) {
       // No drifting on its own: buildings and name tags stay put, so they're easy to tap.
       // It only tilts a little as a mouse moves over the page.
       const swing = pointer.x * 0.12
-      // stand just far enough back for the whole street (8.8 wide) to fit
-      const fit = (8.8 / (2 * Math.tan(camera.fov / 2) * aspect)) * 1.08
-      const dist = Math.min(13.5, Math.max(9.6, fit))
+      // stand just far enough back for the whole street to fit
+      const fit = (WIDTH / (2 * Math.tan(camera.fov / 2) * aspect)) * 1.08
+      const dist = Math.min(16, Math.max(11.3, fit))
       const eye = [Math.sin(swing) * dist, 4.4 - pointer.y * 0.4, Math.cos(swing) * dist]
       const look = [0, 0.95, 0]
       if (flight) {
