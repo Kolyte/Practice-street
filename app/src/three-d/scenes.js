@@ -187,13 +187,17 @@ export function streetScene(r, css) {
     add(geometry('tree', () => sphere(0.26, 22, 14)), LEAF, at(tx, 0.68, tz))
   }
 
-  // Penny's gold coin, turning slowly above the bank
-  const coin = add(coinShape(0.3, 0.07), GOLD)
-
   const camera = { eye: [0, 5, 11], target: [0, 0.95, 0], fov: 0.5 }
   return {
     meshes,
     camera,
+    // Name tags shown above each building (drawn as text on top of the picture)
+    labels: [
+      { text: 'Penny Bank', short: 'Bank', at: [-2.9, 1.98, -0.1], colour: css('--c-bank') },
+      { text: 'Phone Box', short: 'Phone Box', at: [-1.22, 2.0, -0.05], colour: '#b5121b' },
+      { text: 'Corner Market', short: 'Market', at: [0.55, 1.55, 0.1], colour: css('--c-market') },
+      { text: 'Oakfield Surgery', short: 'Surgery', at: [2.8, 2.14, -0.2], colour: css('--c-surgery') },
+    ],
     light: [-0.75, 0.9, 0.55], // from the upper left, so the right-hand sides fall into shade
     studio: { top: rgb('#f3f5fa'), horizon: rgb('#b9c0cc'), ground: rgb('#5d6575'), exposure: 0.78, groundShade: 0.5 },
     update(t, pointer, aspect) {
@@ -202,8 +206,6 @@ export function streetScene(r, css) {
       const fit = (8.8 / (2 * Math.tan(camera.fov / 2) * aspect)) * 1.08
       const dist = Math.min(13.5, Math.max(9.6, fit))
       camera.eye = [Math.sin(swing) * dist, 4.4 - pointer.y * 0.7, Math.cos(swing) * dist]
-      const bob = Math.sin(t * 1.4) * 0.06
-      coin.model = mat4.compose([-2.9, 2.25 + bob, -0.3], [Math.PI / 2, t * 1.1, 0], 1)
       return true
     },
   }
@@ -273,11 +275,9 @@ export function heroScene(r) {
 export function coinStackScene(r, css, { done = 0, total = 6 } = {}) {
   const { meshes, add } = sceneKit(r)
   const geo = r.upload(coinShape(0.5, 0.11))
-  const coins = Array.from({ length: total }, (_, i) => {
-    const got = i < done
-    return { mesh: add(geo, got ? GOLD : { color: [1, 1, 1], metal: 0, rough: 0.5, opacity: 0.2 }), i }
-  })
-  const camera = { eye: [0, 1.4, 3.1], target: [0, 0.5, 0], fov: 0.62 }
+  // Only the coins earned so far (the stamps underneath show what's still to come)
+  const coins = Array.from({ length: Math.max(done, 0) }, (_, i) => ({ mesh: add(geo, GOLD), i }))
+  const camera = { eye: [0, 1.4, 3.1], target: [0, 0.38, 0], fov: 0.62 }
   return {
     meshes,
     camera,

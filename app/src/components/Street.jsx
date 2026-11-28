@@ -19,7 +19,7 @@ export default function Street({ go }) {
 
   return (
     <Step id="street" title="The high street">
-      <Scene3D scene={streetScene} className="scene-street" />
+      <div className="scene-panel" aria-hidden="true"><Scene3D scene={streetScene} className="scene-street" /></div>
       <StampCard onClick={() => go('progress')} />
       <h3 className="list-label" id="shops-label">Shops</h3>
       <ul className="street" aria-labelledby="shops-label">

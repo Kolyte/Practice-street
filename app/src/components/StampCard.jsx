@@ -10,7 +10,7 @@ export default function StampCard({ onClick }) {
   const count = LESSONS.filter((l) => done.includes(l.id)).length
   return (
     <button type="button" className="stamp-card" onClick={onClick}>
-      <Scene3D scene={coinStackScene} options={{ done: count, total: LESSONS.length }} className="scene-stack" />
+      {count > 0 && <Scene3D scene={coinStackScene} options={{ done: count, total: LESSONS.length }} className="scene-stack" />}
       <span className="stamp-label">Your progress</span>
       <span className="stamp-count"><strong>{count} of {LESSONS.length}</strong> lessons done</span>
       <span className="stamp-bar" aria-hidden="true"><span style={{ width: `${(count / LESSONS.length) * 100}%` }} /></span>

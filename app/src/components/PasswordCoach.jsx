@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
-import { checkPassword } from './passwordCheck.js'
+import { checkPassword, STRONG_LOG10 } from './passwordCheck.js'
 
 export { checkPassword }
 
@@ -23,10 +23,15 @@ export default function PasswordCoach({ username, onStrong, mustDifferFrom, butt
   const same = Boolean(mustDifferFrom) && password === mustDifferFrom
   const strong = result.strong && !same
   // "Getting there" only once a computer would need days, not minutes or hours
-  const level = password.length === 0 ? 0 : strong ? 3 : result.log10 >= 10.5 ? 2 : 1
-  const label = ['', 'Too easy to guess', 'Getting there', 'Strong!'][level]
+  // and never while a rule is broken (a name plus a birth year is still too easy)
+  const ruleBroken = result.checks.some((c) => !c.ok)
+  const level = password.length === 0 ? 0 : strong ? 3 : !ruleBroken && result.log10 >= 10.5 ? 2 : 1
+  // Hard to guess, but breaks one of the rules below: say what to fix, not "getting there"
+  const almost = !strong && password.length > 0 && result.log10 >= STRONG_LOG10
+  const label = almost ? 'Almost there' : ['', 'Too easy to guess', 'Getting there', 'Strong!'][level]
   // The weak spots we found. The actual letters are only shown if the password is showing.
-  const weakSpots = result.parts.filter((p) => KINDS[p.kind] && !(p.kind === 'common' && result.parts.length > 2 && p.text.length < password.length / 2))
+  // (an everyday word like "purple" inside a long passphrase isn't a weak spot)
+  const weakSpots = result.parts.filter((p) => KINDS[p.kind] && !(p.kind === 'common' && /^[a-z]+$/i.test(p.text) && p.text.length < password.length / 2))
 
   return (
     <form className="form" onSubmit={(e) => { e.preventDefault(); if (strong) onStrong(password) }}>
@@ -46,12 +51,14 @@ export default function PasswordCoach({ username, onStrong, mustDifferFrom, butt
         </button>
       </div>
 
-      <div className={`meter meter-${level}`} aria-hidden="true"><span /></div>
+      <div className={`meter meter-${almost ? 2 : level}`} aria-hidden="true"><span /></div>
       {label && (
         <div className="pw-verdict" aria-live="polite">
           <p className={`meter-label meter-label-${level}`}>{label}</p>
           <p className="pw-time">
-            A computer could guess it {result.time === 'instantly' ? <strong>almost instantly</strong> : <>in <strong>{result.time}</strong></>}
+            {almost
+              ? <>Hard to guess, but <strong>fix the point marked below</strong></>
+              : <>A computer could guess it {result.time === 'instantly' ? <strong>almost instantly</strong> : <>in <strong>{result.time}</strong></>}</>}
           </p>
         </div>
       )}
