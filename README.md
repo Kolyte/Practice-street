@@ -96,8 +96,3 @@ scripts/                  One-off team tools, e.g. generating audio with ElevenL
 docs/                     Notes like this one
 .env                      The end files contain all the data about the api keys etc.
 ```
-
-## Secrets
-
-The ElevenLabs key is only used on a team laptop to make the audio files. Put it in
-`.env` (copy `.env.example`). `.env` is ignored by git, so it never gets committed.
