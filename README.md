@@ -62,10 +62,18 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 4. A code arrives on the on-screen practice phone, and you type it in
 5. Two texts: one scam, one real. You decide which is which
 6. Forgotten password: find the link, get a reset code, choose a new password
-7. Spot the scam call: "Dave" asks for your code. Hang up, call the real number, or share it
+7. Spot the scam call: "Lily" asks for your code. Hang up, call the real number, or share it
 8. Corner Market: real deal or fake offer?
 9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
 10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
+
+Every place has its own web address (`/street`, `/penny-bank`, `/phone-box`,
+`/corner-market`, `/progress`, `/tutor`), and lesson steps do too (`/penny-bank/step-3`),
+so the phone's Back button goes back one screen. See `app/src/router.jsx`. If you
+refresh in the middle of a lesson, it starts that lesson again from step 1.
+
+When you host the built site, the host must send every address to `index.html`.
+Netlify (`app/public/_redirects`) and Vercel (`app/vercel.json`) are already set up.
 
 Read-aloud uses the ElevenLabs MP3s in `app/public/audio/en/` when they exist,
 and the phone's built-in voice until then. Make the MP3s with:
@@ -73,6 +81,9 @@ and the phone's built-in voice until then. Make the MP3s with:
 ```bash
 node --env-file=.env scripts/generate-audio.mjs
 ```
+
+Changed some words? Delete those MP3s (or add `--force` to remake them all) and run it
+again. For example, the scam caller is now called Lily, so remake `callLine1.mp3`.
 
 ## Folder map
 
@@ -88,6 +99,7 @@ app/                      The website learners use (React + Vite)
     corner-market/        Shop, check out, spot fake offers
   src/games/scam-call/    "Spot the scam call" game
   src/progress/           Turns progress into a word code like blue-otter-42, and back
+  src/router.jsx          Web addresses for each place and step, so Back works
   src/tutor/              Tutor screen: room code, anonymous class progress
   src/styles/             Large text, high contrast, big buttons
 server/                   Tutor server: Express + PostgreSQL (or memory), anonymous counts only

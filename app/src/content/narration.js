@@ -55,7 +55,7 @@ export const narration = {
   callIntro:
     "Let's play spot the scam call. Your practice phone is about to ring. Listen carefully, then decide what to do.",
   callLine1:
-    "Hello, this is Dave from the Penny Bank fraud team. We've spotted a strange payment on your account, and we need to stop it right now.",
+    "Hello, this is Lily from the Penny Bank fraud team. We've spotted a strange payment on your account, and we need to stop it right now.",
   callLine2:
     "I've just sent a security code to your phone. Please read it out to me so I can cancel the payment. Quickly, please.",
   callHangUp:

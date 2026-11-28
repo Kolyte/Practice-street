@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { RouterProvider, useRoute } from './router.jsx'
 import PracticePhone from './components/PracticePhone.jsx'
 import Settings from './components/Settings.jsx'
 import Welcome from './components/Welcome.jsx'
@@ -13,7 +14,8 @@ import TutorScreen from './tutor/TutorScreen.jsx'
 import { stopSpeaking } from './components/speak.js'
 import { useApp } from './AppState.jsx'
 
-// Each "place" on Practice Street. go('bank') moves the learner to Penny Bank.
+// Each "place" on Practice Street. go('bank') moves the learner to Penny Bank,
+// and the address changes to /penny-bank (see router.jsx).
 const PLACES = {
   welcome: Welcome,
   street: Street,
@@ -26,18 +28,26 @@ const PLACES = {
 }
 
 export default function App() {
-  const [place, setPlace] = useState('welcome')
+  const { openPhone } = useApp()
+  // Leaving a screen (by tapping or with the Back button): stop talking, put the phone away
+  const leave = () => {
+    stopSpeaking()
+    openPhone(false)
+  }
+  return (
+    <RouterProvider onLeave={leave}>
+      <Shell />
+    </RouterProvider>
+  )
+}
+
+function Shell() {
+  const { place, go } = useRoute()
   const [showSettings, setShowSettings] = useState(false)
   const { openPhone } = useApp()
   const Place = PLACES[place]
   // The scam call game shows its own phone, and tutors don't need one
   const learnerPlace = !['tutor', 'call'].includes(place)
-
-  const go = (next) => {
-    stopSpeaking()
-    openPhone(false)
-    setPlace(next)
-  }
 
   // Close pop-ups with the Escape key
   useEffect(() => {

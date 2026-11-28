@@ -8,17 +8,26 @@ import { narration } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
 import PhoneFrame from '../../components/PhoneFrame.jsx'
 import Icon from '../../components/Icon.jsx'
+import { useLessonState, useStep } from '../../router.jsx'
 
-// "Spot the scam call": a pretend caller asks for your code. What do you do?
-// phases: intro -> ringing -> talking -> choose -> result
+// "Spot the scam call": Lily, a pretend caller, asks for your code. What do you do?
+// The game has three screens, each with its own address so Back works:
+//   step 1 intro  ->  step 2 the call (ringing -> talking -> choose)  ->  step 3 result
+const INTRO = 0
+const CALL = 1
+const RESULT = 2
+
 export default function ScamCall({ go }) {
   const { markDone } = useApp()
+  const [stage, setStage] = useStep()
   const [codeText, setCodeText] = useState(null) // the text that pops up during the call
   const [declined, setDeclined] = useState(false)
-  const [phase, setPhase] = useState('intro')
+  const [callPhase, setCallPhase] = useState('ringing') // ringing | talking | choose
   const [line, setLine] = useState(0) // which caller line is showing
-  const [result, setResult] = useState(null) // 'callHangUp' | 'callOfficial' | 'callShare'
+  const [result, setResult] = useLessonState('result', null) // 'callHangUp' | 'callOfficial' | 'callShare'
   const sent = useRef(false)
+  const phase = stage === INTRO ? 'intro' : stage === RESULT && result ? 'result' : callPhase
+  const setPhase = setCallPhase
 
   // While talking, play the caller's two lines one after the other.
   // "run" lets us ignore lines that finish after the learner skipped ahead.
@@ -42,23 +51,26 @@ export default function ScamCall({ go }) {
 
   const choose = (id) => {
     setResult(id)
-    setPhase('result')
+    setStage(RESULT)
     if (id !== 'callShare') markDone('scamCall')
   }
 
-  const restart = () => {
+  // Each time the call screen opens (including with Back), the phone rings afresh
+  useEffect(() => {
+    if (stage !== CALL) return
     sent.current = false
-    setResult(null)
     setLine(0)
     setCodeText(null)
     setDeclined(false)
-    setPhase('intro')
-  }
+    setCallPhase('ringing')
+  }, [stage])
+
+  const restart = () => setStage(INTRO)
 
   if (phase === 'intro') {
     return (
       <Step id="callIntro" title="Spot the scam call">
-        <button className="btn btn-primary" onClick={() => setPhase('ringing')}>I'm ready</button>
+        <button className="btn btn-primary" onClick={() => setStage(CALL)}>I'm ready</button>
       </Step>
     )
   }
@@ -139,7 +151,7 @@ export default function ScamCall({ go }) {
           )}
           {phase === 'choose' && (
             <>
-              <Coach mood="thinking"><p>Dave wants the code that just arrived. What will you do?</p></Coach>
+              <Coach mood="thinking"><p>Lily wants the code that just arrived. What will you do?</p></Coach>
               <div className="choice-col">
                 <button className="btn btn-scam" onClick={() => choose('callHangUp')}>
                   <Icon name="hangup" /> Hang up
@@ -148,7 +160,7 @@ export default function ScamCall({ go }) {
                   <Icon name="card" /> Hang up, then call the number on my bank card
                 </button>
                 <button className="btn btn-secondary" onClick={() => choose('callShare')}>
-                  <Icon name="speech" /> Read the code out to Dave
+                  <Icon name="speech" /> Read the code out to Lily
                 </button>
               </div>
             </>

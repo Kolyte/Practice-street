@@ -7,6 +7,7 @@ import Celebrate from '../../components/Celebrate.jsx'
 import { Coach } from '../../components/Penny.jsx'
 import { narration, texts } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
+import { useLessonState, useStep } from '../../router.jsx'
 import Icon from '../../components/Icon.jsx'
 
 // Penny Bank: Margaret's journey, one small step per screen.
@@ -26,12 +27,12 @@ function BankCard({ children }) {
 
 export default function PennyBank({ go }) {
   const { sendText, markDone, openPhone } = useApp()
-  const [step, setStep] = useState(0)
-  const [username, setUsername] = useState('')
-  const [oldPassword, setOldPassword] = useState('')
+  const [step, setStep] = useStep() // each step has its own address, so Back works
+  const [username, setUsername] = useLessonState('username', '')
+  const [oldPassword, setOldPassword] = useLessonState('oldPassword', '')
   const [hint, setHint] = useState(false)
   const code = useRef(makeSixDigits())
-  const next = () => setStep((s) => s + 1)
+  const next = () => setStep(step + 1)
 
   // Some steps send a text to the practice phone when they appear
   const sentFor = useRef(-1)

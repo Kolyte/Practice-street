@@ -1,16 +1,19 @@
-import { useState } from 'react'
 import Step from '../../components/Step.jsx'
 import Decide from '../../components/Decide.jsx'
 import Celebrate from '../../components/Celebrate.jsx'
 import { offers } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
 import Icon from '../../components/Icon.jsx'
+import { useLessonState, useStep } from '../../router.jsx'
 
 // Corner Market: four offers. Which are real deals and which are fake?
 export default function CornerMarket({ go }) {
   const { markDone } = useApp()
-  const [index, setIndex] = useState(0)
-  const [score, setScore] = useState(0)
+  const [index, setIndex] = useStep() // each offer has its own address, so Back works
+  // Right or wrong for each offer. Kept by offer, so going Back and answering
+  // again doesn't count twice.
+  const [answers, setAnswers] = useLessonState('answers', {})
+  const score = Object.values(answers).filter(Boolean).length
 
   if (index < offers.length) {
     const offer = offers[index]
@@ -23,7 +26,7 @@ export default function CornerMarket({ go }) {
           labels={['Real deal', 'Fake offer']}
           feedback={{ right: `${offer.id}Right`, wrong: `${offer.id}Wrong` }}
           onNext={(correct) => {
-            if (correct) setScore((s) => s + 1)
+            setAnswers((a) => ({ ...a, [offer.id]: correct }))
             if (index === offers.length - 1) markDone('market')
             setIndex(index + 1)
           }}
