@@ -46,6 +46,20 @@ if (only) {
 await mkdir(outDir, { recursive: true })
 const notes = await readFile(notesFile, 'utf8').then(JSON.parse, () => ({}))
 const exists = (file) => access(file).then(() => true, () => false)
+// A short pause after every comma and a slightly longer one after every full
+// stop, question mark or exclamation mark, so the voice never rushes words
+// together. (These <break> tags are read by ElevenLabs, not spoken.)
+const withPauses = (text) =>
+  text
+    .replace(/([.!?])\s+(?=\S)/g, '$1 <break time="0.45s" /> ')
+    .replace(/,\s+/g, ', <break time="0.2s" /> ')
+
+// "Well done" lines (a right answer) sound brighter and more excited
+const isWellDone = (id) => /Right$/.test(id) || id === 'callHangUp' || id === 'callOfficial'
+const settingsFor = (id) => isWellDone(id)
+  ? { stability: 0.3, similarity_boost: 0.75, style: 0.5, use_speaker_boost: true }
+  : { stability: 0.55, similarity_boost: 0.75, style: 0.1, use_speaker_boost: true }
+
 const fingerprint = (text, voiceId) => createHash('sha1').update(`${voiceId}\n${text}`).digest('hex').slice(0, 12)
 
 let made = 0
@@ -53,7 +67,9 @@ for (const [id, text] of Object.entries(narration)) {
   if (only && !only.has(id)) continue
   const file = new URL(`${id}.mp3`, outDir)
   const voiceId = id.startsWith('callLine') ? callerVoice : voice
-  const print = fingerprint(text, voiceId)
+  const spoken = withPauses(text)
+  const settings = settingsFor(id)
+  const print = fingerprint(`${spoken}\n${JSON.stringify(settings)}`, voiceId)
 
   if (!force && !only && (await exists(file))) {
     if (!(id in notes)) notes[id] = print // made before we kept notes: assume it's fine
@@ -67,7 +83,7 @@ for (const [id, text] of Object.entries(narration)) {
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' }),
+    body: JSON.stringify({ text: spoken, model_id: 'eleven_multilingual_v2', voice_settings: settings }),
   })
   if (!res.ok) {
     console.error(`fail  ${id}: ${res.status} ${await res.text()}`)

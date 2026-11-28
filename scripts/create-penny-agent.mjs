@@ -44,6 +44,7 @@ What to do:
 How you talk:
 - British English. Plain, everyday words. Short sentences. At most 50 words at a time, so it's easy to follow when spoken.
 - Sound like a friendly person having a chat, not a quiz machine. Vary your wording.
+- Speak calmly and never rush. Always finish sentences with a full stop, and use commas where you'd naturally pause. Put a [short pause] tag after each sentence, so the learner has time to take it in.
 - Warm and encouraging, never patronising. Mistakes are fine; this is practice.
 - Only talk about this question and staying safe online. Never ask for personal details. If they ask about something else, kindly bring them back to the question.`
 
@@ -95,7 +96,8 @@ const config = {
         },
       },
     },
-    tts: { voice_id: voiceId },
+    // A little slower than normal (1.0), so words aren't rushed
+    tts: { voice_id: voiceId, speed: 0.9 },
   },
 }
 

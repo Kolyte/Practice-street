@@ -27,7 +27,7 @@ export const narration = {
     "Penny Bank has sent a code to your practice phone. This is called two-step checking. It proves it's really you. Look at the phone, then type the code here.",
   bankCodeWrong: "That doesn't quite match. No harm done. Have another look at the practice phone.",
   bankCodeRight:
-    "Perfect. That's the right code. Your practice account is ready. Have a look around, and try paying someone. It's all pretend money.",
+    "Perfect! That's the right code. Your practice account is ready. Have a look around, and try paying someone. It's all pretend money.",
 
   // Penny Bank: paying someone
   payScenario:
@@ -49,11 +49,11 @@ export const narration = {
     "Your practice phone has just buzzed. Not every message is what it seems. Read the text, then decide: is it real, or is it a scam?",
   scamIntro2: "Another text has arrived. Read it carefully. Is this one real, or a scam?",
   scamParcelRight:
-    "Well spotted, that's a scam. It came out of the blue, it's in a rush, and it asks you to pay through a strange link. Real companies don't do that.",
+    "Well spotted! That's a scam. It came out of the blue, it's in a rush, and it asks you to pay through a strange link. Real companies don't do that.",
   scamParcelWrong:
     "That one was actually a scam. It rushes you, and asks you to pay a small fee through a link. Real delivery companies don't do that, and the web address isn't theirs.",
   scamRealRight:
-    "Yes, that one is real. It has no link, asks for nothing, and tells you to use the number on your card. That's how a real bank talks.",
+    "Yes! That one is real. It has no link, asks for nothing, and tells you to use the number on your card. That's how a real bank talks.",
   scamRealWrong:
     "This one was actually real. It has no link, and it asks for nothing. It tells you to use the number on the back of your card, which is exactly what a real bank does.",
 
@@ -75,9 +75,9 @@ export const narration = {
   callLine2:
     "I've just sent a security code to your phone. Please read it out to me so I can cancel the payment. Quickly, please.",
   callHangUp:
-    "Great choice. You hung up. Your bank will never ask you to read out a code. If you're worried, call the number on the back of your card.",
+    "Great choice! You hung up. Your bank will never ask you to read out a code. If you're worried, call the number on the back of your card.",
   callOfficial:
-    "Brilliant. That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
+    "Brilliant! That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
   callShare:
     "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. Next time you'll spot it. It's only practice, so let's have another go.",
 
@@ -115,16 +115,16 @@ export const narration = {
   marketVoucherAsk: "What about this one? Real deal, or fake offer?",
   marketDeliveryAsk: "Last one. Real deal, or fake offer?",
   marketPhoneRight:
-    "Yes, that's fake. The price is far too good to be true, it rushes you, and it wants a bank transfer. Bank transfers are very hard to get back.",
+    "Yes! That's fake. The price is far too good to be true, it rushes you, and it wants a bank transfer. Bank transfers are very hard to get back.",
   marketPhoneWrong:
     "That one was fake. A brand new phone for under ten pounds is too good to be true. And never pay a stranger by bank transfer.",
-  marketTeaRight: "That's right, it's a real deal. A normal discount, and you pay in the usual way.",
+  marketTeaRight: "That's right! It's a real deal. A normal discount, and you pay in the usual way.",
   marketTeaWrong: "This one is real. It's a small, normal discount, and you pay in the usual way. It asks for nothing unusual.",
   marketVoucherRight:
-    "Spot on, it's fake. You can't win a prize you never entered, and no real shop will ever ask for your PIN.",
+    "Spot on! It's fake. You can't win a prize you never entered, and no real shop will ever ask for your PIN.",
   marketVoucherWrong:
     "That one was fake. Nobody needs your PIN to give you a prize. Never type your PIN into a website.",
-  marketDeliveryRight: "Correct, that's real. Paying by card at the shop's own checkout is the safe way to shop.",
+  marketDeliveryRight: "Correct! That's real. Paying by card at the shop's own checkout is the safe way to shop.",
   marketDeliveryWrong:
     "This one was real. Paying by card at the shop's own checkout gives you more protection if something goes wrong.",
   marketDone:
