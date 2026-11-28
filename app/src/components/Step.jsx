@@ -17,9 +17,12 @@ export default function Step({ id, title, mood, children, progress }) {
   return (
     <section className="step" aria-labelledby={`h-${id}`}>
       {progress && (
-        <p className="step-count">
-          Step {progress[0]} of {progress[1]}
-        </p>
+        <div className="step-count">
+          <span>Step {progress[0]} of {progress[1]}</span>
+          <span className="dots" aria-hidden="true">
+            {Array.from({ length: progress[1] }, (_, i) => <span key={i} className={i < progress[0] ? 'on' : ''} />)}
+          </span>
+        </div>
       )}
       <h2 id={`h-${id}`} tabIndex={-1} ref={heading}>{title}</h2>
       <Coach mood={mood}>

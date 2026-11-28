@@ -113,22 +113,22 @@ export const texts = {
 export const offers = [
   {
     id: 'marketPhone',
-    text: '📱 Brand new SuperPhone for £9.99! Only 3 left! Pay by bank transfer only, today only.',
+    text: 'Brand new SuperPhone for £9.99! Only 3 left! Pay by bank transfer only, today only.',
     isScam: true,
   },
   {
     id: 'marketTea',
-    text: '🫖 Corner Market: 20% off Hearty tea bags this week. Add them to your basket as normal.',
+    text: 'Corner Market: 20% off Hearty tea bags this week. Add them to your basket as normal.',
     isScam: false,
   },
   {
     id: 'marketVoucher',
-    text: "🎁 Congratulations! You've won a £500 Corner Market voucher. Enter your card details and PIN to claim.",
+    text: "Congratulations! You've won a £500 Corner Market voucher. Enter your card details and PIN to claim.",
     isScam: true,
   },
   {
     id: 'marketDelivery',
-    text: '🚚 Free delivery on orders over £30. Pay by card at our checkout. Look for the padlock in the address bar.',
+    text: 'Free delivery on orders over £30. Pay by card at our checkout. Look for the padlock in the address bar.',
     isScam: false,
   },
 ]

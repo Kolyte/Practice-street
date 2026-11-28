@@ -11,7 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*', 'audio/**/*.mp3'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,mp3}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,mp3,woff2}'],
+        navigateFallbackDenylist: [/^\/api\//],
       },
       manifest: {
         name: 'Practice Street',
@@ -28,4 +29,11 @@ export default defineConfig({
       },
     }),
   ],
+  // While developing, send /api requests to the tutor server (server/index.js)
+  server: {
+    proxy: { '/api': 'http://localhost:3001' },
+  },
+  preview: {
+    proxy: { '/api': 'http://localhost:3001' },
+  },
 })

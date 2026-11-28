@@ -1,13 +1,25 @@
 // The app's shared memory: which lessons are done, the learner's settings,
-// and the texts on the practice phone. Any screen can use it with useApp().
+// the texts on the practice phone, and the workshop they joined (if any).
+// Any screen can use it with useApp().
 //
 // Progress and settings are saved in localStorage, a small storage box inside
-// this phone's browser. Nothing leaves the phone.
+// this phone's browser. The only thing that ever leaves the phone is the list of
+// finished lessons, and only if the learner joins a tutor's workshop.
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { sendProgress } from './tutor/api.js'
 
 const AppContext = createContext(null)
 const SAVE_KEY = 'practice-street'
+
+export const DEFAULT_SETTINGS = {
+  textSize: 'm', // s | m | l | xl
+  theme: 'paper', // paper | dark | contrast
+  font: 'clear', // clear | classic | dyslexic
+  spacing: 'normal', // normal | roomy
+  autoRead: true,
+  calm: false, // fewer animations
+}
 
 function load() {
   try {
@@ -20,23 +32,38 @@ function load() {
 export function AppProvider({ children }) {
   const saved = load()
   const [done, setDone] = useState(saved.done ?? [])
-  const [settings, setSettings] = useState({ bigText: false, highContrast: false, autoRead: true, ...saved.settings })
+  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS, ...saved.settings })
+  const [workshop, setWorkshop] = useState(saved.workshop ?? null) // { code, learnerId }
   const [texts, setTexts] = useState([])
   const [phoneOpen, setPhoneOpen] = useState(false)
 
   useEffect(() => {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ done, settings }))
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ done, settings, workshop }))
     } catch {
       // Private browsing can block storage. The app still works, it just won't remember.
     }
-  }, [done, settings])
+  }, [done, settings, workshop])
 
-  // Apply text size and contrast to the whole page
+  // Apply the "Make it easier" choices to the whole page
   useEffect(() => {
-    document.documentElement.dataset.bigText = settings.bigText
-    document.documentElement.dataset.contrast = settings.highContrast ? 'high' : 'normal'
+    const root = document.documentElement.dataset
+    root.textSize = settings.textSize
+    root.theme = settings.theme
+    root.font = settings.font
+    root.spacing = settings.spacing
+    root.calm = settings.calm
   }, [settings])
+
+  // In a workshop: tell the tutor server which lessons are finished.
+  // Sends the whole list each time, so it's fine if a message gets lost.
+  useEffect(() => {
+    if (!workshop) return
+    const sync = () => sendProgress(workshop, done).catch(() => {})
+    sync()
+    window.addEventListener('online', sync) // try again when Wi-Fi comes back
+    return () => window.removeEventListener('online', sync)
+  }, [workshop, done])
 
   const markDone = useCallback((id) => {
     setDone((list) => (list.includes(id) ? list : [...list, id]))
@@ -44,7 +71,7 @@ export function AppProvider({ children }) {
 
   // Put a new message on the practice phone. kind: 'code' | 'scam' | 'real'
   const sendText = useCallback((text) => {
-    setTexts((list) => [{ ...text, id: Date.now() + Math.random(), time: new Date(), unread: true }, ...list])
+    setTexts((list) => [...list, { ...text, id: Date.now() + Math.random(), time: new Date(), unread: true }])
   }, [])
 
   const openPhone = useCallback((open = true) => {
@@ -52,7 +79,10 @@ export function AppProvider({ children }) {
     if (open) setTexts((list) => list.map((t) => ({ ...t, unread: false })))
   }, [])
 
-  const value = { done, setDone, markDone, settings, setSettings, texts, sendText, phoneOpen, openPhone }
+  const value = {
+    done, setDone, markDone, settings, setSettings, texts, sendText,
+    phoneOpen, openPhone, workshop, setWorkshop,
+  }
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
 

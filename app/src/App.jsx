@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PracticeBanner from './components/PracticeBanner.jsx'
 import PracticePhone from './components/PracticePhone.jsx'
 import Settings from './components/Settings.jsx'
 import Welcome from './components/Welcome.jsx'
 import Street from './components/Street.jsx'
+import Icon from './components/Icon.jsx'
 import PennyBank from './services/penny-bank/PennyBank.jsx'
 import CornerMarket from './services/corner-market/CornerMarket.jsx'
 import OakfieldSurgery from './services/oakfield-surgery/OakfieldSurgery.jsx'
 import ScamCall from './games/scam-call/ScamCall.jsx'
 import Progress from './progress/Progress.jsx'
+import TutorScreen from './tutor/TutorScreen.jsx'
 import { stopSpeaking } from './components/speak.js'
 import { useApp } from './AppState.jsx'
 
@@ -21,6 +23,7 @@ const PLACES = {
   market: CornerMarket,
   surgery: OakfieldSurgery,
   progress: Progress,
+  tutor: TutorScreen,
 }
 
 export default function App() {
@@ -28,6 +31,8 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false)
   const { openPhone } = useApp()
   const Place = PLACES[place]
+  // The scam call game shows its own phone, and tutors don't need one
+  const learnerPlace = !['tutor', 'call'].includes(place)
 
   const go = (next) => {
     stopSpeaking()
@@ -35,15 +40,27 @@ export default function App() {
     setPlace(next)
   }
 
+  // Close pop-ups with the Escape key
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setShowSettings(false)
+      openPhone(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openPhone])
+
   return (
-    <div className="app">
+    <div className={`app ${learnerPlace ? 'with-phone' : ''}`}>
       <PracticeBanner />
       <header className="top-bar no-print">
-        <button className="brand" onClick={() => go('street')} aria-label="Practice Street: go to the high street">
-          <span aria-hidden="true">🏘️</span> Practice Street
+        <button className="brand" onClick={() => go(place === 'tutor' ? 'welcome' : 'street')}>
+          <span className="brand-mark" aria-hidden="true">PS</span>
+          <span>Practice Street</span>
         </button>
         <button className="btn btn-small" onClick={() => setShowSettings(true)}>
-          <span aria-hidden="true">Aa</span> Easier
+          <Icon name="sliders" /> Make it easier
         </button>
       </header>
 
@@ -51,15 +68,15 @@ export default function App() {
         <Place key={place} go={go} />
       </main>
 
-      {place !== 'welcome' && place !== 'street' && (
+      {!['welcome', 'street', 'tutor'].includes(place) && (
         <nav className="bottom-nav no-print">
-          <button className="btn btn-secondary" onClick={() => go('street')}>
-            <span aria-hidden="true">⬅️</span> Back to the street
+          <button className="link-btn" onClick={() => go('street')}>
+            <Icon name="back" /> Back to the high street
           </button>
         </nav>
       )}
 
-      <div className="no-print"><PracticePhone /></div>
+      {learnerPlace && <div className="no-print"><PracticePhone /></div>}
       {showSettings && <Settings onClose={() => setShowSettings(false)} />}
     </div>
   )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from './Icon.jsx'
 
 const COMMON = ['password', '123456', '12345678', 'qwerty', 'letmein', 'welcome', 'iloveyou',
   'monkey', 'football', 'abc123', 'admin', 'penny', 'pennybank', 'sunshine', 'princess']
@@ -48,19 +49,19 @@ export default function PasswordCoach({ username, onStrong, mustDifferFrom, butt
       <ul className="checks">
         {checks.map((c) => (
           <li key={c.text} className={c.ok ? 'ok' : ''}>
-            <span aria-hidden="true">{c.ok ? '✅' : '⬜'}</span> {c.text}
+            <span className="tick" aria-hidden="true">{c.ok && <Icon name="check" size="0.9em" />}</span> {c.text}
             <span className="sr-only">{c.ok ? ' (done)' : ' (not yet)'}</span>
           </li>
         ))}
         {mustDifferFrom && (
           <li className={password && !same ? 'ok' : ''}>
-            <span aria-hidden="true">{password && !same ? '✅' : '⬜'}</span> Different from your old password
+            <span className="tick" aria-hidden="true">{password && !same && <Icon name="check" size="0.9em" />}</span> Different from your old password
           </li>
         )}
       </ul>
 
       <p className="tip">
-        <span aria-hidden="true">💡</span> Use a different password for every account. A password manager can remember them all for you.
+        <strong>Tip:</strong> Use a different password for every account. A password manager can remember them all for you.
       </p>
       <button className="btn btn-primary" disabled={!strong}>{buttonText}</button>
     </form>

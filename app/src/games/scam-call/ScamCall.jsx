@@ -6,11 +6,15 @@ import { makeSixDigits, spaced } from '../../components/CodeEntry.jsx'
 import { speak, stopSpeaking } from '../../components/speak.js'
 import { narration } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
+import PhoneFrame from '../../components/PhoneFrame.jsx'
+import Icon from '../../components/Icon.jsx'
 
 // "Spot the scam call": a pretend caller asks for your code. What do you do?
 // phases: intro -> ringing -> talking -> choose -> result
 export default function ScamCall({ go }) {
-  const { sendText, markDone } = useApp()
+  const { markDone } = useApp()
+  const [codeText, setCodeText] = useState(null) // the text that pops up during the call
+  const [declined, setDeclined] = useState(false)
   const [phase, setPhase] = useState('intro')
   const [line, setLine] = useState(0) // which caller line is showing
   const [result, setResult] = useState(null) // 'callHangUp' | 'callOfficial' | 'callShare'
@@ -29,12 +33,12 @@ export default function ScamCall({ go }) {
       setLine(2)
       if (!sent.current) {
         sent.current = true
-        sendText({ from: 'Penny Bank', kind: 'code', text: `Penny Bank PRACTICE: Your code is ${spaced(makeSixDigits())}. Never share this code with anyone, not even Penny Bank staff.` })
+        setCodeText(`Penny Bank PRACTICE: Your code is ${spaced(makeSixDigits())}. Never share this code with anyone, not even Penny Bank staff.`)
       }
       speak('callLine2', () => still() && setPhase('choose'))
     })
     return () => { run.current++; stopSpeaking() }
-  }, [phase, sendText])
+  }, [phase])
 
   const choose = (id) => {
     setResult(id)
@@ -46,6 +50,8 @@ export default function ScamCall({ go }) {
     sent.current = false
     setResult(null)
     setLine(0)
+    setCodeText(null)
+    setDeclined(false)
     setPhase('intro')
   }
 
@@ -63,12 +69,12 @@ export default function ScamCall({ go }) {
       <Step id={result} title={good ? 'You beat the scammer!' : 'Oops, the scammer won this time'} mood={good ? 'cheer' : 'thinking'}>
         {good && <Celebrate />}
         <p className="rule-card">
-          <span aria-hidden="true">🛡️</span> Your bank will <strong>never</strong> ask for your code.
+          Your bank will <strong>never</strong> ask for your code.
         </p>
         {good ? (
           <>
             <button className="btn btn-primary" onClick={() => go('market')}>
-              <span aria-hidden="true">🛒</span> Next: Corner Market
+              Next: Corner Market <Icon name="arrow" />
             </button>
             <button className="btn btn-secondary" onClick={() => go('progress')}>Get my progress code</button>
           </>
@@ -79,52 +85,76 @@ export default function ScamCall({ go }) {
     )
   }
 
-  // ringing, talking and choose all show the pretend call screen
+  // ringing, talking and choose all show the pretend call on a phone
+  const skip = () => {
+    run.current++
+    stopSpeaking()
+    setLine(2)
+    setCodeText((t) => t ?? `Penny Bank PRACTICE: Your code is ${spaced(makeSixDigits())}. Never share this code with anyone, not even Penny Bank staff.`)
+    setPhase('choose')
+  }
+
   return (
     <section className="step" aria-labelledby="call-h">
       <h2 id="call-h">{phase === 'ringing' ? 'Your practice phone is ringing' : 'On a call'}</h2>
-      <div className={`call-screen ${phase === 'ringing' ? 'ringing' : ''}`}>
-        <p className="call-label">PRACTICE CALL</p>
-        <div className="call-avatar" aria-hidden="true">📞</div>
-        <p className="call-name">"Penny Bank Security"</p>
-        <p className="call-number">Unknown number</p>
+      <div className="call-layout">
+        <PhoneFrame dark className={`call-phone ${phase === 'ringing' ? 'ringing' : ''}`}>
+          <div className={`call-app ${phase === 'ringing' ? '' : 'on-call'}`}>
+            {codeText && (
+              <div className="call-notification" role="status">
+                <span className="notif-app">MESSAGES · now</span>
+                <strong>Penny Bank</strong>
+                <span>{codeText}</span>
+              </div>
+            )}
+            <p className="call-label">{phase === 'ringing' ? 'Incoming call' : 'On call · 0:' + String(12 + line * 9).padStart(2, '0')}</p>
+            <p className="call-name">Penny Bank Security</p>
+            <p className="call-number">No caller ID · PRACTICE</p>
+            <div className="call-avatar" aria-hidden="true"><Icon name="users" size="2.2em" /></div>
 
-        {phase === 'ringing' && (
-          <button className="btn btn-answer" onClick={() => setPhase('talking')}>
-            <span aria-hidden="true">📲</span> Answer
-          </button>
-        )}
-
-        {phase !== 'ringing' && (
-          <div className="caller-lines" aria-live="polite">
-            {line >= 1 && <p className="caller-says">{narration.callLine1}</p>}
-            {line >= 2 && <p className="caller-says">{narration.callLine2}</p>}
+            {phase === 'ringing' ? (
+              <div className="call-actions">
+                <button className="round-btn decline" onClick={() => setDeclined(true)}>
+                  <span><Icon name="hangup" size="1.6em" /></span> Decline
+                </button>
+                <button className="round-btn answer" onClick={() => setPhase('talking')}>
+                  <span><Icon name="handset" size="1.5em" /></span> Answer
+                </button>
+              </div>
+            ) : (
+              <div className="caller-lines" aria-live="polite">
+                {line >= 1 && <p className="caller-says">{narration.callLine1}</p>}
+                {line >= 2 && <p className="caller-says">{narration.callLine2}</p>}
+              </div>
+            )}
           </div>
-        )}
+        </PhoneFrame>
 
-        {phase === 'talking' && (
-          <button className="link-btn on-dark" onClick={() => { run.current++; stopSpeaking(); setLine(2); setPhase('choose') }}>
-            Skip to the choice
-          </button>
-        )}
+        <div className="call-side">
+          {phase === 'ringing' && declined && (
+            <Coach mood="cheer"><p>Good instinct. It's fine to ignore calls you don't expect. Let's answer this one, just to practise.</p></Coach>
+          )}
+          {phase === 'talking' && (
+            <button className="btn btn-secondary" onClick={skip}>Skip to the choice</button>
+          )}
+          {phase === 'choose' && (
+            <>
+              <Coach mood="thinking"><p>Dave wants the code that just arrived. What will you do?</p></Coach>
+              <div className="choice-col">
+                <button className="btn btn-scam" onClick={() => choose('callHangUp')}>
+                  <Icon name="hangup" /> Hang up
+                </button>
+                <button className="btn btn-real" onClick={() => choose('callOfficial')}>
+                  <Icon name="card" /> Hang up, then call the number on my bank card
+                </button>
+                <button className="btn btn-secondary" onClick={() => choose('callShare')}>
+                  <Icon name="speech" /> Read the code out to Dave
+                </button>
+              </div>
+            </>
+          )}
+        </div>
       </div>
-
-      {phase === 'choose' && (
-        <>
-          <Coach mood="thinking"><p>What will you do?</p></Coach>
-          <div className="choice-col">
-            <button className="btn btn-scam" onClick={() => choose('callHangUp')}>
-              <span aria-hidden="true">📵</span> Hang up
-            </button>
-            <button className="btn btn-real" onClick={() => choose('callOfficial')}>
-              <span aria-hidden="true">💳</span> Hang up and call the number on my bank card
-            </button>
-            <button className="btn btn-secondary" onClick={() => choose('callShare')}>
-              <span aria-hidden="true">🗣️</span> Read the code out to Dave
-            </button>
-          </div>
-        </>
-      )}
     </section>
   )
 }

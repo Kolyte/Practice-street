@@ -1,20 +1,27 @@
 // Penny, the friendly coin who coaches learners along the street.
 // mood: 'happy' | 'thinking' | 'cheer'
-export function PennyFace({ mood = 'happy', size = 72 }) {
+export function PennyFace({ mood = 'happy', size = 56 }) {
   const mouth = {
-    happy: 'M22 42 Q32 50 42 42',
-    cheer: 'M20 40 Q32 56 44 40 Z',
-    thinking: 'M24 45 L40 43',
+    happy: 'M23 40 Q32 47 41 40',
+    cheer: 'M21 38 Q32 52 43 38 Z',
+    thinking: 'M25 43 Q32 40 39 43',
   }[mood]
   return (
     <svg className={`penny penny-${mood}`} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#f2b134" stroke="#c98a12" strokeWidth="3" />
-      <circle cx="32" cy="32" r="23" fill="none" stroke="#e6a21f" strokeWidth="2" strokeDasharray="3 4" />
-      <circle cx="23" cy="28" r="3.5" fill="#3b2a10" />
-      <circle cx="41" cy="28" r="3.5" fill="#3b2a10" />
-      <circle cx="17" cy="37" r="3" fill="#ef8a6b" opacity=".7" />
-      <circle cx="47" cy="37" r="3" fill="#ef8a6b" opacity=".7" />
-      <path d={mouth} stroke="#3b2a10" strokeWidth="3" fill={mood === 'cheer' ? '#3b2a10' : 'none'} strokeLinecap="round" />
+      <circle cx="32" cy="33" r="28" fill="var(--ink)" />
+      <circle cx="32" cy="31" r="28" fill="#e7b53f" stroke="var(--ink)" strokeWidth="2.5" />
+      <circle cx="32" cy="31" r="21" fill="none" stroke="#b98415" strokeWidth="1.5" />
+      {mood === 'thinking' ? (
+        <>
+          <path d="M20 27h7M37 27h7" stroke="#2a1d06" strokeWidth="3" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <circle cx="24" cy="27" r="3" fill="#2a1d06" />
+          <circle cx="40" cy="27" r="3" fill="#2a1d06" />
+        </>
+      )}
+      <path d={mouth} stroke="#2a1d06" strokeWidth="2.5" fill={mood === 'cheer' ? '#2a1d06' : 'none'} strokeLinecap="round" />
     </svg>
   )
 }

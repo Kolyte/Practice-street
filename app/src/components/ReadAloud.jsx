@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { speak, stopSpeaking } from './speak.js'
 import { useApp } from '../AppState.jsx'
+import Icon from './Icon.jsx'
 
 // "Read to me" button. If auto-read is on, it also reads when the step appears.
 export default function ReadAloud({ id, auto = true }) {
@@ -24,7 +25,7 @@ export default function ReadAloud({ id, auto = true }) {
       className="btn btn-read"
       onClick={() => (playing ? (stopSpeaking(), setPlaying(false)) : play())}
     >
-      <span aria-hidden="true">{playing ? '⏹️' : '🔊'}</span> {playing ? 'Stop' : 'Read to me'}
+      <Icon name={playing ? 'stop' : 'speaker'} /> {playing ? 'Stop reading' : 'Read to me'}
     </button>
   )
 }

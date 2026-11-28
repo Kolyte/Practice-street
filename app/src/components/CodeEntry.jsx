@@ -3,6 +3,7 @@ import { Coach } from './Penny.jsx'
 import { narration } from '../content/narration.js'
 import { speak } from './speak.js'
 import { useApp } from '../AppState.jsx'
+import Icon from './Icon.jsx'
 
 // A box for typing the code from the practice phone. Wrong codes get a kind nudge.
 export default function CodeEntry({ expected, onRight }) {
@@ -23,7 +24,7 @@ export default function CodeEntry({ expected, onRight }) {
   return (
     <form onSubmit={check} className="form">
       <button type="button" className="btn btn-secondary" onClick={() => openPhone(true)}>
-        <span aria-hidden="true">📱</span> Open the practice phone
+        <Icon name="phone" /> Look at the practice phone
       </button>
       <label htmlFor="code">Code from the practice phone</label>
       <input

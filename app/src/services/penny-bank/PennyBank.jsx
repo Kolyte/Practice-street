@@ -7,6 +7,7 @@ import Celebrate from '../../components/Celebrate.jsx'
 import { Coach } from '../../components/Penny.jsx'
 import { narration, texts } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
+import Icon from '../../components/Icon.jsx'
 
 // Penny Bank: Margaret's journey, one small step per screen.
 // sign up -> password -> code -> scam texts -> forgot password -> new password
@@ -16,7 +17,7 @@ function BankCard({ children }) {
   return (
     <div className="bank-card">
       <div className="bank-brand">
-        <span aria-hidden="true">🪙</span> Penny Bank <span className="practice-chip">PRACTICE</span>
+        <span className="bank-logo" aria-hidden="true">P</span> Penny Bank <span className="practice-chip">PRACTICE</span>
       </div>
       {children}
     </div>
@@ -56,7 +57,7 @@ export default function PennyBank({ go }) {
       return (
         <Step id="bankIntro" title="Welcome to Penny Bank" progress={progress}>
           <BankCard>
-            <p>Saving pennies since never. A pretend bank for practising.</p>
+            <p className="bank-tagline">Looking after your pretend pennies since today.</p>
           </BankCard>
           <button className="btn btn-primary" onClick={next}>Make a practice account</button>
         </Step>
@@ -70,7 +71,7 @@ export default function PennyBank({ go }) {
             <input id="user" className="input" autoComplete="off" value={username}
               onChange={(e) => setUsername(e.target.value)} placeholder="e.g. Sunny Gardener" />
             <button type="button" className="btn btn-secondary" onClick={() => setUsername(pickName())}>
-              <span aria-hidden="true">🎲</span> Make one up for me
+              <Icon name="dice" /> Make one up for me
             </button>
             <button className="btn btn-primary" disabled={!username.trim()}>Next</button>
           </form>
@@ -100,7 +101,7 @@ export default function PennyBank({ go }) {
             <p>Practice balance: <strong>£1,000.00</strong></p>
           </BankCard>
           <div className="tip-card">
-            <h3><span aria-hidden="true">💡</span> Handy tip: passkeys</h3>
+            <h3>Handy tip: passkeys</h3>
             <p>{narration.bankTipPasskey}</p>
           </div>
           <button className="btn btn-primary" onClick={next}>Next</button>
@@ -139,7 +140,7 @@ export default function PennyBank({ go }) {
             <Coach mood="thinking"><p>{narration.recoverHint}</p></Coach>
           ) : (
             <button type="button" className="btn btn-secondary" onClick={() => setHint(true)}>
-              <span aria-hidden="true">🙋</span> I need a hint
+              <Icon name="help" /> I need a hint
             </button>
           )}
         </Step>
@@ -164,9 +165,9 @@ export default function PennyBank({ go }) {
       return (
         <Step id="recoverDone" title="Back in safely" mood="cheer">
           <Celebrate />
-          <p className="big center">You've finished Penny Bank. <span aria-hidden="true">🎉</span></p>
+          <p className="big center">You've finished Penny Bank.</p>
           <button className="btn btn-primary" onClick={() => go('call')}>
-            <span aria-hidden="true">📞</span> Play: spot the scam call
+            Play: spot the scam call <Icon name="arrow" />
           </button>
           <button className="btn btn-secondary" onClick={() => go('street')}>Back to the street</button>
         </Step>

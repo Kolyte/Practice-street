@@ -3,6 +3,7 @@ import Step from '../components/Step.jsx'
 import { LESSONS } from './lessons.js'
 import { makeCode } from './wordCode.js'
 import { useApp } from '../AppState.jsx'
+import Icon from '../components/Icon.jsx'
 
 // Shows stars earned, the progress word code, and a printable certificate.
 export default function Progress({ go }) {
@@ -25,7 +26,7 @@ export default function Progress({ go }) {
           <ul className="star-list">
             {LESSONS.map((l) => (
               <li key={l.id} className={done.includes(l.id) ? 'got' : ''}>
-                <span aria-hidden="true">{done.includes(l.id) ? l.star : '○'}</span> {l.title}
+                <span className="star-mark" aria-hidden="true">{done.includes(l.id) ? <Icon name={l.icon} /> : null}</span> {l.title}
                 <span className="sr-only">{done.includes(l.id) ? ' (done)' : ' (not yet)'}</span>
               </li>
             ))}
@@ -36,7 +37,7 @@ export default function Progress({ go }) {
             <input id="cert-name" className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
             <p className="small">This is only printed. We don't save it anywhere.</p>
             <button className="btn btn-primary" onClick={() => window.print()}>
-              <span aria-hidden="true">🖨️</span> Print my certificate
+              <Icon name="print" /> Print my certificate
             </button>
             <button className="btn btn-secondary" onClick={() => go('street')}>Back to the street</button>
           </div>
@@ -50,7 +51,7 @@ export default function Progress({ go }) {
         <p className="cert-name">{name || 'a Practice Street learner'}</p>
         <p>practised staying safe online and can now:</p>
         <ul>
-          {finished.length ? finished.map((l) => <li key={l.id}>{l.star} {l.title}</li>) : <li>Take the first step</li>}
+          {finished.length ? finished.map((l) => <li key={l.id}>{l.title}</li>) : <li>Take the first step</li>}
         </ul>
         <p className="cert-code">Progress code: <strong>{code}</strong></p>
         <p className="cert-date">{today}</p>

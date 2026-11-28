@@ -15,7 +15,9 @@ a hackathon.
 | **PWA (vite-plugin-pwa)** | "Progressive Web App": a website the phone can save to the home screen, with a *service worker* that keeps a copy of the files on the phone. | This is what makes it work offline, for example in a library with poor Wi-Fi. No app store needed. |
 | **localStorage + word code** | localStorage is a small storage box inside the browser on that phone. | Progress is saved on the learner's own phone. To move to another phone, or to keep a record on paper, progress is turned into a word code like `blue-otter-42`. Typing the code back in restores progress. No name, email or account, ever. |
 | **Pre-generated ElevenLabs audio** | A script in `scripts/` sends our *lesson text* (never learner data) to ElevenLabs once and saves MP3 files into `app/public/audio/`. | The app just plays normal MP3 files, so it works offline, costs nothing per learner, and the ElevenLabs key never ships in the app. |
-| **Tiny Node + Express server** (`server/`) | A small program that runs on a computer on the internet. | Only needed for tutor mode. A tutor makes a room code, learners join it, and the server keeps anonymous counts like "3 of 8 finished sign-in" in memory. No names, nothing written to disk, and rooms disappear when the workshop ends. Everything else in the app works without it. |
+| **Node + Express server** (`server/`) | A small program that answers requests from the app. | Only needed for tutor mode. A tutor makes a room code, learners join it, and the server keeps anonymous counts like "3 of 8 finished sign-in". Everything else in the app works without it. |
+| **PostgreSQL** (optional) | A database: a program that stores tables of data safely on disk. | Keeps tutor rooms even if the server restarts. Three tables: `rooms`, `learners` (just a random ID) and `completions` (which lessons). No names, ever. If there's no database, the server keeps rooms in memory instead. |
+| **Self-hosted fonts** (`@fontsource`) | Font files bundled into the app. | Atkinson Hyperlegible (made for low-vision readers), Fraunces for headings, and OpenDyslexic as an option. Bundled so they work offline. |
 
 ## How the parts talk to each other
 
@@ -31,7 +33,8 @@ Learner's phone                                   Team laptop (once)
                │ only in tutor mode: "room ABC123, step sign-in done"
                ▼
 ┌──────────────────────────────┐
-│ server/ (Express, in memory) │──▶ tutor screen: "3 of 8 finished sign-in"
+│ server/ (Express)            │──▶ tutor screen: "3 of 8 finished sign-in"
+│   └─ PostgreSQL or memory    │
 └──────────────────────────────┘
 ```
 
@@ -44,7 +47,7 @@ then re-running the audio script. This also makes extra languages easier later
 
 ## What we are deliberately not using
 
-- **No database and no login system.** The brief says no accounts and no personal data, so there is nothing to store.
+- **No login system and no learner database.** The brief says no accounts and no personal data. The only database is for tutor rooms, and it holds anonymous counts.
 - **No live ElevenLabs calls from the app.** That would need internet, cost money per learner, and risk sending learner speech. ("Ask Penny" is a future feature.)
 - **No real SMS or email.** Codes and scam texts appear on the on-screen practice phone.
 

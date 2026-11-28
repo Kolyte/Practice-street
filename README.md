@@ -21,9 +21,42 @@ npm run dev      # starts the site, then open the link it prints
 To try it on your phone, run `npm run dev -- --host` and open the "Network" link
 on a phone on the same Wi-Fi.
 
+## Tutor mode (needs the small server)
+
+Learners can practise without it. Tutor mode needs the server in `server/`, running
+in a second terminal:
+
+```bash
+cd server
+npm install      # first time only
+npm start        # runs on http://localhost:3001
+```
+
+The app (`npm run dev`) passes anything starting with `/api` to this server.
+
+**Where rooms are stored:**
+
+- **No setup:** with no `DATABASE_URL` in `.env`, rooms live in the server's memory and
+  vanish when it stops. Fine for a demo.
+- **PostgreSQL:** start a local database with Docker, then add the `DATABASE_URL` line
+  from `.env.example` to your `.env`:
+
+  ```bash
+  docker compose up -d     # from the main Practice-street folder
+  ```
+
+  No Docker? Install PostgreSQL ([postgresql.org/download](https://www.postgresql.org/download/)),
+  make a user and database called `practice` / `practice_street`, and use the same URL.
+  The server creates its tables itself (see `server/schema.sql`) and prints which
+  storage it is using when it starts.
+
+Only anonymous data is stored: a random ID per learner's phone and which lessons
+they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
+
 ## What works so far (Margaret's demo journey)
 
-1. Welcome from Penny, the friendly coin, with read-aloud
+1. Welcome from Penny, the friendly coin, with read-aloud and "Make it easier" settings
+   (text size, colours, dyslexia-friendly lettering, line spacing, fewer animations)
 2. The high street: Penny Bank, the Phone Box game, Corner Market (Oakfield Surgery is "opening soon")
 3. Penny Bank: pick a username, make a strong password with live coaching
 4. A code arrives on the on-screen practice phone, and you type it in
@@ -31,7 +64,8 @@ on a phone on the same Wi-Fi.
 6. Forgotten password: find the link, get a reset code, choose a new password
 7. Spot the scam call: "Dave" asks for your code. Hang up, call the real number, or share it
 8. Corner Market: real deal or fake offer?
-9. Progress word code (like `blue-otter-42`) and a printable certificate
+9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
+10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
 
 Read-aloud uses the ElevenLabs MP3s in `app/public/audio/en/` when they exist,
 and the phone's built-in voice until then. Make the MP3s with:
@@ -56,7 +90,8 @@ app/                      The website learners use (React + Vite)
   src/progress/           Turns progress into a word code like blue-otter-42, and back
   src/tutor/              Tutor screen: room code, anonymous class progress
   src/styles/             Large text, high contrast, big buttons
-server/                   Tiny server for tutor room codes (anonymous counts only)
+server/                   Tutor server: Express + PostgreSQL (or memory), anonymous counts only
+docker-compose.yml        A local PostgreSQL database for the tutor server
 scripts/                  One-off team tools, e.g. generating audio with ElevenLabs
 docs/                     Notes like this one
 ```

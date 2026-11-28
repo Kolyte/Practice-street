@@ -34,6 +34,10 @@ export default function Welcome({ go }) {
           <button className="btn btn-primary" disabled={!code.trim()}>Carry on</button>
         </form>
       )}
+
+      <p className="tutor-link">
+        <button className="link-btn" onClick={() => go('tutor')}>I'm a tutor or volunteer</button>
+      </p>
     </Step>
   )
 }

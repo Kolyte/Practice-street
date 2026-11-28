@@ -1,0 +1,14 @@
+{
+  "name": "practice-street-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env index.js",
+    "dev": "node --watch --env-file-if-exists=../.env index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  }
+}
