@@ -46,19 +46,15 @@ if (only) {
 await mkdir(outDir, { recursive: true })
 const notes = await readFile(notesFile, 'utf8').then(JSON.parse, () => ({}))
 const exists = (file) => access(file).then(() => true, () => false)
-// A short pause after every comma and a slightly longer one after every full
-// stop, question mark or exclamation mark, so the voice never rushes words
-// together. (These <break> tags are read by ElevenLabs, not spoken.)
-const withPauses = (text) =>
-  text
-    .replace(/([.!?])\s+(?=\S)/g, '$1 <break time="0.45s" /> ')
-    .replace(/,\s+/g, ', <break time="0.2s" /> ')
+// No extra pause tags: lots of <break> tags make the voice add "aah" sounds and
+// odd stops. A slightly slower speed gives learners time without breaking it up.
+const spokenText = (text) => text
 
 // "Well done" lines (a right answer) sound brighter and more excited
 const isWellDone = (id) => /Right$/.test(id) || id === 'callHangUp' || id === 'callOfficial'
 const settingsFor = (id) => isWellDone(id)
-  ? { stability: 0.3, similarity_boost: 0.75, style: 0.5, use_speaker_boost: true }
-  : { stability: 0.55, similarity_boost: 0.75, style: 0.1, use_speaker_boost: true }
+  ? { stability: 0.5, similarity_boost: 0.75, style: 0.2, use_speaker_boost: true, speed: 0.92 }
+  : { stability: 0.6, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.92 }
 
 const fingerprint = (text, voiceId) => createHash('sha1').update(`${voiceId}\n${text}`).digest('hex').slice(0, 12)
 
@@ -67,7 +63,7 @@ for (const [id, text] of Object.entries(narration)) {
   if (only && !only.has(id)) continue
   const file = new URL(`${id}.mp3`, outDir)
   const voiceId = id.startsWith('callLine') ? callerVoice : voice
-  const spoken = withPauses(text)
+  const spoken = spokenText(text)
   const settings = settingsFor(id)
   const print = fingerprint(`${spoken}\n${JSON.stringify(settings)}`, voiceId)
 
