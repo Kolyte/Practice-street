@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Secrets: never commit these (ElevenLabs key lives here)
+.env
+.env.*
+!.env.example
+
+# Editor and OS clutter
+.DS_Store
+.vscode/
+.idea/
+*.log

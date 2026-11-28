@@ -1,0 +1,54 @@
+# The Practice Street stack, in plain English
+
+The goal: one simple website that works well on an older phone, can work with no
+internet once loaded, stores nothing personal, and can be built by a small team in
+a hackathon.
+
+## The pieces
+
+| Piece | What it is | Why we use it |
+| --- | --- | --- |
+| **React** | A JavaScript library for building screens out of reusable pieces called components. | Each step of a lesson is one screen. We write a `StepScreen` once and reuse it everywhere. The PRACTICE banner is one component placed on every page, so it can never be forgotten. |
+| **Vite** | The tool that runs the site on your laptop while you code (`npm run dev`) and bundles it for the web (`npm run build`). | Fast, almost no setup, and it is the standard way to start a React project today. |
+| **JavaScript** (not TypeScript) | The language. | One less thing to learn during a hackathon. We can add TypeScript later. |
+| **Plain CSS** | Styling. | We need big text, strong contrast and big tap targets. A few CSS variables (`--text-size`, `--tap-size`) do that, and a "larger text" switch just changes them. |
+| **PWA (vite-plugin-pwa)** | "Progressive Web App": a website the phone can save to the home screen, with a *service worker* that keeps a copy of the files on the phone. | This is what makes it work offline, for example in a library with poor Wi-Fi. No app store needed. |
+| **localStorage + word code** | localStorage is a small storage box inside the browser on that phone. | Progress is saved on the learner's own phone. To move to another phone, or to keep a record on paper, progress is turned into a word code like `blue-otter-42`. Typing the code back in restores progress. No name, email or account, ever. |
+| **Pre-generated ElevenLabs audio** | A script in `scripts/` sends our *lesson text* (never learner data) to ElevenLabs once and saves MP3 files into `app/public/audio/`. | The app just plays normal MP3 files, so it works offline, costs nothing per learner, and the ElevenLabs key never ships in the app. |
+| **Tiny Node + Express server** (`server/`) | A small program that runs on a computer on the internet. | Only needed for tutor mode. A tutor makes a room code, learners join it, and the server keeps anonymous counts like "3 of 8 finished sign-in" in memory. No names, nothing written to disk, and rooms disappear when the workshop ends. Everything else in the app works without it. |
+
+## How the parts talk to each other
+
+```
+Learner's phone                                   Team laptop (once)
+┌──────────────────────────────┐                  ┌───────────────────────────┐
+│ React app (cached offline)   │                  │ scripts/generate-audio    │
+│  - lessons, practice phone   │                  │  reads src/content text   │
+│  - plays MP3s from /audio    │◀── MP3 files ────│  calls ElevenLabs with    │
+│  - progress in localStorage  │                  │  the key from .env        │
+│  - word code blue-otter-42   │                  └───────────────────────────┘
+└──────────────┬───────────────┘
+               │ only in tutor mode: "room ABC123, step sign-in done"
+               ▼
+┌──────────────────────────────┐
+│ server/ (Express, in memory) │──▶ tutor screen: "3 of 8 finished sign-in"
+└──────────────────────────────┘
+```
+
+## Words in one place
+
+All lesson text lives in `app/src/content/`. The screens read it, and the audio
+script reads the same text to make MP3s. Changing a sentence means changing it once,
+then re-running the audio script. This also makes extra languages easier later
+(`audio/cy/`, `audio/pl/`, and so on).
+
+## What we are deliberately not using
+
+- **No database and no login system.** The brief says no accounts and no personal data, so there is nothing to store.
+- **No live ElevenLabs calls from the app.** That would need internet, cost money per learner, and risk sending learner speech. ("Ask Penny" is a future feature.)
+- **No real SMS or email.** Codes and scam texts appear on the on-screen practice phone.
+
+## Hosting (for the demo)
+
+- The app is just static files after `npm run build`, so any free static host works (Netlify, Vercel, GitHub Pages).
+- The tutor server needs a small free Node host (for example Render or Railway). For the demo it can also just run on a laptop.
