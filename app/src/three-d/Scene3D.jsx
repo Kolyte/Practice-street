@@ -55,7 +55,7 @@ export default function Scene3D({ scene, options, className = '', fallback = nul
       pointer.x += (target.x - pointer.x) * 0.06
       pointer.y += (target.y - pointer.y) * 0.06
       const keepGoing = world.update(t, pointer, el.width / Math.max(el.height, 1))
-      renderer.render(world.meshes, world.camera, world.light)
+      renderer.render(world.meshes, world.camera, world.light, world.studio)
       return keepGoing
     }
 

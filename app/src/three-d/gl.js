@@ -175,6 +175,121 @@ export function disc(r = 1, segments = 32) {
   return g.done()
 }
 
+// A flat outline (list of [x, y] points going anticlockwise) pushed out into a
+// slab, front face towards +z. Sides get smooth normals, so rounded corners look round.
+export function extrude(points, depth = 0.1) {
+  const g = builder()
+  const z = depth / 2
+  const n = points.length
+  const [cx, cy] = points.reduce(([a, b], [x, y]) => [a + x / n, b + y / n], [0, 0])
+  for (let i = 0; i < n; i++) {
+    const [x0, y0] = points[i]
+    const [x1, y1] = points[(i + 1) % n]
+    g.tri([cx, cy, z], [x0, y0, z], [x1, y1, z], [0, 0, 1])
+    g.tri([cx, cy, -z], [x1, y1, -z], [x0, y0, -z], [0, 0, -1])
+  }
+  // side normals: average of the two edges meeting at each point
+  const edgeNormal = (i) => {
+    const [x0, y0] = points[i]
+    const [x1, y1] = points[(i + 1) % n]
+    const l = Math.hypot(y1 - y0, x0 - x1) || 1
+    return [(y1 - y0) / l, (x0 - x1) / l]
+  }
+  const pointNormal = (i) => {
+    const a = edgeNormal((i - 1 + n) % n), b = edgeNormal(i)
+    // keep sharp corners sharp, smooth gentle ones
+    if (a[0] * b[0] + a[1] * b[1] < 0.7) return null
+    const l = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1
+    return [(a[0] + b[0]) / l, (a[1] + b[1]) / l, 0]
+  }
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n
+    const [x0, y0] = points[i]
+    const [x1, y1] = points[j]
+    const e = edgeNormal(i)
+    const n0 = pointNormal(i) ?? [e[0], e[1], 0]
+    const n1 = pointNormal(j) ?? [e[0], e[1], 0]
+    g.smoothTri([x0, y0, -z], [x1, y1, -z], [x1, y1, z], n0, n1, n1)
+    g.smoothTri([x0, y0, -z], [x1, y1, z], [x0, y0, z], n0, n1, n0)
+  }
+  return g.done()
+}
+
+// The outline of a rectangle with rounded corners, centred on 0
+export function roundRect(w, h, r, seg = 8) {
+  const pts = []
+  const rr = Math.min(r, w / 2, h / 2)
+  const corners = [[w / 2 - rr, -h / 2 + rr, -Math.PI / 2], [w / 2 - rr, h / 2 - rr, 0], [-w / 2 + rr, h / 2 - rr, Math.PI / 2], [-w / 2 + rr, -h / 2 + rr, Math.PI]]
+  for (const [cx, cy, a0] of corners) {
+    for (let i = 0; i <= seg; i++) {
+      const a = a0 + (i / seg) * (Math.PI / 2)
+      pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)])
+    }
+  }
+  return pts
+}
+
+// A rounded slab: extrude a rounded rectangle, with a soft bevel on the front and back edges
+export function slab(w, h, depth, r = 0.1, bevel = 0) {
+  if (!bevel) return extrude(roundRect(w, h, r), depth)
+  return merge([
+    extrude(roundRect(w, h, r), depth - bevel * 2),
+    shift(extrude(roundRect(w - bevel * 2, h - bevel * 2, Math.max(r - bevel, 0.001)), bevel * 2), [0, 0, depth / 2 - bevel]),
+    shift(extrude(roundRect(w - bevel * 2, h - bevel * 2, Math.max(r - bevel, 0.001)), bevel * 2), [0, 0, -(depth / 2 - bevel)]),
+  ])
+}
+
+// A coin's milled edge: lots of tiny ridges, made by tilting the normals
+export function reededCylinder(r = 0.5, h = 0.1, ridges = 90) {
+  const g = builder()
+  const y = h / 2
+  const segs = ridges * 2
+  for (let i = 0; i < segs; i++) {
+    const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2
+    const tilt = (a) => {
+      const k = Math.sin(a * ridges) * 0.45
+      const c = Math.cos(a + k * 0.2), s = Math.sin(a + k * 0.2)
+      return [c, 0, s]
+    }
+    const p0 = [r * Math.cos(a0), -y, r * Math.sin(a0)], p1 = [r * Math.cos(a1), -y, r * Math.sin(a1)]
+    const p2 = [r * Math.cos(a1), y, r * Math.sin(a1)], p3 = [r * Math.cos(a0), y, r * Math.sin(a0)]
+    const n0 = tilt(a0), n1 = tilt(a1)
+    g.smoothTri(p0, p2, p1, n0, n1, n1)
+    g.smoothTri(p0, p3, p2, n0, n0, n1)
+  }
+  return g.done()
+}
+
+// Turn a shape around y
+export function turnY(shape, angle) {
+  const c = Math.cos(angle), s = Math.sin(angle)
+  const rot = (arr) => {
+    const o = arr.slice()
+    for (let i = 0; i < o.length; i += 3) {
+      const x = arr[i], z = arr[i + 2]
+      o[i] = x * c + z * s
+      o[i + 2] = -x * s + z * c
+    }
+    return o
+  }
+  return { positions: rot(shape.positions), normals: rot(shape.normals) }
+}
+
+// Turn a shape around z
+export function turnZ(shape, angle) {
+  const c = Math.cos(angle), s = Math.sin(angle)
+  const rot = (arr) => {
+    const o = arr.slice()
+    for (let i = 0; i < o.length; i += 3) {
+      const x = arr[i], y = arr[i + 1]
+      o[i] = x * c - y * s
+      o[i + 1] = x * s + y * c
+    }
+    return o
+  }
+  return { positions: rot(shape.positions), normals: rot(shape.normals) }
+}
+
 // Move a shape before merging it with others
 export function shift(shape, [dx, dy, dz]) {
   const positions = shape.positions.slice()
@@ -234,34 +349,78 @@ void main() {
   gl_Position = uViewProj * world;
 }`
 
+// Lighting like a product photo: a soft studio "environment" that shiny things
+// reflect, a warm key light, metal and roughness, and camera-like tone mapping.
 const FRAGMENT = `
 precision mediump float;
 uniform vec3 uColor;
 uniform vec3 uLight;
 uniform vec3 uEye;
+uniform vec3 uSkyTop;
+uniform vec3 uSkyHorizon;
+uniform vec3 uGround;
 uniform float uOpacity;
 uniform float uShadow;
-uniform float uShine;
+uniform float uMetal;
+uniform float uRough;
+uniform float uExposure;
 varying vec3 vNormal;
 varying vec3 vWorld;
 varying vec3 vLocal;
+
+vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
+
+// The studio around the objects: a sky gradient, a floor, and two soft lights
+vec3 studio(vec3 d) {
+  vec3 top = lin(uSkyTop), hor = lin(uSkyHorizon), gnd = lin(uGround);
+  vec3 c = d.y > 0.0 ? mix(hor, top, pow(d.y, 0.6)) : mix(hor, gnd, pow(-d.y, 0.45));
+  c += pow(max(dot(d, normalize(uLight)), 0.0), 16.0) * vec3(4.2, 3.9, 3.4);
+  c += pow(max(dot(d, normalize(vec3(0.2, -0.3, 1.0))), 0.0), 6.0) * vec3(0.5, 0.42, 0.3);
+  c += pow(max(dot(d, normalize(vec3(-0.9, 0.35, -0.4))), 0.0), 10.0) * 0.9;
+  return c;
+}
+
 void main() {
   if (uShadow > 0.5) {
-    // soft round shadow: darkest in the middle, fading to nothing at the edge
     float d = length(vLocal.xz);
-    gl_FragColor = vec4(0.0, 0.0, 0.0, uOpacity * smoothstep(1.0, 0.0, d));
+    gl_FragColor = vec4(0.0, 0.0, 0.0, uOpacity * smoothstep(1.0, 0.0, d) * smoothstep(1.0, 0.2, d));
     return;
   }
   vec3 n = normalize(vNormal);
-  vec3 l = normalize(uLight);
   vec3 v = normalize(uEye - vWorld);
-  float wrap = dot(n, l) * 0.5 + 0.5;          // soft, wrap-around light
-  float sky = n.y * 0.5 + 0.5;                  // a little light from above
+  if (dot(n, v) < 0.0) n = -n;
+  vec3 l = normalize(uLight);
   vec3 h = normalize(l + v);
-  float spec = pow(max(dot(n, h), 0.0), 40.0) * uShine;
-  float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.18;
-  vec3 col = uColor * (0.42 + 0.5 * wrap * wrap + 0.12 * sky) + spec + rim;
-  gl_FragColor = vec4(col, uOpacity);
+  vec3 base = lin(uColor);
+  float rough = clamp(uRough, 0.04, 1.0);
+  float NdotL = max(dot(n, l), 0.0);
+  float NdotV = max(dot(n, v), 0.001);
+  float NdotH = max(dot(n, h), 0.0);
+  vec3 F0 = mix(vec3(0.04), base, uMetal);
+
+  // GGX specular highlight
+  float a = rough * rough;
+  float a2 = a * a;
+  float dd = NdotH * NdotH * (a2 - 1.0) + 1.0;
+  float D = a2 / (3.14159 * dd * dd);
+  float k = (rough + 1.0) * (rough + 1.0) / 8.0;
+  float G = (NdotL / (NdotL * (1.0 - k) + k)) * (NdotV / (NdotV * (1.0 - k) + k));
+  vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(h, v), 0.0), 5.0);
+  vec3 spec = D * G * F / (4.0 * NdotL * NdotV + 0.001);
+  vec3 kd = (1.0 - F) * (1.0 - uMetal);
+  vec3 direct = (kd * base + spec) * NdotL * vec3(2.3, 2.2, 2.05);
+
+  // Light from the studio all around
+  vec3 irradiance = mix(lin(uGround), lin(uSkyTop), n.y * 0.5 + 0.5) * 0.9 + 0.18;
+  vec3 r = reflect(-v, n);
+  vec3 Fr = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
+  vec3 reflection = mix(studio(r), irradiance, rough * rough) * Fr;
+  vec3 col = direct + kd * base * irradiance + reflection;
+
+  // Tone mapping (ACES), like a camera, then back to screen colours
+  col *= uExposure;
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), uOpacity);
 }`
 
 function compile(gl, type, src) {
@@ -292,7 +451,12 @@ export function createRenderer(canvas) {
     eye: gl.getUniformLocation(prog, 'uEye'),
     opacity: gl.getUniformLocation(prog, 'uOpacity'),
     shadow: gl.getUniformLocation(prog, 'uShadow'),
-    shine: gl.getUniformLocation(prog, 'uShine'),
+    metal: gl.getUniformLocation(prog, 'uMetal'),
+    rough: gl.getUniformLocation(prog, 'uRough'),
+    exposure: gl.getUniformLocation(prog, 'uExposure'),
+    skyTop: gl.getUniformLocation(prog, 'uSkyTop'),
+    skyHorizon: gl.getUniformLocation(prog, 'uSkyHorizon'),
+    ground: gl.getUniformLocation(prog, 'uGround'),
   }
   gl.enable(gl.DEPTH_TEST)
   gl.enable(gl.CULL_FACE)
@@ -323,12 +487,13 @@ export function createRenderer(canvas) {
     gl.uniform3fv(loc.color, mesh.color ?? [1, 1, 1])
     gl.uniform1f(loc.opacity, mesh.opacity ?? 1)
     gl.uniform1f(loc.shadow, mesh.shadow ? 1 : 0)
-    gl.uniform1f(loc.shine, mesh.shine ?? 0.25)
+    gl.uniform1f(loc.metal, mesh.metal ?? 0)
+    gl.uniform1f(loc.rough, mesh.rough ?? 0.6)
     gl.drawArrays(gl.TRIANGLES, 0, g.count)
   }
 
-  // camera: { eye, target, fov }
-  const render = (meshes, camera, light = [0.6, 1, 0.8]) => {
+  // camera: { eye, target, fov }; studio: { top, horizon, ground } colours and exposure
+  const render = (meshes, camera, light = [0.6, 1, 0.8], studio = {}) => {
     const w = canvas.width, h = canvas.height
     gl.viewport(0, 0, w, h)
     gl.clearColor(0, 0, 0, 0)
@@ -338,6 +503,10 @@ export function createRenderer(canvas) {
     gl.uniformMatrix4fv(loc.viewProj, false, mat4.multiply(proj, view))
     gl.uniform3fv(loc.light, light)
     gl.uniform3fv(loc.eye, camera.eye)
+    gl.uniform3fv(loc.skyTop, studio.top ?? [0.95, 0.96, 1])
+    gl.uniform3fv(loc.skyHorizon, studio.horizon ?? [0.8, 0.82, 0.88])
+    gl.uniform3fv(loc.ground, studio.ground ?? [0.42, 0.44, 0.5])
+    gl.uniform1f(loc.exposure, studio.exposure ?? 1)
     // solid things first, then see-through shadows on top without writing depth
     gl.disable(gl.BLEND)
     gl.depthMask(true)

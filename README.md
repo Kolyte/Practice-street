@@ -58,7 +58,10 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 1. Welcome from Penny, the friendly coin, with read-aloud and "Make it easier" settings
    (text size, colours, dyslexia-friendly lettering, line spacing, fewer animations)
 2. The high street: Penny Bank, the Phone Box game, Corner Market (Oakfield Surgery is "opening soon")
-3. Penny Bank: pick a username, make a strong password with live coaching
+3. Penny Bank: pick a username, make a strong password with live coaching. The checker
+   (`src/components/passwordCheck.js`) works like real ones: it spots names (yours or anyone's),
+   everyday words, well-known passwords (even as "P@ssw0rd"), keyboard patterns, repeats, years
+   and dates, and says how long a computer would take to guess it
 4. A code arrives on the on-screen practice phone, and you type it in
 5. Two texts: one scam, one real. You decide which is which
 6. Forgotten password: find the link, get a reset code, choose a new password
@@ -67,7 +70,9 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
 10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
 11. Talk to Penny: answer "real or scam?" questions (and the scam call) out loud, with clues if you're not sure
-12. A little 3D high street, floating coins and padlocks on the welcome screen, a coin stack for your progress, and coins that rain down when you get one right
+12. 3D, in the style of a banking app: the high street as a white architect's model, a premium
+    card, security shield and gold coins on the welcome screen, a coin stack for your progress,
+    and gold coins that rain down when you get one right
 
 **Talk to Penny and privacy.** To turn speech into words, the phone's web browser
 sends the recording to Google (Chrome, Android) or Apple (Safari, iPhone). So the first

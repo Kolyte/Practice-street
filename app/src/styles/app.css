@@ -352,6 +352,16 @@ strong { font-weight: 700; }
 .checks li.ok .tick { background: var(--good); border-color: var(--good); color: #fff; }
 :root[data-theme='dark'] .checks li.ok .tick { color: #000; }
 .tip { font-size: 0.92rem; color: var(--muted); }
+.pw-verdict { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.7rem; }
+.pw-verdict p { margin: 0; }
+.pw-time { font-size: 0.92rem; color: var(--muted); }
+.pw-time strong { color: var(--ink); }
+.pw-found { background: var(--bad-soft); border-radius: var(--radius); padding: 0.7rem 1rem 0.5rem; margin-bottom: 0.9rem; }
+.pw-found p { margin: 0 0 0.25rem; }
+.pw-found ul { margin: 0; padding-left: 1.2rem; }
+.pw-found li { margin-bottom: 0.2rem; }
+.pw-bit { font-weight: 700; background: var(--surface); padding: 0 0.3rem; border-radius: 4px; }
+:root[data-theme='contrast'] .pw-found { background: #fff; border: 2px solid #9a0000; }
 
 /* ---------- Messages (shared by the phone and the quizzes) ---------- */
 
