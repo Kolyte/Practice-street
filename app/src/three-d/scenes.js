@@ -14,15 +14,15 @@ import {
 
 const GOLD = { color: rgb('#f3c24f'), metal: 1, rough: 0.26 }
 const SILVER = { color: rgb('#dfe3ea'), metal: 1, rough: 0.24 }
-const STONE = { color: rgb('#f4f1eb'), metal: 0, rough: 0.82 }
-const STONE_DARK = { color: rgb('#e3dfd7'), metal: 0, rough: 0.85 }
+const STONE = { color: rgb('#e2dccf'), metal: 0, rough: 0.8 }
+const STONE_DARK = { color: rgb('#bdb6aa'), metal: 0, rough: 0.85 }
 const GLASS = { color: rgb('#1f2b38'), metal: 0, rough: 0.07 }
 const IRON = { color: rgb('#2b2f36'), metal: 0.8, rough: 0.4 }
-const LEAF = { color: rgb('#9fbf9a'), metal: 0, rough: 0.9 }
+const LEAF = { color: rgb('#6f9a6c'), metal: 0, rough: 0.85 }
 const paint = (hex, rough = 0.35) => ({ color: rgb(hex), metal: 0, rough })
 
 // The studio light for scenes that sit on the blue panels
-const BLUE_STUDIO = { top: rgb('#f1f4ff'), horizon: rgb('#8aa2ff'), ground: rgb('#3a3f7a'), exposure: 1.15 }
+const BLUE_STUDIO = { top: rgb('#e4eaff'), horizon: rgb('#6f8bff'), ground: rgb('#262b5e'), exposure: 1.0 }
 
 /* ---------- Shapes ---------- */
 
@@ -83,7 +83,7 @@ function sceneKit(r) {
     const model = mat4.multiply(mat4.compose([x, y, z], rot, 1), new Float32Array([w, 0, 0, 0, 0, h, 0, 0, 0, 0, d, 0, 0, 0, 0, 1]))
     return add(geometry('box', () => box(1, 1, 1)), material, model)
   }
-  const shadow = (x, z, sx, sz, opacity = 0.22, y = 0.005) => add(
+  const shadow = (x, z, sx, sz, opacity = 0.38, y = 0.005) => add(
     geometry('disc', () => disc(1, 40)), {},
     mat4.multiply(mat4.compose([x, y, z]), new Float32Array([sx, 0, 0, 0, 0, 1, 0, 0, 0, 0, sz, 0, 0, 0, 0, 1])),
     { shadow: true, opacity },
@@ -96,12 +96,12 @@ function sceneKit(r) {
 export function streetScene(r, css) {
   const { meshes, geometry, add, block, shadow } = sceneKit(r)
   const at = (x, y, z, rot = [0, 0, 0], s = 1) => mat4.compose([x, y, z], rot, s)
-  const accent = (name, rough = 0.32) => paint(css(name), rough)
+  const accent = (name, rough = 0.32) => ({ ...paint(css(name), rough), color: rgb(css(name)).map((c) => c * 0.82) })
   const white = paint('#ffffff', 0.4)
 
   // The base: a rounded stone slab, a road with white dashes, a kerb
   add(turnX(slab(8.8, 3.9, 0.26, 0.3, 0.03), -Math.PI / 2), STONE_DARK, at(0, -0.13, 0.1))
-  block(0, 0.012, 1.32, 8.6, 0.02, 1.05, paint('#aab2bf', 0.9))
+  block(0, 0.012, 1.32, 8.6, 0.02, 1.05, paint('#7d8592', 0.9))
   block(0, 0.03, 0.78, 8.6, 0.04, 0.06, STONE)
   for (let i = -3; i <= 3; i++) block(i * 1.2, 0.025, 1.32, 0.5, 0.012, 0.05, white)
 
@@ -129,7 +129,7 @@ export function streetScene(r, css) {
   // The phone box: the classic British red kiosk
   {
     const x = -1.22, red = paint('#b5121b', 0.28) // phone-box red, whatever the theme
-    shadow(x, -0.05, 0.55, 0.45, 0.25)
+    shadow(x, -0.05, 0.55, 0.45, 0.42)
     block(x, 0.05, -0.05, 0.7, 0.1, 0.7, red)
     block(x, 0.8, -0.05, 0.6, 1.42, 0.6, red)
     block(x, 1.55, -0.05, 0.68, 0.08, 0.68, red)
@@ -182,7 +182,7 @@ export function streetScene(r, css) {
     add(geometry('lampglow', () => sphere(0.05, 12, 8)), paint('#fff6d8', 0.3), at(lx, 1.37, 0.62))
   }
   for (const [tx, tz] of [[-0.35, 0.55], [1.78, 0.45], [3.95, 0.4]]) {
-    shadow(tx, tz, 0.32, 0.3, 0.2)
+    shadow(tx, tz, 0.32, 0.3, 0.34)
     add(geometry('trunk', () => cylinder(0.03, 0.5, 10)), IRON, at(tx, 0.25, tz))
     add(geometry('tree', () => sphere(0.26, 22, 14)), LEAF, at(tx, 0.68, tz))
   }
@@ -194,8 +194,8 @@ export function streetScene(r, css) {
   return {
     meshes,
     camera,
-    light: [0.55, 1, 0.75],
-    studio: { top: rgb('#ffffff'), horizon: rgb('#d9dee8'), ground: rgb('#8e96a6'), exposure: 0.78 },
+    light: [-0.75, 0.9, 0.55], // from the upper left, so the right-hand sides fall into shade
+    studio: { top: rgb('#f3f5fa'), horizon: rgb('#b9c0cc'), ground: rgb('#5d6575'), exposure: 0.78, groundShade: 0.5 },
     update(t, pointer, aspect) {
       const swing = Math.sin(t * 0.22) * 0.16 + pointer.x * 0.2
       // stand just far enough back for the whole street (8.8 wide) to fit

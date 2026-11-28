@@ -364,6 +364,7 @@ uniform float uShadow;
 uniform float uMetal;
 uniform float uRough;
 uniform float uExposure;
+uniform float uGroundShade;
 varying vec3 vNormal;
 varying vec3 vWorld;
 varying vec3 vLocal;
@@ -374,7 +375,7 @@ vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 vec3 studio(vec3 d) {
   vec3 top = lin(uSkyTop), hor = lin(uSkyHorizon), gnd = lin(uGround);
   vec3 c = d.y > 0.0 ? mix(hor, top, pow(d.y, 0.6)) : mix(hor, gnd, pow(-d.y, 0.45));
-  c += pow(max(dot(d, normalize(uLight)), 0.0), 16.0) * vec3(4.2, 3.9, 3.4);
+  c += pow(max(dot(d, normalize(uLight)), 0.0), 16.0) * vec3(2.6, 2.45, 2.2);
   c += pow(max(dot(d, normalize(vec3(0.2, -0.3, 1.0))), 0.0), 6.0) * vec3(0.5, 0.42, 0.3);
   c += pow(max(dot(d, normalize(vec3(-0.9, 0.35, -0.4))), 0.0), 10.0) * 0.9;
   return c;
@@ -408,10 +409,13 @@ void main() {
   vec3 F = F0 + (1.0 - F0) * pow(1.0 - max(dot(h, v), 0.0), 5.0);
   vec3 spec = D * G * F / (4.0 * NdotL * NdotV + 0.001);
   vec3 kd = (1.0 - F) * (1.0 - uMetal);
-  vec3 direct = (kd * base + spec) * NdotL * vec3(2.3, 2.2, 2.05);
+  vec3 direct = (kd * base + spec) * NdotL * vec3(2.5, 2.4, 2.2);
 
   // Light from the studio all around
-  vec3 irradiance = mix(lin(uGround), lin(uSkyTop), n.y * 0.5 + 0.5) * 0.9 + 0.18;
+  vec3 irradiance = mix(lin(uGround), lin(uSkyTop), n.y * 0.5 + 0.5) * 0.62 + 0.04;
+  // Things get a little darker where they meet the ground, so shapes read clearly
+  float nearGround = mix(1.0 - uGroundShade, 1.0, smoothstep(0.0, 0.9, vWorld.y));
+  irradiance *= nearGround;
   vec3 r = reflect(-v, n);
   vec3 Fr = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
   vec3 reflection = mix(studio(r), irradiance, rough * rough) * Fr;
@@ -454,6 +458,7 @@ export function createRenderer(canvas) {
     metal: gl.getUniformLocation(prog, 'uMetal'),
     rough: gl.getUniformLocation(prog, 'uRough'),
     exposure: gl.getUniformLocation(prog, 'uExposure'),
+    groundShade: gl.getUniformLocation(prog, 'uGroundShade'),
     skyTop: gl.getUniformLocation(prog, 'uSkyTop'),
     skyHorizon: gl.getUniformLocation(prog, 'uSkyHorizon'),
     ground: gl.getUniformLocation(prog, 'uGround'),
@@ -507,6 +512,7 @@ export function createRenderer(canvas) {
     gl.uniform3fv(loc.skyHorizon, studio.horizon ?? [0.8, 0.82, 0.88])
     gl.uniform3fv(loc.ground, studio.ground ?? [0.42, 0.44, 0.5])
     gl.uniform1f(loc.exposure, studio.exposure ?? 1)
+    gl.uniform1f(loc.groundShade, studio.groundShade ?? 0)
     // solid things first, then see-through shadows on top without writing depth
     gl.disable(gl.BLEND)
     gl.depthMask(true)
