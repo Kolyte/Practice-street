@@ -59,6 +59,7 @@ app/                      The website learners use (React + Vite)
 server/                   Tiny server for tutor room codes (anonymous counts only)
 scripts/                  One-off team tools, e.g. generating audio with ElevenLabs
 docs/                     Notes like this one
+.env                      The end files contain all the data about the api keys etc.
 ```
 
 ## Secrets
