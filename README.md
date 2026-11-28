@@ -69,7 +69,10 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 8. Corner Market: real deal or fake offer?
 9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
 10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
-11. Talk to Penny: answer "real or scam?" questions (and the scam call) out loud, with clues if you're not sure
+11. Talk to Penny: answer "real or scam?" questions (and the scam call) out loud. With an
+    `ANTHROPIC_API_KEY` in `.env`, an AI (Claude) works out what you meant, answers questions
+    like "what's a bank transfer?", and asks again if it isn't sure. Without a key, Penny
+    uses simple word matching instead
 12. 3D, in the style of a banking app: the high street as a white architect's model, a premium
     card, security shield and gold coins on the welcome screen, a coin stack for your progress,
     and gold coins that rain down when you get one right
@@ -77,9 +80,18 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 **Talk to Penny and privacy.** To turn speech into words, the phone's web browser
 sends the recording to Google (Chrome, Android) or Apple (Safari, iPhone). So the first
 time a learner taps "Answer by talking to Penny", the app explains this and only listens
-if they say yes. They can change their mind in "Make it easier". Practice Street itself
-never sends or keeps the recording or the words. Phones that can't listen don't show
-the button.
+if they say yes. They can change their mind in "Make it easier". Phones that can't
+listen don't show the button.
+
+When the AI is on, the app sends **only the words** (never the recording) and the name
+of the question (like `parcel`) to our server, which asks Claude. The server never logs
+or stores what was said. What Penny knows about each question (what's on screen, the
+right answer and a clue) is in `app/src/content/scenarios.js`. The server code is
+`server/penny.js`. Server-side fallbacks are switched on there: if Claude declines a
+request, the API quietly retries it on Anthropic's recommended backup model. If the AI
+can't be reached, the app uses word matching, so the lesson always works. When the
+ElevenLabs keys are also set, Penny's AI replies are read in the same ElevenLabs voice
+as the lessons; otherwise the phone's own voice reads them.
 
 **3D.** The 3D pictures are drawn by `src/three-d/gl.js`, a small engine written for
 this app, so there's nothing extra to download. They only move while on screen, stand
@@ -120,9 +132,11 @@ app/                      The website learners use (React + Vite)
   public/audio/en/        Pre-made read-aloud MP3s (English)
   public/icons/           App icons for "Add to home screen"
   src/components/         Shared pieces: PRACTICE banner, practice phone, step screen, read-aloud button,
-                          Talk to Penny (TalkToPenny.jsx, and listen.js which works out what was said)
+                          Talk to Penny (TalkToPenny.jsx; listen.js does word matching,
+                          penny-ai.js asks the server's AI)
   src/three-d/            A tiny 3D engine written straight on WebGL (no three.js), and the 3D scenes
-  src/content/            All the words: every step, hint and scam text, in plain English
+  src/content/            All the words: every step, hint and scam text, in plain English,
+                          and scenarios.js: what Penny's AI knows about each question
   src/services/           The three pretend services
     penny-bank/           Sign up, password, code, sign in, recovery
     oakfield-surgery/     Book a GP appointment, sign in with a code
@@ -132,7 +146,8 @@ app/                      The website learners use (React + Vite)
   src/router.jsx          Web addresses for each place and step, so Back works
   src/tutor/              Tutor screen: room code, anonymous class progress
   src/styles/             Large text, high contrast, big buttons
-server/                   Tutor server: Express + PostgreSQL (or memory), anonymous counts only
+server/                   Tutor server: Express + PostgreSQL (or memory), anonymous counts only,
+                          and penny.js, the Talk to Penny AI (Claude)
 docker-compose.yml        A local PostgreSQL database for the tutor server
 scripts/                  One-off team tools, e.g. generating audio with ElevenLabs
 docs/                     Notes like this one

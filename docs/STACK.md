@@ -18,7 +18,8 @@ a hackathon.
 | **Node + Express server** (`server/`) | A small program that answers requests from the app. | Only needed for tutor mode. A tutor makes a room code, learners join it, and the server keeps anonymous counts like "3 of 8 finished sign-in". Everything else in the app works without it. |
 | **PostgreSQL** (optional) | A database: a program that stores tables of data safely on disk. | Keeps tutor rooms even if the server restarts. Three tables: `rooms`, `learners` (just a random ID) and `completions` (which lessons). No names, ever. If there's no database, the server keeps rooms in memory instead. |
 | **Hand-written WebGL 3D** (`src/three-d/`) | A small 3D engine (shapes, soft light, shadows, camera) written for this app. | Makes the street feel alive without three.js (about 150 KB). Pauses off screen, still with "Fewer animations", hidden in High contrast, skipped on phones without 3D. |
-| **Browser speech recognition** (Talk to Penny) | The browser's built-in `SpeechRecognition`. | Lets learners answer out loud. The browser sends the audio to Google or Apple to understand it, so learners are asked first, and the app never keeps what they said. Matching answers like "that's dodgy" or "not a scam" happens on the phone (`listen.js`). |
+| **Browser speech recognition** (Talk to Penny) | The browser's built-in `SpeechRecognition`. | Lets learners answer out loud. The browser sends the audio to Google or Apple to understand it, so learners are asked first, and the app never keeps what they said. Simple matching of answers like "that's dodgy" or "not a scam" happens on the phone (`listen.js`). |
+| **Claude (Anthropic API)** (`server/penny.js`) | An AI model, called from our server with the official `@anthropic-ai/sdk`. | Makes Talk to Penny understand people properly: it reads what they said plus the scenario for that question (`src/content/scenarios.js`) and decides if it's an answer, a question to answer, or unclear (ask again). Only the words are sent, never the recording, and nothing is stored. The key stays on the server. If it's off or unreachable, the app falls back to `listen.js`. |
 | **Self-hosted fonts** (`@fontsource`) | Font files bundled into the app. | Atkinson Hyperlegible (made for low-vision readers) everywhere, so every phone looks the same; OpenDyslexic as an option; Fraunces only on the printed certificate. Bundled so they work offline. |
 
 ## How the parts talk to each other
@@ -50,8 +51,8 @@ then re-running the audio script. This also makes extra languages easier later
 ## What we are deliberately not using
 
 - **No login system and no learner database.** The brief says no accounts and no personal data. The only database is for tutor rooms, and it holds anonymous counts.
-- **No live ElevenLabs calls from the app.** That would need internet, cost money per learner, and risk sending learner speech.
-- **No AI chatbot.** Talk to Penny only listens for answers to the question on screen and works them out on the phone. Nothing is sent to an AI service.
+- **No live ElevenLabs calls from the app.** Lesson audio is pre-made. The one exception is Penny's AI replies, which the server (never the phone) can voice with ElevenLabs, and only replies Penny wrote, never learner speech.
+- **No open-ended AI chatbot.** Penny's AI only talks about the question on screen, in short plain sentences, and can't be asked to do anything else. It is optional: with no `ANTHROPIC_API_KEY`, nothing is sent to an AI service.
 - **No real SMS or email.** Codes and scam texts appear on the on-screen practice phone.
 
 ## Hosting (for the demo)

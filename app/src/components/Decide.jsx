@@ -45,6 +45,7 @@ export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNe
             answers={['real', 'scam']}
             askId={askId}
             hintId={hintId}
+            scenario={item.id}
             onAnswer={(meant) => choose(meant, true)}
             example={`Try saying "${labels[1].toLowerCase().includes('offer') ? "it's a fake offer" : "that looks like a scam"}" or "I'm not sure".`}
           />

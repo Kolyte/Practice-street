@@ -121,11 +121,13 @@ export const narration = {
 // Scam text messages shown on the practice phone (not read aloud by default)
 export const texts = {
   parcel: {
+    id: 'parcel',
     from: 'ParcelPal',
     text: 'ParcelPal: Your parcel is held at our depot. Pay £1.99 within 24 hours or it will be returned: parcelpal-redelivery.info/pay',
     isScam: true,
   },
   bankAlert: {
+    id: 'bankAlert',
     from: 'Penny Bank',
     text: 'Penny Bank: You signed in to online banking just now. If this was not you, call the number on the back of your card. We will never ask for your password or codes.',
     isScam: false,

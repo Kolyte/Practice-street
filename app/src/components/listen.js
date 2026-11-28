@@ -3,7 +3,9 @@
 // It uses the browser's own speech recognition. On most phones that sends the
 // recording to Google (Chrome, Android) or Apple (Safari, iPhone) to turn it
 // into words, so the learner is asked first (see TalkToPenny.jsx). Practice
-// Street itself never sends or keeps the recording or the words.
+// Street never sends or keeps the recording. If the server's AI is switched on,
+// the words (only) go to it to work out what was meant (see penny-ai.js), and
+// this file's word matching is the backup.
 
 const Recognition = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
 
