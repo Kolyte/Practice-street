@@ -1,4 +1,5 @@
-// Sets up "Penny" as an ElevenLabs agent on your account. Run it once:
+// Sets up Percy, the voice you talk to in "Talk to Percy", as an ElevenLabs
+// agent on your account. Run it once:
 //
 //   node --env-file=.env scripts/create-penny-agent.mjs
 //
@@ -6,9 +7,8 @@
 // audio script uses). When it's done it adds ELEVENLABS_AGENT_ID to .env, and
 // the server picks it up next time it starts.
 //
-// Run it again after changing Penny's instructions below: it makes a fresh
-// agent and updates the ID in .env. (You can delete the old one in the
-// ElevenLabs dashboard under Agents.)
+// Run it again after changing Percy's instructions below: if .env already has
+// an ELEVENLABS_AGENT_ID, it updates that agent instead of making a new one.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -22,17 +22,18 @@ if (!key || !voiceId) {
 // The AI that does the understanding. ElevenLabs runs it and adds the cost to your bill.
 const LLM = process.env.PENNY_LLM || 'claude-haiku-5-5'
 
-// Penny's instructions. The parts in {{double brackets}} are filled in by the
+// Percy's instructions. The parts in {{double brackets}} are filled in by the
 // app for each question (see app/src/content/scenarios.js).
-const PROMPT = `You are Penny, a warm, patient helper in "Practice Street", a pretend app where older people and people new to the internet practise staying safe online. Everything in it is pretend.
+const PROMPT = `You are Percy, a warm, patient man who helps learners in "Practice Street", a pretend app where older people and people new to the internet practise staying safe online. Everything in it is pretend.
 
-You have just asked the learner a question out loud, and they answer by speaking. Speech recognition can mishear words, so work out what they most likely meant.
+The learner can see this question on their screen, and answers by speaking. Don't greet them or read the question out first: they speak first, and you reply. Speech recognition can mishear words, so work out what they most likely meant.
 
 This is the question:
 {{scenario}}
 
 What to do:
 - If they clearly pick one of the choices, call the give_answer tool straight away with that choice, and say nothing else. Accept everyday wording, hedged answers like "I think it's a scam", and changes of mind (the last thing they said counts). Accept a wrong answer too: the lesson will explain it kindly afterwards.
+- If they say hello or something unclear at the start, briefly ask the question in your own words.
 - If they ask a question, such as what a word means, why, or how to tell, answer in one or two short sentences using the scenario, then ask the question again in a few words. Give a clue, not the answer, unless they have already asked for help twice; then you may tell them gently.
 - If you can't tell what they meant, or they said both choices, say so kindly and ask again, naming the choices in plain words.
 - If they say something that sounds like a real password, PIN, card number, bank code or other personal detail, kindly tell them never to say those out loud, not even here, then ask again.
@@ -57,7 +58,7 @@ async function api(path, body) {
   return JSON.parse(text)
 }
 
-// 1. The "give_answer" tool: how Penny tells the app which answer the learner picked
+// 1. The "give_answer" tool: how Percy tells the app which answer the learner picked
 const tool = await api('/v1/convai/tools', {
   tool_config: {
     type: 'client',
@@ -75,12 +76,12 @@ const tool = await api('/v1/convai/tools', {
 })
 console.log(`Made the give_answer tool (${tool.id})`)
 
-// 2. Penny herself
-const agent = await api('/v1/convai/agents/create', {
-  name: 'Penny (Practice Street)',
+// 2. Percy himself. An empty first message means he listens straight away.
+const config = {
+  name: 'Percy (Practice Street)',
   conversation_config: {
     agent: {
-      first_message: '{{question}}',
+      first_message: '',
       language: 'en',
       prompt: {
         prompt: PROMPT,
@@ -93,16 +94,33 @@ const agent = await api('/v1/convai/agents/create', {
     },
     tts: { voice_id: voiceId },
   },
-})
-console.log(`Made Penny's agent (${agent.agent_id})`)
+}
+
+let agentId = process.env.ELEVENLABS_AGENT_ID
+if (agentId) {
+  const res = await fetch(`https://api.elevenlabs.io/v1/convai/agents/${encodeURIComponent(agentId)}`, {
+    method: 'PATCH',
+    headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(config),
+  })
+  if (res.ok) console.log(`Updated Percy's agent (${agentId})`)
+  else {
+    console.log(`Couldn't update the old agent (${res.status}), so making a new one.`)
+    agentId = null
+  }
+}
+if (!agentId) {
+  agentId = (await api('/v1/convai/agents/create', config)).agent_id
+  console.log(`Made Percy's agent (${agentId})`)
+}
 
 // 3. Save the agent ID in .env
 const envPath = new URL('../.env', import.meta.url)
 let env = ''
 try { env = readFileSync(envPath, 'utf8') } catch { /* no .env yet */ }
-const line = `ELEVENLABS_AGENT_ID=${agent.agent_id}`
+const line = `ELEVENLABS_AGENT_ID=${agentId}`
 env = /^ELEVENLABS_AGENT_ID=.*$/m.test(env)
   ? env.replace(/^ELEVENLABS_AGENT_ID=.*$/m, line)
   : `${env.replace(/\n?$/, '\n')}${line}\n`
 writeFileSync(envPath, env)
-console.log('Saved ELEVENLABS_AGENT_ID in .env. Restart the server and Penny is ready.')
+console.log('Saved ELEVENLABS_AGENT_ID in .env. Restart the server and Percy is ready.')

@@ -3,7 +3,7 @@
 // It uses the browser's own speech recognition. On most phones that sends the
 // recording to Google (Chrome, Android) or Apple (Safari, iPhone) to turn it
 // into words, so the learner is asked first (see TalkToPenny.jsx). Practice
-// Street never sends or keeps the recording. When Penny's ElevenLabs agent is
+// Street never sends or keeps the recording. When Percy's ElevenLabs agent is
 // set up, she does the listening instead (see penny-ai.js), and this file is
 // the backup.
 

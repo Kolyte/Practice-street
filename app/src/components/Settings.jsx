@@ -13,9 +13,9 @@ const GROUPS = [
 const SWITCHES = [
   ['autoRead', 'Read each step out loud'],
   ['calm', 'Fewer animations'],
-  // Only on phones and browsers that can listen. Penny's ElevenLabs agent, or the
+  // Only on phones and browsers that can listen. Percy's ElevenLabs agent, or the
   // phone's own Google or Apple speech recognition, understands what's said.
-  ...(canListen() || navigator.mediaDevices?.getUserMedia ? [['voice', 'Answer Penny by talking (your voice goes to ElevenLabs, Google or Apple to understand you)']] : []),
+  ...(canListen() || navigator.mediaDevices?.getUserMedia ? [['voice', 'Answer Percy by talking (your voice goes to ElevenLabs, Google or Apple to understand you)']] : []),
 ]
 
 export default function Settings({ onClose }) {

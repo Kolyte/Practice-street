@@ -74,35 +74,35 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 8. Corner Market: real deal or fake offer?
 9. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
 10. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
-11. Talk to Penny: answer "real or scam?" questions (and the scam call) out loud. With
-    Penny's ElevenLabs agent set up, it's a real conversation: she works out what you meant,
-    answers questions like "what's a bank transfer?", and asks again if she isn't sure.
-    Without it, Penny uses simple word matching instead
+11. Talk to Percy: answer "real or scam?" questions (and the scam call) out loud. With
+    Percy's ElevenLabs agent set up, it's a real conversation: he works out what you meant,
+    answers questions like "what's a bank transfer?", and asks again if he isn't sure.
+    Without it, Percy uses simple word matching instead
 12. 3D, in the style of a banking app: the high street as a white architect's model, a premium
     card, security shield and gold coins on the welcome screen, a coin stack for your progress,
     and gold coins that rain down when you get one right
 
-**Talk to Penny and privacy.** To turn speech into words, the phone's web browser
+**Talk to Percy and privacy.** To turn speech into words, the phone's web browser
 sends the recording to Google (Chrome, Android) or Apple (Safari, iPhone). So the first
-time a learner taps "Answer by talking to Penny", the app explains this and only listens
+time a learner taps "Answer by talking to Percy", the app explains this and only listens
 if they say yes. They can change their mind in "Make it easier". Phones that can't
 listen don't show the button.
 
-**Setting up Penny's ElevenLabs agent (once).** With `ELEVENLABS_API_KEY` and
+**Setting up Percy's ElevenLabs agent (once).** With `ELEVENLABS_API_KEY` and
 `ELEVENLABS_VOICE_ID` already in `.env`, run this from the main project folder:
 
 ```
 node --env-file=.env scripts/create-penny-agent.mjs
 ```
 
-It creates Penny on your ElevenLabs account and saves `ELEVENLABS_AGENT_ID` in `.env`.
-Restart the server (`cd server && npm start`) and Penny is ready. Each chat uses your
+It creates Percy on your ElevenLabs account and saves `ELEVENLABS_AGENT_ID` in `.env`.
+Restart the server (`cd server && npm start`) and Percy is ready. Each chat uses your
 ElevenLabs agent minutes, and the AI part is added to your ElevenLabs bill.
 
-How it works: the app asks our server for a one-time link to Penny (the ElevenLabs key
+How it works: the app asks our server for a one-time link to Percy (the ElevenLabs key
 never leaves the server) and the scenario for the question on screen, from
 `app/src/content/scenarios.js`. The learner's voice then goes straight to ElevenLabs.
-When Penny hears an answer she calls the app's `give_answer` tool and the lesson moves
+When Percy hears an answer he calls the app's `give_answer` tool and the lesson moves
 on. A chat ends after 6 things said or 150 seconds without an answer. If the agent isn't
 set up or can't be reached, the app uses the browser's listening and word matching
 instead, so the lesson always works. Server code: `server/penny.js`.
@@ -146,11 +146,11 @@ app/                      The website learners use (React + Vite)
   public/audio/en/        Pre-made read-aloud MP3s (English)
   public/icons/           App icons for "Add to home screen"
   src/components/         Shared pieces: PRACTICE banner, practice phone, step screen, read-aloud button,
-                          Talk to Penny (TalkToPenny.jsx; penny-ai.js talks to the ElevenLabs
+                          Talk to Percy (TalkToPenny.jsx; penny-ai.js talks to the ElevenLabs
                           agent, listen.js is the word-matching backup)
   src/three-d/            A tiny 3D engine written straight on WebGL (no three.js), and the 3D scenes
   src/content/            All the words: every step, hint and scam text, in plain English,
-                          and scenarios.js: what Penny's agent knows about each question
+                          and scenarios.js: what Percy's agent knows about each question
   src/services/           The three pretend services
     penny-bank/           Sign up, password, code, sign in, recovery
     oakfield-surgery/     Book a GP appointment, sign in with a code
@@ -161,9 +161,9 @@ app/                      The website learners use (React + Vite)
   src/tutor/              Tutor screen: room code, anonymous class progress
   src/styles/             Large text, high contrast, big buttons
 server/                   Tutor server: Express + PostgreSQL (or memory), anonymous counts only,
-                          and penny.js, which starts chats with Penny's ElevenLabs agent
+                          and penny.js, which starts chats with Percy's ElevenLabs agent
 docker-compose.yml        A local PostgreSQL database for the tutor server
-scripts/                  One-off team tools: generating audio, and creating Penny's agent, with ElevenLabs
+scripts/                  One-off team tools: generating audio, and creating Percy's agent, with ElevenLabs
 docs/                     Notes like this one
 .env                      The end files contain all the data about the api keys etc.
 ```

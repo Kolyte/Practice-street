@@ -1,26 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import { canListen, listenOnce, stopListening, understand } from './listen.js'
 import { speak, stopSpeaking } from './speak.js'
-import { pennyStatus, startPenny } from './penny-ai.js'
+import { getPercyReady, pennyStatus, startPercy } from './penny-ai.js'
 import { narration } from '../content/narration.js'
 import { useApp } from '../AppState.jsx'
 import Icon from './Icon.jsx'
 
-// "Talk to Penny": Penny asks the question out loud, and the learner answers
+// "Talk to Percy": Percy (a voice helper) asks the question, and the learner answers
 // by talking instead of tapping.
 //
 //   intents   which answers to listen for (see listen.js)
 //   answers   the intents that count as an answer, e.g. ['real', 'scam']
-//   askId     what Penny asks (a line in narration.js)
+//   askId     what Percy asks (a line in narration.js)
 //   hintId    a clue, for "I'm not sure" or "why?"
 //   onAnswer  called with the answer, just like tapping the button
-//   scenario  which question this is (see content/scenarios.js), so Penny's
+//   scenario  which question this is (see content/scenarios.js), so Percy's
 //             ElevenLabs agent knows what's on screen
 //
-// Two ways Penny can listen:
-// 1. Penny's ElevenLabs agent (when the server has one set up). It's a real
-//    conversation: she answers questions ("what's a link?"), asks again when
-//    she isn't sure, and moves the lesson on when she hears an answer.
+// Two ways Percy can listen:
+// 1. Percy's ElevenLabs agent (when the server has one set up). It's a real
+//    conversation: he answers questions ("what's a link?"), asks again when
+//    he isn't sure, and moves the lesson on when he hears an answer.
 // 2. The backup: the browser's own speech recognition and the simple word
 //    matching in listen.js. Used when the agent isn't set up or can't be reached.
 //
@@ -30,14 +30,14 @@ import Icon from './Icon.jsx'
 // The backup gives a clue or asks again at most this many times before
 // suggesting a tap, so nobody gets stuck going round in circles
 const MAX_REPLIES = 4
-// A chat with Penny's agent ends after this many things said without an answer,
+// A chat with Percy's agent ends after this many things said without an answer,
 // or after this long, so nobody uses up the minutes by accident
 const MAX_AGENT_TURNS = 6
 const MAX_AGENT_SECONDS = 150
 
 const canUseMic = () => typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia)
 
-export default function TalkToPenny({ intents, answers, askId, hintId, retryId = 'talkNotCaught', onAnswer, example, scenario }) {
+export default function TalkToPercy({ intents, answers, askId, hintId, retryId = 'talkNotCaught', onAnswer, example, scenario }) {
   const { settings, setSettings } = useApp()
   // idle | consent | connecting | asking | listening | thinking | reply | hint | missed | tired | error
   const [state, setState] = useState('idle')
@@ -47,14 +47,20 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
   const [agent, setAgent] = useState(false)
   const replies = useRef(0) // clues or "say again"s since the learner last tapped the button
   const live = useRef(true)
-  const chat = useRef(null) // the conversation with Penny's agent, while it's on
+  const chat = useRef(null) // the conversation with Percy's agent, while it's on
   // Goes up each time the learner starts or stops, so anything still running
-  // from before (listening, Penny talking, a chat starting) is ignored
+  // from before (listening, Percy talking, a chat starting) is ignored
   const turn = useRef(0)
 
   useEffect(() => {
     live.current = true
-    if (scenario && canUseMic()) pennyStatus().then((s) => live.current && setAgent(s.agent))
+    if (scenario && canUseMic()) {
+      pennyStatus().then((s) => {
+        if (!live.current || !s.agent) return
+        setAgent(true)
+        getPercyReady(scenario) // so the chat starts quickly when they tap
+      })
+    }
     return () => {
       live.current = false
       chat.current?.endSession()
@@ -65,7 +71,7 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
 
   if ((!canListen() && !agent) || settings.voice === false) return null
 
-  /* ---------- 1. Penny's ElevenLabs agent ---------- */
+  /* ---------- 1. Percy's ElevenLabs agent ---------- */
 
   const talkToAgent = async () => {
     const me = turn.current
@@ -74,8 +80,9 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
     let answered = false
     let tooLong = false
     let timer = null
+    setReply(narration[askId])
     setState('connecting')
-    const conversation = await startPenny({
+    const conversation = await startPercy({
       scenario,
       onAnswer: (choice) => {
         if (!still() || !answers.includes(choice)) return
@@ -94,12 +101,13 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
         clearTimeout(timer)
         chat.current = null
         if (still() && !answered) setState(tooLong ? 'tired' : 'idle')
+        if (live.current) getPercyReady(scenario) // ready for next time
       },
     })
     timer = setTimeout(() => { tooLong = true; conversation?.endSession() }, MAX_AGENT_SECONDS * 1000)
     if (!conversation) {
       clearTimeout(timer)
-      // Couldn't reach Penny's agent: use the backup instead, if the browser can listen
+      // Couldn't reach Percy's agent: use the backup instead, if the browser can listen
       if (!still()) return
       if (canListen()) return askAndListen()
       setProblem('offline')
@@ -114,7 +122,7 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
   const listen = async () => {
     const me = turn.current
     const still = () => live.current && turn.current === me
-    // After Penny replies: listen again, or after a few goes, suggest tapping
+    // After Percy replies: listen again, or after a few goes, suggest tapping
     const again = () => {
       if (!still()) return
       if (++replies.current < MAX_REPLIES) listen()
@@ -132,7 +140,7 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
         setState('idle')
         return onAnswer(meant)
       }
-      // Not an answer: Penny gives a clue or asks again, then listens again
+      // Not an answer: Percy gives a clue or asks again, then listens again
       const clue = meant === 'unsure' || meant === 'why'
       setReply(narration[clue ? hintId : retryId])
       setState(clue ? 'hint' : 'missed')
@@ -144,7 +152,7 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
     }
   }
 
-  // Penny asks the question, then listens once she's finished speaking
+  // Percy asks the question, then listens once she's finished speaking
   const askAndListen = () => {
     const me = turn.current
     setState('asking')
@@ -177,11 +185,11 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
   if (state === 'consent') {
     return (
       <div className="talk talk-consent" role="dialog" aria-labelledby="talk-consent-h">
-        <h3 id="talk-consent-h"><Icon name="mic" /> Talk to Penny?</h3>
+        <h3 id="talk-consent-h"><Icon name="mic" /> Talk to Percy?</h3>
         {agent ? (
           <p>
             To understand you and talk back, what you say goes to <strong>ElevenLabs</strong>, the company
-            that makes Penny's voice. Practice Street doesn't keep it. Never say real passwords, codes or card
+            that makes Percy's voice. Practice Street doesn't keep it. Never say real passwords, codes or card
             numbers out loud.
           </p>
         ) : (
@@ -205,7 +213,7 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
   const messages = {
     denied: "Your phone didn't let Practice Street use the microphone. You can tap your answer instead.",
     silence: "I didn't hear anything. Tap the button and try again.",
-    offline: 'Talking to Penny needs the internet. You can tap your answer instead.',
+    offline: 'Talking to Percy needs the internet. You can tap your answer instead.',
     other: "Something went wrong with listening. You can tap your answer instead.",
   }
 
@@ -219,20 +227,20 @@ export default function TalkToPenny({ intents, answers, askId, hintId, retryId =
       >
         <span className="talk-mic" aria-hidden="true"><Icon name={busy ? 'stop' : 'mic'} /></span>
         {{
-          connecting: 'Calling Penny…',
-          asking: 'Penny is asking…',
+          connecting: 'Getting ready…',
+          asking: 'Percy is asking…',
           listening: "I'm listening… tap to stop",
-          thinking: 'Penny is thinking…',
-          reply: 'Penny is talking… tap to stop',
-          hint: 'Penny is talking… tap to stop',
-          missed: 'Penny is talking… tap to stop',
-        }[state] ?? 'Answer by talking to Penny'}
+          thinking: 'Percy is thinking…',
+          reply: 'Percy is talking… tap to stop',
+          hint: 'Percy is talking… tap to stop',
+          missed: 'Percy is talking… tap to stop',
+        }[state] ?? 'Answer by talking to Percy'}
       </button>
       <div className="talk-out" aria-live="polite">
         {state === 'idle' && example && <p className="small talk-example">{example}</p>}
         {heard && state !== 'idle' && <p className="talk-heard"><span>You said</span> “{heard}”</p>}
-        {reply && !['idle', 'asking', 'connecting', 'error'].includes(state) && <p className="talk-reply">{reply}</p>}
-        {state === 'tired' && <p className="small talk-example">You can tap your answer above, or talk to Penny again.</p>}
+        {reply && !['idle', 'asking', 'error'].includes(state) && <p className="talk-reply">{reply}</p>}
+        {state === 'tired' && <p className="small talk-example">You can tap your answer above, or talk to Percy again.</p>}
         {state === 'error' && <p className="talk-reply">{messages[problem] ?? messages.other}</p>}
       </div>
     </div>

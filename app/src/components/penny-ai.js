@@ -1,12 +1,12 @@
-// Talking to Penny's ElevenLabs agent.
+// Talking to Percy, the ElevenLabs agent behind "Talk to Percy".
 //
-// Our server gives us a one-time link to Penny and the scenario for the
+// Our server gives us a one-time link to Percy and the scenario for the
 // question on screen. Then the learner's voice goes straight to ElevenLabs,
-// where Penny listens, works out what they meant and talks back. When she hears
-// an answer she calls our "give_answer" tool, and the lesson moves on.
+// where Percy listens, works out what they meant and talks back. When he hears
+// an answer he calls our "give_answer" tool, and the lesson moves on.
 //
 // If the server or the internet isn't there, these return null and
-// TalkToPenny uses its own simple word matching instead.
+// TalkToPercy uses its own simple word matching instead.
 
 const withTimeout = (ms) => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined)
 
@@ -24,18 +24,42 @@ export function pennyStatus() {
   return status
 }
 
-// Starts a voice chat with Penny about one question. Returns the conversation
-// (call .endSession() to hang up), or null if Penny can't be reached.
+// Gets a chat ready before the learner taps, so it starts quickly: loads the
+// ElevenLabs code and asks our server for a one-time link. Links are only good
+// for a few minutes, so an old one is thrown away and a fresh one fetched.
+let ready = null // { scenario, at, session: promise }
+const FRESH_MS = 4 * 60_000
+
+const fetchSession = (scenario) =>
+  fetch(`/api/penny/session?scenario=${encodeURIComponent(scenario)}`, { signal: withTimeout(10000) })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null)
+
+export function getPercyReady(scenario) {
+  import('@elevenlabs/client').catch(() => {})
+  if (ready?.scenario === scenario && Date.now() - ready.at < FRESH_MS) return
+  ready = { scenario, at: Date.now(), session: fetchSession(scenario) }
+}
+
+function takeSession(scenario) {
+  const fresh = ready?.scenario === scenario && Date.now() - ready.at < FRESH_MS
+  const session = fresh ? ready.session : fetchSession(scenario)
+  ready = null // each link works once
+  return session
+}
+
+// Starts a voice chat with Percy about one question. Returns the conversation
+// (call .endSession() to hang up), or null if Percy can't be reached.
 //   onAnswer(choice)  the learner picked an answer
 //   onHeard(text)     what the learner said
-//   onSaid(text)      what Penny said
+//   onSaid(text)      what Percy said
 //   onMode(mode)      'speaking' or 'listening'
 //   onEnd()           the chat finished
-export async function startPenny({ scenario, onAnswer, onHeard, onSaid, onMode, onEnd }) {
+export async function startPercy({ scenario, onAnswer, onHeard, onSaid, onMode, onEnd }) {
   try {
-    const res = await fetch(`/api/penny/session?scenario=${encodeURIComponent(scenario)}`, { signal: withTimeout(10000) })
-    if (!res.ok) return null
-    const { signedUrl, dynamicVariables, choices } = await res.json()
+    const session = await takeSession(scenario)
+    if (!session) return null
+    const { signedUrl, dynamicVariables, choices } = session
     // Only load the ElevenLabs code when it's actually needed
     const { Conversation } = await import('@elevenlabs/client')
     let conversation = null

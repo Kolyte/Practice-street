@@ -1,10 +1,10 @@
-// What Penny knows about each question she asks out loud.
+// What Percy knows about each question he asks out loud.
 //
-// When the learner talks to Penny, the server sends one of these to the AI so
+// When the learner talks to Percy, the server sends one of these to the AI so
 // it knows exactly what's on the screen, what the right answer is, and why.
 // The AI then decides: did they give an answer, ask a question, or was it
 // unclear? Only the server reads this file. The app just sends the scenario's
-// name (like 'parcel'), so nobody can change what Penny is told.
+// name (like 'parcel'), so nobody can change what Percy is told.
 
 import { narration, texts, offers } from './narration.js'
 
