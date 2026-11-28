@@ -57,6 +57,10 @@ function takeSession(scenario) {
   return session
 }
 
+// Percy's voice uses tags like [warm] or [slow] to change how he sounds.
+// They help the voice, but shouldn't be shown on screen.
+export const withoutVoiceTags = (text) => String(text ?? '').replace(/\[[^\]]*\]\s*/g, '').replace(/\s{2,}/g, ' ').trim()
+
 // Starts a voice chat with Percy about one question. Returns the conversation
 // (call .endSession() to hang up), or null if Percy can't be reached.
 //   onAnswer(choice)  the learner picked an answer
@@ -88,7 +92,7 @@ export async function startPercy({ scenario, onAnswer, onHeard, onSaid, onMode, 
           return 'ok'
         },
       },
-      onMessage: ({ message, role, source }) => ((role ?? source) === 'user' ? onHeard(message) : onSaid(message)),
+      onMessage: ({ message, role, source }) => ((role ?? source) === 'user' ? onHeard(message) : onSaid(withoutVoiceTags(message))),
       onModeChange: ({ mode }) => onMode(mode),
       onDisconnect: () => onEnd(),
       onError: (message) => console.warn('Percy:', message),

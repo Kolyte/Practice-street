@@ -4,7 +4,7 @@
 //
 // Each example has:
 //   right  what Percy says when the learner gets it right
-//   wrong  the explanation when they get it wrong (then they hear "good try")
+//   wrong  the explanation when they get it wrong (then they hear "Next time you'll spot it")
 //   hint   a clue for "I'm not sure", without giving the answer away
 //
 // These lines are added to narration.js automatically, so the audio script
