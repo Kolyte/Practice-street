@@ -51,7 +51,7 @@ const exists = (file) => access(file).then(() => true, () => false)
 // together. (These <break> tags are read by ElevenLabs, not spoken.)
 const withPauses = (text) =>
   text
-    .replace(/([.!?])\s+(?=\S)/g, '$1 <break time="0.45s" /> ')
+    .replace(/([.!?]["'”’)]?)\s+(?=\S)/g, '$1 <break time="0.45s" /> ') // also after a closing quote: ...wanted." Next
     .replace(/,\s+/g, ', <break time="0.2s" /> ')
 
 // "Well done" lines (a right answer) sound brighter and more excited

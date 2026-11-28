@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Coach } from './Penny.jsx'
 import Celebrate from './Celebrate.jsx'
 import { narration } from '../content/narration.js'
-import { speak } from './speak.js'
+import { speak, speakInTurn } from './speak.js'
 import { useApp } from '../AppState.jsx'
 import Icon from './Icon.jsx'
 import TalkToPenny from './TalkToPenny.jsx'
@@ -27,7 +27,7 @@ export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNe
     const right = (choice === 'scam') === item.isScam
     if (!(settings.autoRead || spoken)) return
     if (right) speak(feedback.right)
-    else speak(feedback.wrong, () => speak(goodTryId))
+    else speakInTurn(feedback.wrong, goodTryId) // the reason, a pause, then the encouragement
   }
 
   return (

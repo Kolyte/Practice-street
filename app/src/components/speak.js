@@ -7,6 +7,7 @@ import { narration } from '../content/narration.js'
 
 let current = null
 let currentId = null // which line is being read out right now
+let turn = 0 // goes up every time speech starts or stops, so a waiting follow-up line knows it's been overtaken
 
 // Which narration line is being read out right now (or null)
 export const nowSpeaking = () => currentId
@@ -18,6 +19,7 @@ export function setVoiceSpeed(value) {
 }
 
 export function stopSpeaking() {
+  turn++
   currentId = null
   if (current) {
     current.pause()
@@ -47,12 +49,16 @@ function speakWithDevice(text, onEnd) {
   window.speechSynthesis.speak(say)
 }
 
-export function speak(id, onEnd) {
+// onEnd({ recorded }) is told whether the real recording was used.
+// options.recordingOnly: if this line has no recording, stay quiet rather than
+// switching to the device's voice (used for a line that follows a recorded one).
+export function speak(id, onEnd, { recordingOnly = false } = {}) {
   stopSpeaking()
   currentId = id
+  let recorded = true
   const done = () => {
     if (currentId === id) currentId = null
-    onEnd?.()
+    onEnd?.({ recorded })
   }
   const text = narration[id] ?? id
   const audio = new Audio(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`)
@@ -63,6 +69,8 @@ export function speak(id, onEnd) {
     if (fellBack || current !== audio) return
     fellBack = true
     current = null
+    recorded = false
+    if (recordingOnly) return done() // don't switch voices halfway through
     speakWithDevice(text, done)
   }
   audio.onended = done
@@ -83,4 +91,17 @@ function playAfterFirstTap(audio, fallBack) {
     if (current === audio) audio.play().catch(fallBack)
   }
   events.forEach((e) => window.addEventListener(e, go, { capture: true, once: true }))
+}
+
+// Say one line, pause like a person would, then say the next. The second line
+// only uses the device's voice if the first one did too, so the voice never
+// changes halfway through. Nothing is said if something else has started.
+export function speakInTurn(first, second, onEnd, pause = 650) {
+  speak(first, ({ recorded }) => {
+    const mine = turn
+    setTimeout(() => {
+      if (turn !== mine || currentId !== null) return
+      speak(second, onEnd, { recordingOnly: recorded })
+    }, pause)
+  })
 }
