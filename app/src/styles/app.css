@@ -188,7 +188,7 @@ strong { font-weight: 700; }
 /* ---------- Penny the coach ---------- */
 
 .coach { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 1.1rem; }
-.coach .penny { flex: none; animation: bob 3.2s ease-in-out infinite; }
+.coach .penny { flex: none; margin-top: 2px; }
 .bubble {
   position: relative; flex: 1; min-width: 0;
   background: var(--surface); border: 1.5px solid var(--soft); border-radius: 12px;
@@ -204,10 +204,10 @@ strong { font-weight: 700; }
 .coach-cheer .bubble::before { border-right-color: var(--good); }
 .coach-thinking .bubble { border-color: var(--gold); }
 .coach-thinking .bubble::before { border-right-color: var(--gold); }
-.penny-cheer { animation: hop 0.55s ease-out 2 !important; }
+.penny-cheer { animation: hop 0.5s ease-out 1; }
 
 @keyframes bob { 50% { transform: translateY(-3px); } }
-@keyframes hop { 40% { transform: translateY(-10px) rotate(-8deg); } }
+@keyframes hop { 40% { transform: translateY(-6px); } }
 
 /* ---------- Steps and cards ---------- */
 

@@ -6,7 +6,7 @@ const PATHS = {
   back: <path d="M15 5l-7 7 7 7" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   phone: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
-  coin: <><circle cx="12" cy="12" r="9" /><path d="M14.5 8.5c-.6-.8-1.5-1.2-2.5-1.2-1.7 0-2.8 1-2.8 2.3 0 3 5.6 1.6 5.6 4.6 0 1.3-1.2 2.4-2.8 2.4-1.1 0-2.1-.5-2.7-1.3M12 5.8v1.5M12 16.6v1.6" /></>,
+  coin: <><circle cx="12" cy="12" r="9" /><path d="M14.8 8.2a2.6 2.6 0 0 0-4.8 1.4V16M8.3 12.3h4.6M8.3 16h7.4" /></>,
   basket: <><path d="M3 9h18l-2 11H5z" /><path d="M8 9l3-6M16 9l-3-6M9 13v4M15 13v4" /></>,
   cross: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M12 7v10M7 12h10" /></>,
   callbox: <><path d="M5 4h14v17H5z" /><path d="M5 8h14M9 12h6v5H9z" /></>,
