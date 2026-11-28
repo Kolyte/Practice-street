@@ -7,6 +7,7 @@ const GROUPS = [
   { key: 'theme', label: 'Colours', options: [['paper', 'Paper'], ['dark', 'Dark'], ['contrast', 'High contrast']] },
   { key: 'font', label: 'Lettering', options: [['clear', 'Clear'], ['classic', 'Classic'], ['dyslexic', 'Dyslexia friendly']] },
   { key: 'spacing', label: 'Line spacing', options: [['normal', 'Normal'], ['roomy', 'Roomy']] },
+  { key: 'voiceSpeed', label: 'Voice speed', options: [['slow', 'Slow'], ['relaxed', 'Relaxed'], ['normal', 'Normal']] },
 ]
 const SWITCHES = [
   ['autoRead', 'Read each step out loud'],

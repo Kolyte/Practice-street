@@ -7,6 +7,12 @@ import { narration } from '../content/narration.js'
 
 let current = null
 
+// How fast the voice talks: 1 is normal speed. Set from "Make it easier".
+let speed = 0.85
+export function setVoiceSpeed(value) {
+  speed = value
+}
+
 export function stopSpeaking() {
   if (current) {
     current.pause()
@@ -25,10 +31,10 @@ function speakWithDevice(text, onEnd) {
     clearTimeout(timer)
     onEnd?.()
   }
-  const timer = setTimeout(finish, 2000 + text.length * 90)
+  const timer = setTimeout(finish, 2000 + (text.length * 90) / speed)
   const say = new SpeechSynthesisUtterance(text)
   say.lang = 'en-GB'
-  say.rate = 0.9
+  say.rate = 0.9 * speed
   const british = window.speechSynthesis.getVoices().find((v) => v.lang === 'en-GB')
   if (british) say.voice = british
   say.onend = finish
@@ -41,6 +47,7 @@ export function speak(id, onEnd) {
   const text = narration[id] ?? id
   const audio = new Audio(`${import.meta.env.BASE_URL}audio/en/${id}.mp3`)
   current = audio
+  audio.playbackRate = speed // slows down the recording without making it sound deeper
   let fellBack = false
   const fallBack = () => {
     if (fellBack || current !== audio) return

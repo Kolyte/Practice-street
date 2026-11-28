@@ -8,6 +8,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { sendProgress } from './tutor/api.js'
+import { setVoiceSpeed } from './components/speak.js'
+
+export const VOICE_SPEEDS = { slow: 0.75, relaxed: 0.85, normal: 1 }
 
 const AppContext = createContext(null)
 const SAVE_KEY = 'practice-street'
@@ -18,6 +21,7 @@ export const DEFAULT_SETTINGS = {
   font: 'clear', // clear | classic | dyslexic
   spacing: 'normal', // normal | roomy
   autoRead: true,
+  voiceSpeed: 'relaxed', // slow | relaxed | normal
   calm: false, // fewer animations
 }
 
@@ -53,6 +57,7 @@ export function AppProvider({ children }) {
     root.font = settings.font
     root.spacing = settings.spacing
     root.calm = settings.calm
+    setVoiceSpeed(VOICE_SPEEDS[settings.voiceSpeed] ?? 0.85)
   }, [settings])
 
   // In a workshop: tell the tutor server which lessons are finished.
