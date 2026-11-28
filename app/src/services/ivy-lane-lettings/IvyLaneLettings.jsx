@@ -4,6 +4,7 @@ import Celebrate from '../../components/Celebrate.jsx'
 import { homes } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
 import Icon from '../../components/Icon.jsx'
+import LessonRetry from '../../components/LessonRetry.jsx'
 import { useLessonState, useStep } from '../../router.jsx'
 
 // Ivy Lane Lettings: four adverts and messages about renting a home.
@@ -28,8 +29,10 @@ export default function IvyLaneLettings({ go }) {
           hintId={`${home.id}Hint`}
           feedback={{ right: `${home.id}Right`, wrong: `${home.id}Wrong` }}
           onNext={(correct) => {
-            setAnswers((a) => ({ ...a, [home.id]: correct }))
-            if (index === homes.length - 1) markDone('housing')
+            const now = { ...answers, [home.id]: correct }
+            setAnswers(now)
+            // Only finished if every answer is right (then it's ticked, and on the certificate)
+            if (index === homes.length - 1 && homes.every((x) => now[x.id])) markDone('housing')
             setIndex(index + 1)
           }}
         />
@@ -37,10 +40,22 @@ export default function IvyLaneLettings({ go }) {
     )
   }
 
+  // Some wrong: not finished yet. Offer another go.
+  if (score < homes.length) {
+    return (
+      <LessonRetry
+        items={homes}
+        answers={answers}
+        onRetry={() => { setAnswers({}); setIndex(0) }}
+        onLater={() => go('street')}
+      />
+    )
+  }
+
   return (
     <Step id="housingDone" title="Home hunting done!" mood="cheer">
       <Celebrate />
-      <p className="big center">You spotted {score} out of {homes.length}.</p>
+      <p className="big center">You spotted all {homes.length}!</p>
       <p className="rule-card">See the home <strong>before</strong> you pay anything.</p>
       <button className="btn btn-primary" onClick={() => go('progress')}>
         Get my progress code <Icon name="arrow" />

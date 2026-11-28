@@ -749,6 +749,17 @@ strong { font-weight: 700; }
 :root[data-theme='contrast'] .bk .btn-primary { background: #00452f; }
 :root[data-theme='contrast'] .bk-amount.in { color: #00591d; }
 
+/* ---------- Lessons that need every answer right ---------- */
+
+.lesson-rule { display: flex; align-items: center; gap: 0.55rem; background: var(--gold-soft); border-radius: var(--radius); padding: 0.7rem 0.95rem; font-weight: 600; }
+.lesson-rule .icon { color: #b45309; }
+.lesson-todo { background: var(--gold-soft); border-radius: var(--panel); padding: 0.9rem 1rem 0.2rem; margin-bottom: 1rem; }
+.lesson-todo p { display: flex; gap: 0.5rem; align-items: flex-start; }
+.lesson-todo .icon { color: #b45309; margin-top: 0.2em; }
+:root[data-theme='dark'] :is(.lesson-rule, .lesson-todo) .icon { color: var(--gold); }
+:root[data-theme='contrast'] :is(.lesson-rule, .lesson-todo) { background: #fff; border: 2px solid #000; }
+:root[data-theme='contrast'] :is(.lesson-rule, .lesson-todo) .icon { color: #000; }
+
 /* ---------- Practise more ---------- */
 
 .shop-practise { --sign: var(--primary); }

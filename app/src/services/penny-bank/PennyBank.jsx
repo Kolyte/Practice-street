@@ -10,17 +10,27 @@ import { useApp } from '../../AppState.jsx'
 import { useLessonState, useStep } from '../../router.jsx'
 import Icon from '../../components/Icon.jsx'
 import { BankHome, BankScreen, BankWelcome } from './BankApp.jsx'
+import LessonRetry from '../../components/LessonRetry.jsx'
 
 // Penny Bank: Margaret's journey, one small step per screen.
 // sign up -> password -> code -> scam texts -> forgot password -> new password
 const TOTAL = 10
 
 export default function PennyBank({ go }) {
-  const { sendText, markDone, openPhone } = useApp()
+  const { sendText, markDone, openPhone, done } = useApp()
   const [step, setStep] = useStep() // each step has its own address, so Back works
   const [username, setUsername] = useLessonState('username', '')
   const [oldPassword, setOldPassword] = useLessonState('oldPassword', '')
   const [hint, setHint] = useState(false)
+  // Right or wrong for the two real-or-scam texts. That part is only ticked off when both are right.
+  const [textAnswers, setTextAnswers] = useLessonState('textAnswers', {})
+  const [textsReview, setTextsReview] = useLessonState('textsReview', false)
+  const TEXTS = [texts.parcel, texts.bankAlert]
+  // Retrying from the end of Penny Bank brings you back to the end afterwards
+  const [backToEnd, setBackToEnd] = useLessonState('textsBackToEnd', false)
+  const END = 10
+  const retryTexts = (fromEnd = false) => { setTextAnswers({}); setTextsReview(false); setBackToEnd(fromEnd === true); setStep(5) }
+  const afterTexts = () => (backToEnd ? setStep(END) : next())
   const code = useRef(makeSixDigits())
   const next = () => setStep(step + 1)
 
@@ -102,15 +112,34 @@ export default function PennyBank({ go }) {
     case 5:
       return (
         <Step id="scamIntro" title="Real or scam?" progress={progress}>
-          <Decide item={texts.parcel} feedback={{ right: 'scamParcelRight', wrong: 'scamParcelWrong' }} hintId="parcelHint" onNext={next} />
+          <Decide key="parcel" item={texts.parcel} feedback={{ right: 'scamParcelRight', wrong: 'scamParcelWrong' }} hintId="parcelHint"
+            onNext={(correct) => { setTextAnswers((a) => ({ ...a, parcel: correct })); next() }} />
         </Step>
       )
 
     case 6:
+      // Missed one of the two texts: offer another go, or carry on and come back later
+      if (textsReview) {
+        return (
+          <LessonRetry
+            id="textsNotDone"
+            title="Nearly there with the texts"
+            items={TEXTS}
+            answers={textAnswers}
+            onRetry={() => retryTexts(backToEnd)}
+            onLater={() => { setTextsReview(false); afterTexts() }}
+            laterText="Carry on for now"
+          />
+        )
+      }
       return (
         <Step id="scamIntro2" title="Here's another one" progress={progress}>
           <Decide key="bankAlert" item={texts.bankAlert} feedback={{ right: 'scamRealRight', wrong: 'scamRealWrong' }} hintId="bankAlertHint"
-            onNext={() => { markDone('scamText'); next() }} />
+            onNext={(correct) => {
+              const now = { ...textAnswers, bankAlert: correct }
+              setTextAnswers(now)
+              if (TEXTS.every((t) => now[t.id])) { markDone('scamText'); afterTexts() } else setTextsReview(true)
+            }} />
         </Step>
       )
 
@@ -160,7 +189,13 @@ export default function PennyBank({ go }) {
       return (
         <Step id="recoverDone" title="Back in safely" mood="cheer">
           <Celebrate />
-          <p className="big center">You've finished Penny Bank.</p>
+          <p className="big center">{done.includes('scamText') ? "You've finished Penny Bank." : 'Nearly finished with Penny Bank.'}</p>
+          {!done.includes('scamText') && (
+            <div className="lesson-todo">
+              <p><Icon name="flag" /><span><strong>Still to do:</strong> the real-or-scam texts. Get both right to tick them off.</span></p>
+              <button className="btn btn-secondary" onClick={() => retryTexts(true)}>Try the texts again</button>
+            </div>
+          )}
           <button className="btn btn-primary" onClick={() => go('call')}>
             Play: spot the scam call <Icon name="arrow" />
           </button>

@@ -19,7 +19,8 @@ export default function Decide({ item, feedback, labels = ['Real', 'Scam'], onNe
   const feedbackId = correct ? feedback.right : feedback.wrong
 
   // After a wrong answer: first why, then a word of encouragement
-  const goodTryId = item.isScam ? 'goodTryScam' : 'goodTryReal'
+  // (one of several, so it isn't the same words every time)
+  const [goodTryId] = useState(() => pickEncouragement(item.isScam ? 'goodTryScam' : 'goodTryReal'))
 
   // spoken: the learner said their answer out loud, so Penny always replies out loud
   const choose = (choice, spoken = false) => {
@@ -137,4 +138,14 @@ function Sample({ item }) {
       <p className="msg-bubble">{item.text}</p>
     </article>
   )
+}
+
+// Pick an encouragement line, never the same one twice in a row
+const VARIANTS = 5
+let lastPicked = 0
+function pickEncouragement(prefix) {
+  let n = 1 + Math.floor(Math.random() * VARIANTS)
+  if (n === lastPicked) n = (n % VARIANTS) + 1
+  lastPicked = n
+  return `${prefix}${n}`
 }

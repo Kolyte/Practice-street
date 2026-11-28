@@ -4,6 +4,7 @@ import Celebrate from '../../components/Celebrate.jsx'
 import { offers } from '../../content/narration.js'
 import { useApp } from '../../AppState.jsx'
 import Icon from '../../components/Icon.jsx'
+import LessonRetry from '../../components/LessonRetry.jsx'
 import { useLessonState, useStep } from '../../router.jsx'
 
 // Corner Market: four offers. Which are real deals and which are fake?
@@ -28,8 +29,10 @@ export default function CornerMarket({ go }) {
           hintId={`${offer.id}Hint`}
           feedback={{ right: `${offer.id}Right`, wrong: `${offer.id}Wrong` }}
           onNext={(correct) => {
-            setAnswers((a) => ({ ...a, [offer.id]: correct }))
-            if (index === offers.length - 1) markDone('market')
+            const now = { ...answers, [offer.id]: correct }
+            setAnswers(now)
+            // Only finished if every answer is right (then it's ticked, and on the certificate)
+            if (index === offers.length - 1 && offers.every((x) => now[x.id])) markDone('market')
             setIndex(index + 1)
           }}
         />
@@ -37,10 +40,22 @@ export default function CornerMarket({ go }) {
     )
   }
 
+  // Some wrong: not finished yet. Offer another go.
+  if (score < offers.length) {
+    return (
+      <LessonRetry
+        items={offers}
+        answers={answers}
+        onRetry={() => { setAnswers({}); setIndex(0) }}
+        onLater={() => go('street')}
+      />
+    )
+  }
+
   return (
     <Step id="marketDone" title="Shopping done!" mood="cheer">
       <Celebrate />
-      <p className="big center">You spotted {score} out of {offers.length}.</p>
+      <p className="big center">You spotted all {offers.length}!</p>
       <button className="btn btn-primary" onClick={() => go('progress')}>
         Get my progress code <Icon name="arrow" />
       </button>

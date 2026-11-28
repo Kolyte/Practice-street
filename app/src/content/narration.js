@@ -79,7 +79,7 @@ export const narration = {
   callOfficial:
     "Brilliant! That's the safest thing to do. You hung up and called the real number on the back of your card. Now you know you're talking to your bank.",
   callShare:
-    "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. Next time you'll spot it. It's only practice, so let's have another go.",
+    "Reading out the code is exactly what the scammer wanted. Your bank will never ask for your code, so anyone who does is a scammer. No worries, it's only practice, so let's have another go.",
 
   // Talking to Penny: questions, clues, and "say that again"
   talkAsk: "Does this look suspicious to you? Tell me: is it real, or is it a scam?",
@@ -99,8 +99,23 @@ export const narration = {
   marketDeliveryHint: "Here's a clue. How does it ask you to pay, and where?",
 
   // After a wrong answer: first the explanation, then one of these
-  goodTryScam: "Next time you'll spot it. Scams like this are made to fool people, and now you know what to look for.",
-  goodTryReal: "Next time you'll spot it. Being careful is never a bad thing, and now you know what a real one looks like.",
+  // (several, so it doesn't say the same thing every time; Decide.jsx picks one)
+  goodTryScam1: "Unlucky. Scams like this are made to fool people, and now you know what to look for.",
+  goodTryScam2: "Not quite. These are designed to look convincing, so don't be hard on yourself.",
+  goodTryScam3: "No worries. Spotting scams takes practice, and you've just learned a new clue.",
+  goodTryScam4: "Nearly. Lots of people are caught out by this one, and now you won't be.",
+  goodTryScam5: "That's a tricky one. Now you know the signs, you'll be ready for it next time.",
+  goodTryReal1: "Unlucky. Being careful is never a bad thing, and now you know what a real one looks like.",
+  goodTryReal2: "Not quite. Being suspicious is a good habit, but this one was fine.",
+  goodTryReal3: "No worries. It's better to be too careful than not careful enough.",
+  goodTryReal4: "Nearly. Now you know what a genuine message looks like.",
+  goodTryReal5: "That's a tricky one. When you're not sure, checking is always the right thing to do.",
+
+  // A lesson only counts as finished when every answer is right
+  lessonNotDone:
+    "So close. To finish this lesson, every answer needs to be right. Have another go. You'll remember the clues this time.",
+  textsNotDone:
+    "You missed one of those texts, so this part isn't ticked off yet. You can try them both again now, or carry on and come back to them later.",
 
   // Practise more
   practiseIntro:

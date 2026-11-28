@@ -75,13 +75,16 @@ they've finished. Rooms are deleted when the tutor ends them, or after 24 hours.
 9. Practise more (`/practise`): rounds of 5 extra examples from 17 texts, emails, social media
    posts, voicemails and offers, some scams and some real (`src/content/examples.js`). Unseen ones
    come first. A wrong answer is explained first, then gets a "good try".
-10. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
-11. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
-12. Talk to Percy: answer "real or scam?" questions (and the scam call) out loud. With
+10. A lesson only counts as finished when every answer in it is right. Otherwise it ends with
+    "Almost there", the ones to look at again, and "Try again" (`components/LessonRetry.jsx`).
+    Unfinished lessons aren't ticked on the street, in the progress code or on the certificate
+11. Progress word code (like `blue-otter-42`), a stamp card, and a printable certificate
+12. Tutor mode: a room code like `PEAR-27` and live, anonymous totals for the group
+13. Talk to Percy: answer "real or scam?" questions (and the scam call) out loud. With
     Percy's ElevenLabs agent set up, it's a real conversation: he works out what you meant,
     answers questions like "what's a bank transfer?", and asks again if he isn't sure.
     Without it, Percy uses simple word matching instead
-13. 3D, in the style of a banking app: the high street as a white architect's model, a premium
+14. 3D, in the style of a banking app: the high street as a white architect's model, a premium
     card, security shield and gold coins on the welcome screen, a coin stack for your progress,
     and gold coins that rain down when you get one right
 
